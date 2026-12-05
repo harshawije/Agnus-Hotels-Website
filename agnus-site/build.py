@@ -26,7 +26,7 @@ IMG = json.loads((ROOT / "images.json").read_text())
 AWARD_IMG = json.loads((ROOT / "awards.json").read_text())
 
 # Award badges from the hotel's Google Drive (official files from Tripadvisor and Booking.com).
-# The 2020 and 2021 Booking.com awards were issued to "Agnus Luxury Villa", so they are not shown here.
+# The 2020 and 2021 Booking.com awards were issued under the hotel's former name, Agnus Luxury Villa.
 # Travellers' Choice 2024 (owner-confirmed), 2025 and 2026 (Tripadvisor winner emails): no badge files
 # yet, so they show as text tiles. To use the official badges, add public/images/awards/tc-2026.webp etc.
 # and move the year into TRIPADVISOR below.
@@ -42,6 +42,8 @@ BOOKING = [
     ("bk-2024", "Booking.com Traveller Review Awards 2024: 9.3 out of 10"),
     ("bk-2023", "Booking.com Traveller Review Awards 2023: 9.1 out of 10"),
     ("bk-2022", "Booking.com Traveller Review Awards 2022: 9.1 out of 10"),
+    ("bk-2021", "Booking.com Traveller Review Awards 2021: 9.1 out of 10, awarded as Agnus Luxury Villa"),
+    ("bk-2020", "Booking.com Traveller Review Awards 2020: 9.1 out of 10, awarded as Agnus Luxury Villa"),
 ]
 AWARD_TEXT = [f"Tripadvisor Travellers' Choice {y}" for y in TC_TEXT_YEARS] + [a for _, a in TRIPADVISOR + BOOKING]
 
@@ -203,7 +205,7 @@ def awards_band(alt=False):
         <a class="link-arrow" href="{SOCIAL['Tripadvisor']}" rel="noopener">Read our Tripadvisor reviews</a>
       </div>
       <div class="awards__group">
-        <p class="awards__stat"><strong>9.4<small> / 10</small></strong><span>Booking.com guest rating, with Traveller Review Awards in 2022, 2023, 2024 and 2026</span></p>
+        <p class="awards__stat"><strong>9.4<small> / 10</small></strong><span>Booking.com guest rating, with Traveller Review Awards in 2020, 2021, 2022, 2023, 2024 and 2026. The 2020 and 2021 awards carry our former name, Agnus Luxury Villa.</span></p>
         <div class="awards__row">{bk}</div>
       </div>
     </div>
