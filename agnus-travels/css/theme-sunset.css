@@ -1,0 +1,24 @@
+/* Sample B · Sunset — dark Ink throughout, terracotta glow. Load after site.css. */
+:root{--paper:#1B1F27;--cream:#232833;--sand:#2A303B;--text:#FFFFFF;--soft:#D5D6D8;--mute:#AEB1B6;--line:rgba(255,255,255,.14);--accDk:#E8A07A}
+body{background:var(--paper)}
+a:hover{color:#fff}
+.header{background:rgba(27,31,39,.92)}
+.brand{color:#fff}.nav ul a{color:#fff}.menu{background:transparent;color:#fff}
+@media(max-width:960px){.nav{background:#1B1F27}}
+.topbar{background:#12151B}
+.hero::after{background:linear-gradient(180deg,rgba(27,31,39,.25) 0%,rgba(27,31,39,.35) 45%,#1B1F27 100%)}
+.hero .wrap{align-items:center;text-align:center}
+.hero h1{margin:0 auto}.hero .lead{margin:0 auto}.hero .btns{justify-content:center}
+.quick form{background:#232833;border:1px solid var(--line)}
+input,select,textarea{background:#1B1F27;color:#fff;border-color:rgba(255,255,255,.25);color-scheme:dark}
+.card,.jcard,details,.form{background:#232833}
+.card .ico{background:rgba(192,103,58,.16)}
+.btn{color:#1A0F08}.btn:hover{background:#E8A07A;color:#1A0F08}
+.btn--ink{background:#fff;color:#1B1F27}.btn--ink:hover{background:#E8A07A}
+.btn--line{color:#fff}.btn--line:hover{background:#fff;color:#1B1F27;border-color:#fff}
+.section--ink{background:#12151B}
+.jcard:hover{color:#fff}.jcard .more{color:#fff}
+.ticks li::before{background-color:rgba(192,103,58,.2)}
+.footer{background:#12151B}
+.btn--light{color:#fff}.btn--light:hover{background:#fff;color:#1B1F27}
+.hero::after{background:radial-gradient(ellipse at center,rgba(17,20,26,.72) 0%,rgba(17,20,26,.45) 60%,rgba(17,20,26,.3) 100%),linear-gradient(180deg,transparent 55%,#1B1F27 100%)}
