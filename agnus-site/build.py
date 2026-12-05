@@ -1,0 +1,849 @@
+#!/usr/bin/env python3
+"""Build the Agnus Unawatuna static website into ./public.
+
+Run:  python3 build.py
+Then upload the ./public folder to any static host (Cloudflare Pages, Netlify, Render…).
+
+Pages keep the same addresses as the old Squarespace site (/rooms, /restaurant, …)
+so Google rankings and old links carry over. Images are self-hosted WebP in
+public/images (made from the Squarespace originals) so nothing depends on
+Squarespace once it is cancelled.
+"""
+import html
+import json
+import os
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "public"
+SITE = "https://agnushotels.com"
+BOOK = "https://hotels.cloudbeds.com/en/reservation/nVLZPO"
+WIDGET = "https://hotels.cloudbeds.com/widget/load/nVLZPO/vert?newWindow=1"
+WA = "https://wa.me/94775200029"
+TODAY = date.today().isoformat()
+IMG = json.loads((ROOT / "images.json").read_text())
+
+PHONE_HOTEL = ("+94 91 222 8822", "+94912228822")
+PHONE_MOBILE = ("+94 77 520 0029", "+94775200029")
+EMAIL = "reservations@agnushotels.com"
+ADDRESS_LINES = ["Bonavista Road, Rumassala", "Unawatuna 80600, Sri Lanka"]
+SOCIAL = {
+    "Instagram": "https://www.instagram.com/agnus.una/",
+    "Facebook": "https://www.facebook.com/agnus.unawatuna/",
+    "Tripadvisor": "https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html",
+}
+
+NAV = [
+    ("/rooms/", "Rooms"),
+    ("/restaurant/", "Food & Drinks"),
+    ("/lounge/", "Bonavista Lounge"),
+    ("/things-to-do/", "Things to do"),
+    ("/gallery/", "Gallery"),
+    ("/contact/", "Contact"),
+]
+FOOTER_LINKS = [
+    ("/our-story/", "Our story"),
+    ("/sustainability/", "Sustainability"),
+    ("/events/", "Events & celebrations"),
+    ("/beaches-near-agnus-unawatuna/", "Beaches guide"),
+    ("/faq/", "FAQ"),
+    ("/book-your-stay/", "Book your stay"),
+    ("/terms-and-conditions/", "Terms & conditions"),
+]
+
+e = html.escape
+
+
+# ---------------------------------------------------------------- helpers
+def img(name, alt, sizes="100vw", eager=False, cls="", style=""):
+    """Responsive <img> for an image made by the image step (800 + 1600 px WebP)."""
+    w, h = IMG[name]
+    ratio = h / w
+    width, height = 1600, round(1600 * ratio)
+    attrs = [
+        f'src="/images/{name}-1600.webp"',
+        f'srcset="/images/{name}-800.webp 800w, /images/{name}-1600.webp 1600w"',
+        f'sizes="{sizes}"',
+        f'width="{width}" height="{height}"',
+        f'alt="{e(alt)}"',
+        'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"',
+        'decoding="async"',
+    ]
+    if cls:
+        attrs.append(f'class="{cls}"')
+    if style:
+        attrs.append(f'style="{style}"')
+    return "<img " + " ".join(attrs) + ">"
+
+
+def jsonld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def hotel_ld():
+    return {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "@id": SITE + "/#hotel",
+        "name": "Agnus Unawatuna",
+        "url": SITE + "/",
+        "description": "Boutique 10-room sea-view hotel on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
+        "telephone": PHONE_HOTEL[1],
+        "email": EMAIL,
+        "image": [SITE + "/images/hero/aerial-sunset-1600.webp", SITE + "/images/gallery/18-1600.webp"],
+        "logo": SITE + "/images/icon-512.png",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Bonavista Road, Rumassala",
+            "addressLocality": "Unawatuna",
+            "addressRegion": "Southern Province",
+            "postalCode": "80600",
+            "addressCountry": "LK",
+        },
+        "numberOfRooms": 10,
+        "checkinTime": "14:00",
+        "checkoutTime": "12:00",
+        "petsAllowed": False,
+        "amenityFeature": [
+            {"@type": "LocationFeatureSpecification", "name": n, "value": True}
+            for n in ["Rooftop infinity pool", "Restaurant", "Rooftop bar (Bonavista Lounge)", "Free beach shuttle",
+                      "Air conditioning", "Free Wi-Fi", "Solar power"]
+        ],
+        "sameAs": list(SOCIAL.values()),
+        "potentialAction": {"@type": "ReserveAction", "target": BOOK},
+    }
+
+
+def faq_ld(faqs):
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs
+        ],
+    }
+
+
+def crumbs_ld(path, title):
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": title, "item": SITE + path},
+        ],
+    }
+
+
+def quickbook(label="Check availability"):
+    return f"""<form class="quickbook" action="{BOOK}" method="get" target="_blank" aria-label="Check availability">
+  <label>Arrive<input type="date" name="checkin" autocomplete="off"></label>
+  <label>Depart<input type="date" name="checkout" autocomplete="off"></label>
+  <button class="btn" type="submit">{label}</button>
+</form>"""
+
+
+def widget_panel(title="Check live availability", text=""):
+    return f"""<div class="book">
+  <div class="book__copy">
+    <h2 id="book-h">{title}</h2>
+    <p class="lead">{text or "Pick your dates to see live rates for every room in our secure booking engine."}</p>
+    <p class="muted">Prefer to talk? <a href="{WA}">WhatsApp {PHONE_MOBILE[0]}</a> or <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  </div>
+  <div class="book__widget">
+    <!-- Cloudbeds booking widget: it draws the form exactly where this script tag sits. -->
+    <script src="{WIDGET}"></script>
+    <noscript><a class="btn" href="{BOOK}">Check availability</a></noscript>
+  </div>
+</div>"""
+
+
+def faq_html(faqs):
+    return '<div class="faq">' + "".join(
+        f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs
+    ) + "</div>"
+
+
+def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None):
+    """Wrap a page body in the shared head, header and footer."""
+    canonical = SITE + path
+    og = og_image or (f"/images/{hero_img}-1600.webp" if hero_img else "/images/hero/aerial-sunset-1600.webp")
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=page" if path == href else ""}>{e(label)}</a>' for href, label in NAV
+    )
+    preload = (
+        f'<link rel="preload" as="image" href="/images/{hero_img}-1600.webp" '
+        f'imagesrcset="/images/{hero_img}-800.webp 800w, /images/{hero_img}-1600.webp 1600w" imagesizes="100vw">'
+        if hero_img else ""
+    )
+    lds = "\n".join(jsonld(x) for x in ld)
+    flinks = "".join(f'<a href="{h}">{e(t)}</a>' for h, t in FOOTER_LINKS)
+    social = " · ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in SOCIAL.items())
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agnus Unawatuna">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE}{og}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B1F27">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images/icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+{preload}
+{lds}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav__in">
+    <a class="logo" href="/" aria-label="Agnus Unawatuna home"><img src="/images/logo-white.png" alt="Agnus logo" width="42" height="52"><span>AGNUS UNAWATUNA</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav__links" id="menu" aria-label="Main">{nav}<a class="btn" href="/book-your-stay/">Book direct</a></nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__brand">
+      <img src="/images/logo-white.png" alt="Agnus logo" width="71" height="88" loading="lazy">
+      <p class="eyebrow">Boutique Hotel · Rumassala · Galle Bay</p>
+      <address>Agnus Unawatuna<br>{"<br>".join(ADDRESS_LINES)}</address>
+    </div>
+    <div class="foot__col">
+      <p class="eyebrow">Reservations</p>
+      <a href="mailto:{EMAIL}">{EMAIL}</a>
+      <a href="tel:{PHONE_HOTEL[1]}">T {PHONE_HOTEL[0]}</a>
+      <a href="tel:{PHONE_MOBILE[1]}">M {PHONE_MOBILE[0]}</a>
+      <a href="{WA}">WhatsApp</a>
+    </div>
+    <div class="foot__col">
+      <p class="eyebrow">Explore</p>
+      {flinks}
+    </div>
+    <p class="foot__legal">© {date.today().year} Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · {social}</p>
+  </div>
+</footer>
+<div class="sticky" role="region" aria-label="Quick booking">
+  <span>Book direct with the Agnus team</span>
+  <div><a class="btn btn--ghost" href="{WA}">WhatsApp</a><a class="btn" href="/book-your-stay/">Book now</a></div>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def write(path, content):
+    target = OUT / path.strip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding="utf-8")
+    return target
+
+
+def hero(image, alt, h1, lead="", eyebrow="", crumb=None, extra=""):
+    c = f'<p class="crumbs"><a href="/">Home</a> / {e(crumb)}</p>' if crumb else ""
+    ey = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ""
+    ld = f'<p class="lead">{lead}</p>' if lead else ""
+    cls = "hero" if not crumb else "hero hero--page"
+    return f"""<section class="{cls}">
+  {img(image, alt, eager=True)}
+  <div class="hero__in">{c}{ey}<h1>{h1}</h1>{ld}{extra}</div>
+</section>"""
+
+
+# ---------------------------------------------------------------- content
+AMENITIES = [
+    "En-suite bathroom with rainfall shower",
+    "Air conditioning, Smart TV with cable channels",
+    "Mini fridge, tea & coffee, writing desk, in-room safe",
+]
+ROOMS = [
+    dict(id="panoramic-double", short="Panoramic Double", name="Panoramic Double Room with Galle Bay View",
+         view="Galle Bay view", outdoor="Private verandah & balcony", wireless=True,
+         space="Panoramic view, private verandah and balcony",
+         best="couples who want the widest view in the hotel",
+         text="Wake to sweeping views across Galle Bay, the Indian Ocean and the historic Galle skyline. With its private verandah and balcony, this distinctive double room has Agnus Unawatuna’s most expansive outlook.",
+         alts=["Panoramic Double Room with floor-to-ceiling windows over Galle Bay",
+               "Balcony seating looking out to the ocean from the Panoramic Double Room",
+               "Seating area by the corner windows of the Panoramic Double Room",
+               "Galle Bay at dusk from the Panoramic Double Room balcony",
+               "Rainfall shower in the Panoramic Double Room bathroom"]),
+    dict(id="deluxe-twin", short="Deluxe Twin", name="Deluxe Twin Room with Ocean View",
+         view="Ocean view", outdoor="Private verandah & balcony", wireless=False,
+         space="Ocean view, private verandah and balcony",
+         best="friends, family or travel companions",
+         text="Uninterrupted Indian Ocean views from a private verandah and balcony in one of our most popular room categories. The layout suits friends, family members or travel companions who want comfort and a memorable coastal outlook.",
+         alts=["Deluxe Twin Room with an ocean view through full-height windows",
+               "Deluxe Twin Room with a desk and the sea beyond",
+               "Balcony chairs overlooking the ocean at sunset",
+               "Deluxe Twin Room with wall-mounted TV and sea view",
+               "Bathroom with blue mosaic rainfall shower"]),
+    dict(id="deluxe-oceanview", short="Deluxe Oceanview", name="Deluxe Oceanview Room with Partial Sea View",
+         view="Partial sea view", outdoor="Private verandah & balcony", wireless=True,
+         space="Partial sea view, private verandah and balcony",
+         best="a calm balance of sea and greenery",
+         text="Partial sea views framed by Rumassala’s tropical greenery give this room a calm, naturally sheltered feel. Step onto the private verandah and balcony for fresh coastal air and glimpses of the ocean through the landscape.",
+         alts=["Deluxe Oceanview Room with a king bed and ocean artwork",
+               "Deluxe Oceanview Room with timber wardrobe and bedside lights",
+               "Bed and wardrobe in the Deluxe Oceanview Room",
+               "Deluxe Oceanview Room with desk and TV",
+               "Deluxe Oceanview Room in evening light"]),
+    dict(id="deluxe-garden-view", short="Garden View", name="Deluxe Garden View Room",
+         view="Garden view", outdoor="Private verandah & balcony", wireless=True,
+         space="Garden view, private verandah and balcony",
+         best="nature lovers who want a quieter room",
+         text="Set beside Rumassala’s lush coastal landscape, looking towards tropical greenery and the neighbouring reserve. The private verandah and balcony is a quiet place to listen for birds and enjoy the ocean breeze.",
+         alts=["Deluxe Garden View Room with balcony doors open to the trees",
+               "Balcony of the Deluxe Garden View Room with chairs and greenery",
+               "Balcony overlooking the garden and trees",
+               "Deluxe Garden View Room with bed, desk and balcony",
+               "Bathroom with a walk-in rainfall shower"]),
+    dict(id="deluxe-garden-access", short="Garden Access", name="Deluxe Garden Access Room",
+         view="Private garden", outdoor="Private garden with sun beds", wireless=True,
+         space="Direct access to a private garden with sun beds",
+         best="couples or solo travellers who like outdoor space",
+         text="These ground-floor rooms open directly onto a private garden reserved for guests in this category. Settle into your own outdoor space, relax on the sun beds and enjoy a peaceful garden retreat on Rumassala.",
+         alts=["Armchairs by the glass doors opening onto the private garden",
+               "Twin beds in the Deluxe Garden Access Room",
+               "Deluxe Garden Access Room looking out to the garden",
+               "Private terrace outside the Deluxe Garden Access Room",
+               "Lounge chairs and beds in the Deluxe Garden Access Room"]),
+]
+
+FAQS = [
+    ("What kind of hotel is Agnus Unawatuna?", "An intimate 10-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
+    ("Is Agnus Unawatuna a beachfront hotel?", "No. Agnus is a hillside sea-view hotel, not a beachfront property. Its elevated Rumassala setting gives panoramic ocean views while keeping you close to the beaches around Unawatuna."),
+    ("How far are the beaches, and is there a shuttle?", "The nearest beach, Jungle Beach, is about a 10-minute walk. We run a complimentary shuttle to Jungle Beach with drop-off and pick-up, and a complimentary one-way drop-off to Unawatuna Beach."),
+    ("How close is Agnus to Galle Fort?", "Galle Fort is about 10 minutes by tuk-tuk, depending on traffic, so it is easy to explore its streets, museums, shops and restaurants and come back to a quieter hillside."),
+    ("What room categories are available?", "Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Oceanview Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room."),
+    ("Do all rooms have a full ocean view?", "No. The Panoramic Double and Deluxe Twin have the strongest sea views. Deluxe Oceanview rooms have partial sea views framed by greenery, Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
+    ("Do rooms have private outdoor space?", "Yes. The Panoramic Double, Deluxe Twin, Deluxe Oceanview and Deluxe Garden View rooms have a private verandah and balcony. Deluxe Garden Access rooms open directly onto a private garden."),
+    ("Is there a swimming pool?", "Yes. A rooftop infinity pool overlooks Galle Bay, the Indian Ocean and the distant Galle skyline. It is one of the best places in the hotel to watch the sunset."),
+    ("Does the hotel have a restaurant and bar?", "Yes. The second-floor Main Restaurant serves made-to-order breakfast and Sri Lankan and international dishes. Bonavista Lounge, beside the rooftop pool, serves drinks and light dishes."),
+    ("What type of breakfast is served?", "Breakfast is made to order rather than a buffet. Please request a Sri Lankan breakfast in advance, as it takes extra preparation time."),
+    ("Are cots or cribs available?", "A crib can be requested before arrival, subject to availability. Please tell us the child’s age and your room category."),
+    ("Can the hotel help arrange tours?", "Yes. We can help arrange tours, transfers and local activities, from whale watching to safaris. Contact us before arrival or speak to the team during your stay."),
+    ("How can I book directly?", f"Use Book your stay on this site for live availability and rates, or contact {EMAIL} or {PHONE_MOBILE[0]}. Booking direct makes it easy to discuss room preferences, transfers and special requests with us."),
+]
+
+POLICY = """<dl>
+  <dt>Standard bookings</dt><dd>Cancel 14 or more days before arrival for a full refund, less any bank charges. With less than 14 days’ notice, or if you don’t arrive, the full amount is charged.</dd>
+  <dt>Early Bird offers</dt><dd>Non-refundable.</dd>
+  <dt>Super peak (23 December – 10 January)</dt><dd>All bookings are non-refundable.</dd>
+  <dt>Changed dates</dt><dd>The policy follows your original arrival date, or the new one if you bring arrival forward.</dd>
+  <dt>Children</dt><dd>Under 5: free on existing bedding. Ages 6–11 (up to two children sharing their parents’ room): 50% of meal rates, on existing bedding.</dd>
+</dl>"""
+
+
+# ---------------------------------------------------------------- pages
+def build_home():
+    room_cards = "".join(
+        f"""<article class="card">
+  <a href="/rooms/#{r['id']}">{img(f"rooms/{r['id']}-1", r['alts'][0], sizes="(max-width:600px) 84vw, 400px")}</a>
+  <p class="card__num">0{i + 1} · {e(r['view'])}</p>
+  <h3><a href="/rooms/#{r['id']}" style="color:inherit;text-decoration:none">{e(r['name'])}</a></h3>
+  <p>{e(r['text'].split('. ')[0])}.</p>
+</article>"""
+        for i, r in enumerate(ROOMS)
+    )
+    body = f"""{hero("hero/aerial-sunset", "Aerial view of Agnus Unawatuna on the Rumassala hillside at sunset, overlooking Galle Bay",
+                     "Sea-view boutique hotel in Unawatuna",
+                     "Above the coast. Close to everything. Ten rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
+                     eyebrow="Boutique Hotel · Rumassala · Galle Bay",
+                     extra=quickbook() + '<p class="note">Book direct for personal help with your stay · Free Jungle Beach shuttle</p>')}
+
+<section class="band" aria-label="At a glance">
+  <div class="wrap facts">
+    <p><strong>10 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
+    <p><strong>Rooftop pool</strong><span>Infinity pool and Bonavista Lounge over Galle Bay</span></p>
+    <p><strong>10-minute walk</strong><span>To Jungle Beach, with a free shuttle there and back</span></p>
+    <p><strong>2 km from Galle</strong><span>Galle Fort is about 10 minutes by tuk-tuk</span></p>
+  </div>
+</section>
+
+<section class="band band--alt" aria-labelledby="intro-h">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow">Welcome</p>
+      <h2 id="intro-h">A quiet hillside with the whole bay in view</h2>
+      <hr class="rule">
+      <p class="lead">Agnus Unawatuna sits on Rumassala, between Unawatuna and Galle. From the rooms, the rooftop pool and Bonavista Lounge you look across Galle Bay and the Indian Ocean to the historic Dutch Fort.</p>
+      <p class="muted">We are not a beachfront hotel, and that is the point: it is calm up here. Jungle Beach is a 10-minute walk, and our complimentary shuttle drops you off and picks you up.</p>
+      <p><a class="link-arrow" href="/our-story/">Our story</a></p>
+    </div>
+    {img("gallery/18", "Rooftop infinity pool deck with sun loungers and umbrellas above the sea", sizes="(max-width:900px) 100vw, 50vw")}
+  </div>
+</section>
+
+<section class="band" aria-labelledby="rooms-h" style="padding-left:0;padding-right:0">
+  <div class="band__head" style="padding:0 var(--pad)">
+    <div><p class="eyebrow">Rooms</p><h2 id="rooms-h">Five ways to wake up here</h2>
+    <p class="muted">Every room has air conditioning, a rainfall shower and its own verandah, balcony or garden.</p></div>
+    <div class="scroller__btns" data-scroller-btns></div>
+  </div>
+  <div class="scroller" data-scroller>
+    <div class="scroller__track" tabindex="0" aria-label="Room types">{room_cards}</div>
+    <div class="btns" style="padding:20px var(--pad) 0;justify-content:space-between;align-items:center">
+      <a class="btn btn--ghost" href="/rooms/">Compare all rooms</a>
+      <div class="scroller__btns"><button type="button" data-prev aria-label="Previous rooms">←</button><button type="button" data-next aria-label="Next rooms">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt" aria-labelledby="day-h">
+  <div class="wrap">
+    <div class="band__head"><div><p class="eyebrow">A day at Agnus</p><h2 id="day-h">Breakfast to rooftop sunset</h2></div></div>
+    <div class="grid">
+      <article class="card">{img("dining/food-08", "Breakfast table on the restaurant balcony with the sea behind", sizes="(max-width:700px) 100vw, 33vw")}
+        <p class="card__num">Morning</p><h3>Breakfast, made to order</h3><p>In the second-floor Main Restaurant, looking out to Galle Bay. Ask for a Sri Lankan breakfast the day before.</p>
+        <a class="link-arrow" href="/restaurant/">Food &amp; drinks</a></article>
+      <article class="card">{img("explore/jungle-beach", "Jungle Beach cove below Rumassala from above", sizes="(max-width:700px) 100vw, 33vw")}
+        <p class="card__num">Midday</p><h3>Jungle Beach</h3><p>Ten minutes on foot, or take our complimentary shuttle there and back.</p>
+        <a class="link-arrow" href="/beaches-near-agnus-unawatuna/">Beaches guide</a></article>
+      <article class="card">{img("lounge/1", "Bonavista Lounge on the rooftop at dusk", sizes="(max-width:700px) 100vw, 33vw")}
+        <p class="card__num">Sunset</p><h3>Bonavista Lounge</h3><p>Cocktails and sharing plates by the infinity pool as the Galle skyline lights up.</p>
+        <a class="link-arrow" href="/lounge/">The lounge</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="hero" aria-label="Our story" style="min-height:520px">
+  {img("gallery/04", "Rumassala headland and the Japanese Peace Pagoda above the bay")}
+  <div class="hero__in" style="max-width:1100px;margin:0">
+    <p class="eyebrow">Our story</p>
+    <p style="font:600 clamp(26px,3.4vw,44px)/1.15 var(--text)">Colonial maps called this hill <i>Buona Vista</i>: the ‘pleasant view’.</p>
+    <p class="lead">Designed, owned and run by Sri Lankan architect D. H. Wijewardene, whose family has lived on Rumassala for three generations. <a href="/our-story/">Read our story</a></p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="explore-h">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow">On your doorstep</p>
+      <h2 id="explore-h">Things to do in Unawatuna &amp; Galle</h2>
+      <ul class="dash">
+        <li>Jungle Beach · 10-minute walk, free shuttle</li>
+        <li>Unawatuna Beach · free one-way drop-off</li>
+        <li>Galle Fort (UNESCO) · about 10 minutes by tuk-tuk</li>
+        <li>Japanese Peace Pagoda · on Rumassala</li>
+        <li>Whale watching · seasonal, early-morning trips</li>
+        <li>Yala &amp; Udawalawe safaris · long day trip or overnight</li>
+      </ul>
+      <p><a class="link-arrow" href="/things-to-do/">Plan your days</a></p>
+    </div>
+    {img("explore/galle-fort", "Aerial view of Galle Fort, a UNESCO World Heritage Site", sizes="(max-width:900px) 100vw, 50vw")}
+  </div>
+</section>
+
+<section class="band band--alt" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="band__head"><div><p class="eyebrow">Good to know</p><h2 id="faq-h">Questions, answered</h2></div><a class="link-arrow" href="/faq/">All FAQs</a></div>
+    {faq_html(FAQS[1:4] + FAQS[5:6])}
+  </div>
+</section>
+"""
+    write("/", page("/", "Agnus Unawatuna | Boutique Sea-View Hotel in Unawatuna, Galle",
+                    "A 10-room boutique hotel on Rumassala, Unawatuna, with a rooftop infinity pool, Galle Bay views and a free Jungle Beach shuttle. 2 km from Galle. Book direct.",
+                    body, hero_img="hero/aerial-sunset", ld=[hotel_ld(), faq_ld(FAQS[1:4] + FAQS[5:6])]))
+
+
+def build_rooms():
+    pills = "".join(f'<a class="pill" href="#{r["id"]}">{e(r["short"])}</a>' for r in ROOMS)
+    rooms_html = ""
+    for r in ROOMS:
+        slides = "".join(
+            img(f"rooms/{r['id']}-{k + 1}", r["alts"][k], sizes="(max-width:900px) 100vw, 60vw")
+            for k in range(5)
+        )
+        extra = "Wireless charging; hair dryer, iron and crib on request" if r["wireless"] else "Hair dryer, iron and crib on request"
+        lis = "".join(f"<li>{e(x)}</li>" for x in [r["space"], *AMENITIES, extra])
+        rooms_html += f"""<article class="room" id="{r['id']}" aria-labelledby="{r['id']}-h">
+  <div class="room__media" data-gallery>
+    <div class="gallery-track" tabindex="0" aria-label="{e(r['name'])} photos">{slides}</div>
+    <div class="gallery-nav"><button type="button" data-prev aria-label="Previous photo">←</button><span data-count>1 / 5</span><button type="button" data-next aria-label="Next photo">→</button></div>
+  </div>
+  <div class="room__body">
+    <p class="eyebrow">{e(r['view'])}</p>
+    <h2 id="{r['id']}-h">{e(r['name'])}</h2>
+    <p class="lead">{e(r['text'])}</p>
+    <ul>{lis}</ul>
+    <p class="room__best"><strong>Best for:</strong> {e(r['best'])}</p>
+    <div class="btns"><a class="btn" href="#book">Check dates &amp; book</a><a class="btn btn--ghost" href="{WA}">Ask about this room</a></div>
+  </div>
+</article>"""
+    rows = "".join(
+        f'<tr><th scope="row"><a href="#{r["id"]}">{e(r["name"])}</a></th><td>{e(r["view"])}</td><td>{e(r["outdoor"])}</td><td>{"Yes" if r["wireless"] else "No"}</td></tr>'
+        for r in ROOMS
+    )
+    room_faqs = [FAQS[5], FAQS[6], FAQS[10], ("Is breakfast included?", "Breakfast is made to order. What each rate includes is shown in the booking engine when you choose your room.")]
+    body = f"""{hero("rooms/panoramic-double-1", "Panoramic Double Room at Agnus Unawatuna with floor-to-ceiling windows over Galle Bay",
+                     "Ocean &amp; garden view rooms in Unawatuna",
+                     "Ten rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
+                     crumb="Rooms", extra=f'<nav class="pills" aria-label="Room types">{pills}</nav>')}
+<section class="band band--alt" id="book" aria-labelledby="book-h">{widget_panel()}</section>
+{rooms_html}
+<section class="band" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <h2 id="cmp-h" style="margin-bottom:24px">Compare rooms</h2>
+    <div class="scroll-x"><table><thead><tr><th scope="col">Room</th><th scope="col">View</th><th scope="col">Outdoor space</th><th scope="col">Wireless charging</th></tr></thead><tbody>{rows}</tbody></table></div>
+  </div>
+</section>
+<section class="band band--alt policy" aria-labelledby="pol-h">
+  <div class="wrap split" style="align-items:flex-start">
+    <div class="stack"><h2 id="pol-h">Cancellation policy</h2><p class="muted">Full terms are on the <a href="/terms-and-conditions/">Terms &amp; conditions</a> page.</p></div>
+    {POLICY}
+  </div>
+</section>
+<section class="band" aria-labelledby="rfaq-h">
+  <div class="wrap"><h2 id="rfaq-h" style="margin-bottom:24px">Room questions</h2>{faq_html(room_faqs)}</div>
+</section>"""
+    rooms_ld = {
+        "@context": "https://schema.org", "@type": "ItemList", "name": "Rooms at Agnus Unawatuna",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {
+                "@type": "HotelRoom", "name": r["name"], "description": r["text"], "url": f"{SITE}/rooms/#{r['id']}",
+                "image": f"{SITE}/images/rooms/{r['id']}-1-1600.webp",
+                "containedInPlace": {"@id": SITE + "/#hotel"}}}
+            for i, r in enumerate(ROOMS)
+        ],
+    }
+    write("/rooms/", page("/rooms/", "Ocean & Garden View Rooms in Unawatuna | Agnus Unawatuna",
+                          "Five room types at Agnus Unawatuna, a 10-room boutique hotel on Rumassala: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
+                          body, hero_img="rooms/panoramic-double-1",
+                          ld=[rooms_ld, faq_ld(room_faqs), crumbs_ld("/rooms/", "Rooms")]))
+
+
+def build_restaurant():
+    foods = [("food-00", "Sri Lankan rice and curry served on a banana leaf"), ("food-01", "Sri Lankan rice and curry with poppadoms"),
+             ("food-03", "Spaghetti with a view of the treetops"), ("food-04", "Seared tuna with lime"),
+             ("food-10", "Full breakfast with eggs and sausages"), ("food-08", "Sri Lankan breakfast spread on the balcony")]
+    grid = "".join(f'<figure class="card" style="margin:0">{img("dining/" + n, a, sizes="(max-width:700px) 100vw, 33vw")}<figcaption class="muted">{e(a)}</figcaption></figure>' for n, a in foods)
+    body = f"""{hero("gallery/22", "Dining table on the restaurant balcony at sunset above the bay",
+                     "Restaurant with Galle Bay views", "Sri Lankan flavours, fresh local seafood and international favourites on the second floor, with the bay below.", crumb="Food & Drinks")}
+<section class="band" aria-labelledby="main-h">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow">Main Restaurant</p>
+      <h2 id="main-h">Dining with views across Galle Bay</h2>
+      <hr class="rule">
+      <p class="lead">An open, relaxed setting on the second floor for breakfast and other meals, looking towards Galle Bay and the coastline. The menu brings together Sri Lankan flavours and familiar international choices.</p>
+      <p class="muted">Breakfast is made to order, not a buffet. Please request a Sri Lankan breakfast in advance, as it takes extra preparation. Menus change with the season and local supply; tell us about allergies or dietary needs before you visit.</p>
+      <ul class="dash"><li>Made-to-order breakfast</li><li>Sri Lankan and international choices</li><li>Sea and city views from the restaurant level</li><li>Dietary requests considered with advance notice</li><li>Produce from local growers</li></ul>
+    </div>
+    {img("gallery/24", "Main Restaurant with timber ceiling and sea view windows", sizes="(max-width:900px) 100vw, 50vw")}
+  </div>
+</section>
+<section class="band band--alt" aria-labelledby="food-h">
+  <div class="wrap"><h2 id="food-h" style="margin-bottom:28px">From our kitchen</h2><div class="grid">{grid}</div></div>
+</section>
+<section class="band" aria-labelledby="lounge-h">
+  <div class="wrap split split--rev">
+    <div class="stack">
+      <p class="eyebrow">Rooftop</p>
+      <h2 id="lounge-h">Bonavista Lounge</h2>
+      <p class="lead">Rooftop drinks, light dining and sunset views beside the infinity pool.</p>
+      <p class="muted">Cocktails, wine, beer, non-alcoholic drinks, snacks and sharing plates. For celebrations or private dining, contact us in advance.</p>
+      <p><a class="link-arrow" href="/lounge/">Visit the lounge</a></p>
+    </div>
+    {img("lounge/2", "Bonavista Lounge seating at dusk overlooking the sea", sizes="(max-width:900px) 100vw, 50vw")}
+  </div>
+</section>
+<section class="band band--alt"><div class="wrap stack" style="max-width:760px">
+  <h2>Plan your visit</h2>
+  <ul class="dash"><li>Ask us for current restaurant and lounge opening times</li><li>Request a Sri Lankan breakfast in advance</li><li>Share allergies and dietary requirements before ordering</li></ul>
+  <p>For menus, dining requests or celebrations: <a href="mailto:{EMAIL}">{EMAIL}</a> or <a href="tel:{PHONE_MOBILE[1]}">{PHONE_MOBILE[0]}</a>.</p>
+</div></section>"""
+    write("/restaurant/", page("/restaurant/", "Restaurant with Galle Bay Views | Agnus Unawatuna",
+                               "Sri Lankan flavours, fresh local seafood and international favourites at Agnus Unawatuna, with made-to-order breakfast and dining overlooking Galle Bay.",
+                               body, hero_img="gallery/22", ld=[crumbs_ld("/restaurant/", "Food & Drinks")]))
+
+
+def build_lounge():
+    body = f"""{hero("lounge/4", "Rooftop Bonavista Lounge with chairs facing the sea at sunset",
+                     "Bonavista rooftop lounge &amp; sunset bar", "Cocktails, light dishes and the widest sunset view in Unawatuna, beside our rooftop infinity pool.", crumb="Bonavista Lounge")}
+<section class="band" aria-labelledby="l-h">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow">A rooftop above Galle Bay</p>
+      <h2 id="l-h">Slow down as the light changes</h2>
+      <hr class="rule">
+      <p class="lead">Bonavista Lounge sits beside the rooftop infinity pool, with views across Galle Bay, the Indian Ocean and the distant Galle skyline.</p>
+      <p class="muted">Order from the current selection of cocktails, wine, beer, non-alcoholic drinks, snacks and light dishes. Menus and service times change, so please check with the team during your stay.</p>
+      <ul class="dash"><li>Panoramic views across Galle Bay and the Indian Ocean</li><li>Rooftop infinity pool</li><li>Drinks, snacks and light dining</li><li>Private dining and celebrations by request</li></ul>
+    </div>
+    {img("lounge/5", "Rooftop infinity pool and deck at sunset", sizes="(max-width:900px) 100vw, 50vw")}
+  </div>
+</section>
+<section class="band band--alt"><div class="wrap grid">
+  {img("lounge/2", "Lounge chairs and bar on the rooftop at dusk", sizes="(max-width:700px) 100vw, 33vw", cls="card")}
+  {img("lounge/7", "Rooftop seating under a purple evening sky", sizes="(max-width:700px) 100vw, 33vw", cls="card")}
+  {img("lounge/3", "Sun setting behind clouds over Galle Bay", sizes="(max-width:700px) 100vw, 33vw", cls="card")}
+</div></section>
+<section class="band"><div class="wrap stack" style="max-width:760px">
+  <h2>Celebrations on the rooftop</h2>
+  <p class="lead">Birthdays, proposals, anniversaries and small gatherings. Arrangements depend on availability, weather and the occasion, so please contact us in advance.</p>
+  <div class="btns"><a class="btn" href="/events/">Events &amp; celebrations</a><a class="btn btn--ghost" href="mailto:{EMAIL}">Email us</a></div>
+</div></section>"""
+    write("/lounge/", page("/lounge/", "Bonavista Rooftop Lounge & Sunset Bar | Agnus Unawatuna",
+                           "Cocktails, tapas and panoramic sunset views over Galle Bay and Galle Fort at Bonavista Lounge, the rooftop bar beside the infinity pool at Agnus Unawatuna.",
+                           body, hero_img="lounge/4", ld=[crumbs_ld("/lounge/", "Bonavista Lounge")]))
+
+
+PLACES = [
+    ("jungle-beach", "Jungle Beach", "Aerial view of Jungle Beach and the Rumassala headland", "About a 10-minute walk · free shuttle both ways",
+     "The nearest beach to Agnus, set below the Rumassala hillside and quieter than the main bay. Our complimentary shuttle drops you off and picks you up. Sea conditions change, so always check before swimming or snorkelling.", "Photo: Suresh Atapattu"),
+    ("unawatuna-beach", "Unawatuna Beach", "Unawatuna Beach with palm trees and a fishing boat", "Free one-way drop-off",
+     "A curved bay with cafés, restaurants and places to relax. Our complimentary one-way shuttle takes you there; reception can help with your return.", "Photo: Harsha Wijewardene"),
+    ("galle-fort", "Galle Fort", "Aerial view of Galle Fort", "About 10 minutes by tuk-tuk",
+     "A UNESCO World Heritage Site, first established by the Portuguese and later fortified by the Dutch. Walk the ramparts in the late afternoon, then explore the museums, galleries, cafés and independent shops.", "Photo: Suresh Atapattu"),
+    ("peace-pagoda", "Japanese Peace Pagoda", "The Japanese Peace Pagoda on Rumassala above the bay", "On Rumassala",
+     "A peaceful viewpoint over the coastline that pairs well with Jungle Beach. Please dress respectfully and ask us for current directions.", "Photo: Harsha Wijewardene"),
+    ("whales", "Whale watching", "Two blue whales seen from above in deep blue water", "Seasonal, early-morning departures",
+     "Trips run from the southern coast depending on season, sea and weather. Sightings are never guaranteed; we can help you choose a responsible operator.", "Photo: Suresh Atapattu"),
+    ("elephants", "Yala & Udawalawe national parks", "A herd of elephants in Udawalawe National Park", "About 2.5–3.5 hours each way",
+     "Yala is known for leopards and varied habitats; Udawalawe for elephants and open reservoir landscapes. Best as a long day trip or an overnight stay.", ""),
+    ("stilt-fishermen", "Stilt fishermen & turtle conservation", "Stilt fishermen at sunset on the southern coast", "Koggala is about 20 minutes by car",
+     "Traditional stilt fishing can be seen around Koggala. Ask before photographing people. Choose turtle centres that put animal welfare first; ask us for current advice.", "Photo: Harsha Wijewardene"),
+]
+
+
+def build_things():
+    cards = "".join(
+        f"""<article class="card">{img("explore/" + k, alt, sizes="(max-width:700px) 100vw, 33vw")}
+  <p class="card__num">{e(how)}</p><h3>{e(name)}</h3><p>{e(text)}</p>{f'<p class="note">{e(credit)}</p>' if credit else ''}</article>"""
+        for k, name, alt, how, text, credit in PLACES
+    )
+    body = f"""{hero("explore/peace-pagoda", "Rumassala hill and the Peace Pagoda above Galle Bay",
+                     "Things to do in Unawatuna &amp; Galle", "Beaches, a UNESCO fort, whales and wildlife, all within easy reach of Rumassala.", crumb="Things to do")}
+<section class="band"><div class="wrap"><div class="grid">{cards}</div>
+<div class="sage" style="margin-top:40px;max-width:760px"><h3>Good to know</h3><p>Our team can help arrange tours, transfers and tickets. Opening times, prices and conditions change, so ask us for current information before you set out.</p></div>
+</div></section>"""
+    write("/things-to-do/", page("/things-to-do/", "Things to Do in Unawatuna & Galle | Agnus Unawatuna",
+                                 "Plan Jungle Beach, Unawatuna Beach, Galle Fort, the Japanese Peace Pagoda, whale watching and southern Sri Lanka day trips from Agnus Unawatuna.",
+                                 body, hero_img="explore/peace-pagoda", ld=[crumbs_ld("/things-to-do/", "Things to do")]))
+
+
+def build_beaches():
+    faqs = [("Can you walk to the beach from Agnus?", "Yes. Jungle Beach is about a 10-minute walk. Rumassala is hilly, so if you prefer not to walk, use our complimentary Jungle Beach shuttle."),
+            ("Is there a free beach shuttle?", "Yes: drop-off and pick-up at Jungle Beach, and a one-way drop-off at Unawatuna Beach. Please confirm times with reception."),
+            ("Is Agnus a beachfront hotel?", "No. Agnus sits above the coast on Rumassala, which gives panoramic views across Galle Bay from selected rooms, the rooftop pool and Bonavista Lounge.")]
+    body = f"""{hero("gallery/07", "Golden sand and turquoise water at Jungle Beach",
+                     "Beaches near Agnus Unawatuna", "Jungle Beach is a 10-minute walk, with a free shuttle there and back. Unawatuna Beach includes a free drop-off.", crumb="Beaches guide")}
+<section class="band"><div class="wrap split">
+  <div class="stack"><p class="eyebrow">Nearest beach</p><h2>Jungle Beach</h2><hr class="rule">
+    <p class="lead">About a 10-minute walk from the hotel. Our complimentary shuttle includes both drop-off and pick-up.</p>
+    <p class="muted">A quieter cove below the Rumassala hillside. Check sea conditions before swimming.</p></div>
+  {img("explore/jungle-beach", "Jungle Beach from above", sizes="(max-width:900px) 100vw, 50vw")}
+</div></section>
+<section class="band band--alt"><div class="wrap split split--rev">
+  <div class="stack"><p class="eyebrow">For a longer beach day</p><h2>Unawatuna Beach</h2><hr class="rule">
+    <p class="lead">A popular bay with places to eat and drink. We provide a complimentary one-way drop-off; you arrange the return.</p></div>
+  {img("explore/unawatuna-beach", "Unawatuna Beach with palm trees", sizes="(max-width:900px) 100vw, 50vw")}
+</div></section>
+<section class="band"><div class="wrap"><h2 style="margin-bottom:24px">Beach questions</h2>{faq_html(faqs)}
+<div class="btns" style="margin-top:32px"><a class="btn" href="/rooms/">See the rooms</a><a class="btn btn--ghost" href="/book-your-stay/">Check availability</a></div></div></section>"""
+    write("/beaches-near-agnus-unawatuna/", page("/beaches-near-agnus-unawatuna/", "Beaches Near Agnus Unawatuna | Jungle Beach Guide",
+                                                 "Jungle Beach is about a 10-minute walk from Agnus Unawatuna, with a free drop-off and pick-up shuttle; Unawatuna Beach includes a free drop-off.",
+                                                 body, hero_img="gallery/07", ld=[faq_ld(faqs), crumbs_ld("/beaches-near-agnus-unawatuna/", "Beaches guide")]))
+
+
+def build_gallery():
+    alts = ["Agnus Unawatuna lit up at dusk among the palms", "Aerial view of the hotel in the Rumassala forest", "Rumassala headland and lighthouse from above",
+            "Green-draped façade of Agnus Unawatuna", "The Peace Pagoda on Rumassala above the bay", "Entrance façade with hanging plants",
+            "Jungle Beach at dusk", "Jungle Beach sand and surf", "Balcony view over the trees to the sea", "Lobby lounge and bar",
+            "Lobby lounge with orange feature wall", "Reception desk with timber details", "Bar and lounge with the garden beyond",
+            "Lounge seating with sea view windows", "Lounge with sea views", "Infinity pool edge with palm trees",
+            "Lounge chairs by the windows", "Infinity pool at sunset", "Pool deck with umbrellas and loungers", "Balcony dining at dusk",
+            "Infinity pool with palm tree and blue sky", "Dining table set for dinner above the bay", "Night pool and Peace Pagoda",
+            "Main Restaurant at dawn", "Infinity pool at sunrise", "Restaurant terrace at blue hour", "Sunset reflected in the pool",
+            "Restaurant entrance", "Sunset over the infinity pool", "Restaurant with timber ceiling"]
+    figs = "".join(f'<figure>{img(f"gallery/{k + 1:02d}", a, sizes="(max-width:700px) 100vw, 33vw")}</figure>' for k, a in enumerate(alts))
+    body = f"""{hero("gallery/01", "Agnus Unawatuna lit up at dusk among the palms", "Gallery", "The hotel, the rooftop and the view across Galle Bay.", crumb="Gallery")}
+<section class="band"><div class="wrap"><div class="masonry">{figs}</div>
+<p class="note" style="margin-top:20px">Photos courtesy of Harsha Wijewardene.</p></div></section>"""
+    write("/gallery/", page("/gallery/", "Photo Gallery | Agnus Unawatuna, Rumassala",
+                            "Photos of Agnus Unawatuna: the rooftop infinity pool, Bonavista Lounge, rooms, restaurant and views across Galle Bay.",
+                            body, hero_img="gallery/01", ld=[crumbs_ld("/gallery/", "Gallery")]))
+
+
+def build_story():
+    body = f"""{hero("gallery/04", "Rumassala headland rising above the bay", "Our story on Rumassala",
+                     "A family home hill, an architect’s hotel and a view the colonial maps called <i>Buona Vista</i>.", crumb="Our story")}
+<section class="band"><div class="wrap split">
+  <div class="stack"><p class="eyebrow">Established 2018</p><h2>Designed by an architect who grew up here</h2><hr class="rule">
+    <p class="lead">Agnus Unawatuna is designed, owned and run by Sri Lankan architect D. H. Wijewardene, whose family has lived on Rumassala for three generations.</p>
+    <p class="muted">The hotel has 10 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
+  {img("gallery/06", "Agnus Unawatuna façade with hanging plants and timber", sizes="(max-width:900px) 100vw, 50vw")}
+</div></section>
+<section class="band band--alt"><div class="wrap stack" style="max-width:820px">
+  <p class="eyebrow">The hill</p><h2>Rumassala, the ‘pleasant view’</h2>
+  <p class="lead">In colonial times Rumassala was known as <i>Buona Vista</i>, from the Spanish <i>buena vista</i>, ‘pleasant view’, for its outlook from the Indian Ocean to the green hills inland.</p>
+  <p class="muted">The hill also appears in the Ramayana. In the legend, Hanuman was sent to the Himalayas for four medicinal herbs to heal Lakshman. Unable to tell them apart, he carried back a whole mountain, and a piece fell here to form Rumassala. The name Unawatuna is said to come from the Sinhala <i>Unna-watuna</i>, ‘fell down’.</p>
+  <p class="muted">Sir Arthur C. Clarke wrote about the hill’s unusual magnetic properties, and its plants and wildlife still make it one of the most fascinating places near Galle.</p>
+</div></section>
+<section class="band"><div class="wrap split split--rev">
+  <div class="stack"><h2>Built around the view</h2><p class="lead">Timber, glass and green-draped walls, with every room turned towards the sea or the garden.</p>
+    <div class="btns"><a class="btn" href="/rooms/">See the rooms</a><a class="btn btn--ghost" href="/sustainability/">Sustainability</a></div></div>
+  {img("gallery/02", "Aerial view of Agnus Unawatuna surrounded by Rumassala forest", sizes="(max-width:900px) 100vw, 50vw")}
+</div></section>"""
+    write("/our-story/", page("/our-story/", "Our Story on Rumassala | Agnus Unawatuna",
+                              "The family, architecture and Rumassala setting behind Agnus Unawatuna, an intimate boutique hotel overlooking the ocean and Galle Fort.",
+                              body, hero_img="gallery/04", ld=[crumbs_ld("/our-story/", "Our story")]))
+
+
+def build_sustainability():
+    items = [("Solar power", "About half of the hotel’s energy comes from our own solar system, connected to the national grid."),
+             ("Wastewater recycled", "All wastewater from hotel operations is recycled and reused in the garden, reducing fresh-water use."),
+             ("Less plastic", "Plastic is gone from guest-facing service, and single-use plastic across the operation is down by about 90%. Drinking water comes in reusable glass bottles."),
+             ("Paperless where practical", "We use digital systems and communications wherever we can, and print only when operational, legal or guest needs require it."),
+             ("Electric beach transport", "Our beach shuttle fleet includes a locally made electric tuk-tuk alongside a petrol tuk-tuk."),
+             ("Local produce", "We buy produce from local growers.")]
+    cards = "".join(f'<div class="sage"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in items)
+    body = f"""{hero("gallery/02", "Agnus Unawatuna surrounded by forest on Rumassala", "Sustainability at Agnus",
+                     "Practical measures that suit a small hotel, its garden and its hillside.", crumb="Sustainability")}
+<section class="band"><div class="wrap"><div class="grid">{cards}</div>
+<div class="stack" style="max-width:760px;margin-top:40px"><h2>An ongoing commitment</h2>
+<p class="lead">These measures do not make Agnus a zero-impact hotel. They are changes we have already made, and we keep looking for ways to reduce energy, water, plastic, paper and fuel use.</p>
+<p class="muted">Questions before booking? <a href="mailto:{EMAIL}">Email the Agnus team</a>.</p></div></div></section>"""
+    write("/sustainability/", page("/sustainability/", "Sustainability at Agnus Unawatuna",
+                                   "How Agnus Unawatuna uses solar power, recycles wastewater for its garden, reduces single-use plastic, limits paper use and runs an electric tuk-tuk.",
+                                   body, hero_img="gallery/02", ld=[crumbs_ld("/sustainability/", "Sustainability")]))
+
+
+def build_events():
+    body = f"""{hero("gallery/22", "Dinner table set on the terrace above Galle Bay", "Events &amp; private dining",
+                     "Small weddings, celebrations and group stays on Rumassala.", crumb="Events")}
+<section class="band"><div class="wrap grid">
+  <article class="card">{img("lounge/7", "Rooftop lounge set for an evening event", sizes="(max-width:700px) 100vw, 33vw")}
+    <p class="card__num">Up to 50 guests</p><h3>Weddings</h3><p>Celebrate with 30 to 50 guests at Bonavista Lounge on the rooftop. We cater for you and can help you plan the day.</p></article>
+  <article class="card">{img("gallery/14", "Lounge with sea views for meetings and gatherings", sizes="(max-width:700px) 100vw, 33vw")}
+    <p class="card__num">Up to 50 guests</p><h3>Private events &amp; meetings</h3><p>Workshops, meetings and private dinners. Book the whole hotel for your group and we take care of the rest.</p></article>
+  <article class="card">{img("gallery/19", "Pool deck for group retreats", sizes="(max-width:700px) 100vw, 33vw")}
+    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 10 rooms, the rooftop and the restaurant to yourselves.</p></article>
+</div>
+<div class="btns" style="margin-top:36px"><a class="btn" href="mailto:{EMAIL}?subject=Event%20enquiry">Enquire by email</a><a class="btn btn--ghost" href="{WA}">WhatsApp us</a></div>
+</section>"""
+    write("/events/", page("/events/", "Events, Weddings & Private Dining | Agnus Unawatuna",
+                           "Small weddings, celebrations, meetings and group retreats for up to 50 guests at Agnus Unawatuna and its rooftop Bonavista Lounge.",
+                           body, hero_img="gallery/22", ld=[crumbs_ld("/events/", "Events")]))
+
+
+def build_faq():
+    body = f"""{hero("gallery/18", "Rooftop infinity pool at Agnus Unawatuna at sunset", "Frequently asked questions",
+                     "Clear answers to the questions guests ask most. Anything else, just ask.", crumb="FAQ")}
+<section class="band"><div class="wrap">{faq_html(FAQS)}
+<p class="lead" style="margin-top:36px">Still have a question? Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{PHONE_MOBILE[1]}">{PHONE_MOBILE[0]}</a>.</p></div></section>"""
+    write("/faq/", page("/faq/", "FAQ | Rooms, Pool, Beaches & Location | Agnus Unawatuna",
+                        "Answers about Agnus Unawatuna’s rooms, ocean and garden views, rooftop infinity pool, Jungle Beach shuttle, Galle Fort, dining and booking direct.",
+                        body, hero_img="gallery/18", ld=[faq_ld(FAQS), crumbs_ld("/faq/", "FAQ")]))
+
+
+def build_contact():
+    body = f"""{hero("gallery/01", "Agnus Unawatuna lit up at dusk", "Contact &amp; directions",
+                     "On Bonavista Road, Rumassala, close to Jungle Beach and 2 km from Galle.", crumb="Contact")}
+<section class="band"><div class="wrap split" style="align-items:flex-start">
+  <div class="stack">
+    <p class="eyebrow">Reservations &amp; agent desk</p>
+    <address style="font-style:normal;font-size:19px;line-height:1.8">Agnus Unawatuna<br>{"<br>".join(ADDRESS_LINES)}</address>
+    <p style="font-size:18px;line-height:2"><a href="mailto:{EMAIL}">{EMAIL}</a><br>
+      Hotel <a href="tel:{PHONE_HOTEL[1]}">{PHONE_HOTEL[0]}</a><br>
+      Mobile &amp; WhatsApp <a href="tel:{PHONE_MOBILE[1]}">{PHONE_MOBILE[0]}</a></p>
+    <div class="btns"><a class="btn" href="{WA}">WhatsApp us</a><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Agnus+Unawatuna+Rumassala">Get directions</a></div>
+    <div class="sage" style="margin-top:12px"><h3>Arriving</h3><p>Rumassala is hilly and some lanes are narrow. Tell us your arrival time and we can help with directions or arrange airport and station transfers.</p></div>
+  </div>
+  <iframe class="map" title="Map showing Agnus Unawatuna on Rumassala" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    src="https://www.google.com/maps?q=Agnus+Unawatuna,+Bonavista+Road,+Rumassala,+Unawatuna&amp;output=embed"></iframe>
+</div></section>"""
+    write("/contact/", page("/contact/", "Contact & Directions | Agnus Unawatuna, Rumassala",
+                            "Contact Agnus Unawatuna for reservations, directions, transfers and local help. Bonavista Road, Rumassala, Unawatuna 80600, near Jungle Beach and Galle Fort.",
+                            body, hero_img="gallery/01", ld=[hotel_ld(), crumbs_ld("/contact/", "Contact")]))
+
+
+def build_book():
+    body = f"""{hero("gallery/21", "Infinity pool and palm tree under a blue sky", "Book direct",
+                     "Live availability and rates, with the Agnus team on hand for anything you need.", crumb="Book your stay")}
+<section class="band" id="book" aria-labelledby="book-h">{widget_panel("Check availability")}</section>
+<section class="band band--alt policy" aria-labelledby="pol-h"><div class="wrap split" style="align-items:flex-start">
+  <div class="stack"><h2 id="pol-h">Cancellation policy</h2><p class="muted">Full terms on the <a href="/terms-and-conditions/">Terms &amp; conditions</a> page.</p></div>{POLICY}
+</div></section>
+<section class="band"><div class="wrap stack" style="max-width:760px"><h2>Why book direct?</h2>
+<ul class="dash"><li>Talk to the Agnus team about room choice, transfers and requests</li><li>Secure booking engine with live rates</li><li>Pay by card or bank transfer</li></ul>
+<p class="muted">You can also find us on the major travel websites.</p></div></section>"""
+    write("/book-your-stay/", page("/book-your-stay/", "Book Direct | Agnus Unawatuna, Unawatuna",
+                                   "Check live availability and book Agnus Unawatuna direct, with personal help from our team and secure booking for your boutique stay above Galle Bay.",
+                                   body, hero_img="gallery/21", ld=[crumbs_ld("/book-your-stay/", "Book your stay")]))
+
+
+def build_terms():
+    items = json.loads((ROOT / "content" / "terms.json").read_text())
+    parts, in_list = [], False
+    for kind, text in items:
+        if kind == "li" and not in_list:
+            parts.append("<ul>"); in_list = True
+        if kind != "li" and in_list:
+            parts.append("</ul>"); in_list = False
+        tag = {"h": "h2", "p": "p", "li": "li"}[kind]
+        parts.append(f"<{tag}>{e(text)}</{tag}>")
+    if in_list:
+        parts.append("</ul>")
+    body = f"""<section class="band"><div class="prose"><p class="crumbs"><a href="/">Home</a> / Terms &amp; conditions</p><h1 style="font-size:clamp(34px,4vw,52px)">Terms and conditions</h1>{''.join(parts)}</div></section>"""
+    write("/terms-and-conditions/", page("/terms-and-conditions/", "Terms and Conditions | Agnus Unawatuna",
+                                         "Booking conditions, payments, cancellations, child policy and terms of use for Agnus Unawatuna, operated by Agnus Hotels (Private) Limited.",
+                                         body, ld=[crumbs_ld("/terms-and-conditions/", "Terms and conditions")]))
+
+
+def build_404():
+    body = f"""{hero("lounge/3", "Sunset over Galle Bay", "This page has drifted out to sea",
+                     "The address may have changed when we moved to our new website.", crumb="Not found",
+                     extra='<div class="btns"><a class="btn" href="/">Home</a><a class="btn btn--ghost" href="/rooms/">Rooms</a></div>')}"""
+    html_ = page("/404.html", "Page not found | Agnus Unawatuna", "This page could not be found.", body, hero_img="lounge/3")
+    (OUT / "404.html").write_text(html_.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"'), encoding="utf-8")
+
+
+def build_meta():
+    paths = ["/", "/rooms/", "/book-your-stay/", "/restaurant/", "/lounge/", "/things-to-do/", "/beaches-near-agnus-unawatuna/",
+             "/gallery/", "/our-story/", "/sustainability/", "/events/", "/faq/", "/contact/", "/terms-and-conditions/"]
+    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in paths)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    # Old Squarespace addresses -> new pages (Cloudflare Pages and Netlify read this file).
+    (OUT / "_redirects").write_text("""/home  /  301
+/gallery-index-maple  /gallery/  301
+/our-history  /our-story/  301
+/book  /book-your-stay/  301
+/rooms-1  /rooms/  301
+/search  /  301
+""")
+    (OUT / "_headers").write_text("""/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=604800
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+""")
+
+
+if __name__ == "__main__":
+    for fn in [build_home, build_rooms, build_restaurant, build_lounge, build_things, build_beaches, build_gallery,
+               build_story, build_sustainability, build_events, build_faq, build_contact, build_book, build_terms,
+               build_404, build_meta]:
+        fn()
+    print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)

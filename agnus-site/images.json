@@ -1,0 +1,322 @@
+{
+"rooms/panoramic-double-1": [
+1500,
+1001
+],
+"rooms/panoramic-double-2": [
+1500,
+1001
+],
+"rooms/panoramic-double-3": [
+1500,
+1001
+],
+"rooms/panoramic-double-4": [
+1500,
+1001
+],
+"rooms/panoramic-double-5": [
+1500,
+1001
+],
+"rooms/deluxe-twin-1": [
+1500,
+1001
+],
+"rooms/deluxe-twin-2": [
+1500,
+1001
+],
+"rooms/deluxe-twin-3": [
+1500,
+1000
+],
+"rooms/deluxe-twin-4": [
+1500,
+1001
+],
+"rooms/deluxe-twin-5": [
+1500,
+1000
+],
+"rooms/deluxe-oceanview-1": [
+1024,
+683
+],
+"rooms/deluxe-oceanview-2": [
+1024,
+671
+],
+"rooms/deluxe-oceanview-3": [
+1024,
+666
+],
+"rooms/deluxe-oceanview-4": [
+1024,
+683
+],
+"rooms/deluxe-oceanview-5": [
+1024,
+683
+],
+"rooms/deluxe-garden-view-1": [
+1500,
+1001
+],
+"rooms/deluxe-garden-view-2": [
+1500,
+1001
+],
+"rooms/deluxe-garden-view-3": [
+1500,
+1001
+],
+"rooms/deluxe-garden-view-4": [
+1500,
+1001
+],
+"rooms/deluxe-garden-view-5": [
+1500,
+1000
+],
+"rooms/deluxe-garden-access-1": [
+1024,
+683
+],
+"rooms/deluxe-garden-access-2": [
+1024,
+683
+],
+"rooms/deluxe-garden-access-3": [
+1024,
+683
+],
+"rooms/deluxe-garden-access-4": [
+455,
+683
+],
+"rooms/deluxe-garden-access-5": [
+1024,
+683
+],
+"gallery/01": [
+2500,
+1786
+],
+"gallery/02": [
+2500,
+3333
+],
+"gallery/03": [
+2500,
+3333
+],
+"gallery/04": [
+2500,
+1668
+],
+"gallery/05": [
+2500,
+1401
+],
+"gallery/06": [
+2500,
+2138
+],
+"gallery/07": [
+2500,
+1667
+],
+"gallery/08": [
+2500,
+1667
+],
+"gallery/09": [
+2500,
+1668
+],
+"gallery/10": [
+2500,
+1668
+],
+"gallery/11": [
+2500,
+1668
+],
+"gallery/12": [
+2500,
+1726
+],
+"gallery/13": [
+2500,
+1668
+],
+"gallery/14": [
+2500,
+1666
+],
+"gallery/15": [
+2500,
+1667
+],
+"gallery/16": [
+2500,
+1656
+],
+"gallery/17": [
+2500,
+1667
+],
+"gallery/18": [
+2500,
+1668
+],
+"gallery/19": [
+2500,
+1668
+],
+"gallery/20": [
+2500,
+1669
+],
+"gallery/21": [
+2500,
+1668
+],
+"gallery/22": [
+2500,
+1668
+],
+"gallery/23": [
+2500,
+1667
+],
+"gallery/24": [
+2500,
+1668
+],
+"gallery/25": [
+2500,
+1667
+],
+"gallery/26": [
+2500,
+1668
+],
+"gallery/27": [
+2500,
+1667
+],
+"gallery/28": [
+2500,
+1669
+],
+"gallery/29": [
+2500,
+1667
+],
+"gallery/30": [
+2500,
+1668
+],
+"dining/food-00": [
+2500,
+2657
+],
+"dining/food-01": [
+2500,
+2431
+],
+"dining/food-03": [
+2500,
+3333
+],
+"dining/food-04": [
+2500,
+3153
+],
+"dining/food-08": [
+2500,
+1875
+],
+"dining/food-10": [
+2500,
+3333
+],
+"lounge/1": [
+2500,
+1667
+],
+"lounge/2": [
+2500,
+1667
+],
+"lounge/3": [
+2500,
+1406
+],
+"lounge/4": [
+2500,
+1666
+],
+"lounge/5": [
+2500,
+1695
+],
+"lounge/6": [
+2500,
+1669
+],
+"lounge/7": [
+2500,
+1667
+],
+"explore/jungle-beach": [
+1600,
+1198
+],
+"explore/unawatuna-beach": [
+2500,
+1674
+],
+"explore/galle-fort": [
+1600,
+769
+],
+"explore/peace-pagoda": [
+2500,
+1668
+],
+"explore/whales": [
+2048,
+1365
+],
+"explore/elephants": [
+2500,
+1406
+],
+"explore/elephant": [
+2500,
+1667
+],
+"explore/leopard": [
+2146,
+1431
+],
+"explore/leopard-tree": [
+2500,
+1669
+],
+"explore/stilt-fishermen": [
+819,
+461
+],
+"story/rumassala": [
+2500,
+1397
+],
+"hero/aerial-sunset": [
+2500,
+1406
+]
+}
