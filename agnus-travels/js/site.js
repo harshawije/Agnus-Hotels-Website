@@ -76,7 +76,10 @@
       var subject = 'Trip enquiry: ' + (form.elements.interest.value || 'Sri Lanka') + ' – ' + form.elements.name.value.trim();
       location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
     } else {
-      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      var a = document.createElement('a');
+      a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+      a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
     }
     document.getElementById('form-done').hidden = false;
   });
