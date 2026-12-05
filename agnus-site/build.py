@@ -23,6 +23,27 @@ WIDGET = "https://hotels.cloudbeds.com/widget/load/nVLZPO/vert?newWindow=1"
 WA = "https://wa.me/94775200029"
 TODAY = date.today().isoformat()
 IMG = json.loads((ROOT / "images.json").read_text())
+AWARD_IMG = json.loads((ROOT / "awards.json").read_text())
+
+# Award badges from the hotel's Google Drive (official files from Tripadvisor and Booking.com).
+# The 2020 and 2021 Booking.com awards were issued to "Agnus Luxury Villa", so they are not shown here.
+# Travellers' Choice 2024 (owner-confirmed), 2025 and 2026 (Tripadvisor winner emails): no badge files
+# yet, so they show as text tiles. To use the official badges, add public/images/awards/tc-2026.webp etc.
+# and move the year into TRIPADVISOR below.
+TC_TEXT_YEARS = ["2026", "2025", "2024"]
+TRIPADVISOR = [
+    ("tc-2023", "Tripadvisor Travellers' Choice 2023"),
+    ("tc-2022-botb", "Tripadvisor Travellers' Choice Best of the Best 2022"),
+    ("tc-2021", "Tripadvisor Travellers' Choice 2021"),
+    ("tc-2020", "Tripadvisor Travellers' Choice 2020"),
+]
+BOOKING = [
+    ("bk-2026", "Booking.com Traveller Review Awards 2026: 9.4 out of 10"),
+    ("bk-2024", "Booking.com Traveller Review Awards 2024: 9.3 out of 10"),
+    ("bk-2023", "Booking.com Traveller Review Awards 2023: 9.1 out of 10"),
+    ("bk-2022", "Booking.com Traveller Review Awards 2022: 9.1 out of 10"),
+]
+AWARD_TEXT = [f"Tripadvisor Travellers' Choice {y}" for y in TC_TEXT_YEARS] + [a for _, a in TRIPADVISOR + BOOKING]
 
 PHONE_HOTEL = ("+94 91 222 8822", "+94912228822")
 PHONE_MOBILE = ("+94 77 520 0029", "+94775200029")
@@ -110,6 +131,7 @@ def hotel_ld():
             for n in ["Rooftop infinity pool", "Restaurant", "Rooftop bar (Bonavista Lounge)", "Free beach shuttle",
                       "Air conditioning", "Free Wi-Fi", "Solar power"]
         ],
+        "award": AWARD_TEXT,
         "sameAs": list(SOCIAL.values()),
         "potentialAction": {"@type": "ReserveAction", "target": BOOK},
     }
@@ -157,6 +179,36 @@ def widget_panel(title="Check live availability", text=""):
     <noscript><a class="btn" href="{BOOK}">Check availability</a></noscript>
   </div>
 </div>"""
+
+
+def badge(key, alt):
+    w, h = AWARD_IMG[key]
+    return f'<img src="/images/awards/{key}.webp" width="{w // 2}" height="{h // 2}" alt="{e(alt)}" loading="lazy" decoding="async">'
+
+
+def awards_band(alt=False):
+    tiles = "".join(
+        f'<div class="award-tile" role="img" aria-label="Tripadvisor Travellers\' Choice {y}"><span>{y}</span><strong>Travellers’ Choice</strong><small>Tripadvisor</small></div>'
+        for y in TC_TEXT_YEARS)
+    ta = tiles + "".join(badge(k, a) for k, a in TRIPADVISOR)
+    bk = "".join(badge(k, a) for k, a in BOOKING)
+    return f"""<section class="band{' band--alt' if alt else ''} awards" aria-labelledby="awards-h">
+  <div class="wrap">
+    <div class="band__head"><div><p class="eyebrow">Guest-rated</p><h2 id="awards-h">Award-winning, year after year</h2>
+      <p class="muted">Every award here comes from real guest reviews.</p></div></div>
+    <div class="awards__grid">
+      <div class="awards__group">
+        <p class="awards__stat"><strong>Travellers' Choice</strong><span>Tripadvisor, every year from 2020 to 2026, including <b>Best of the Best 2022</b></span></p>
+        <div class="awards__row">{ta}</div>
+        <a class="link-arrow" href="{SOCIAL['Tripadvisor']}" rel="noopener">Read our Tripadvisor reviews</a>
+      </div>
+      <div class="awards__group">
+        <p class="awards__stat"><strong>9.4<small> / 10</small></strong><span>Booking.com guest rating, with Traveller Review Awards in 2022, 2023, 2024 and 2026</span></p>
+        <div class="awards__row">{bk}</div>
+      </div>
+    </div>
+  </div>
+</section>"""
 
 
 def faq_html(faqs):
@@ -366,7 +418,7 @@ def build_home():
                      "Sea-view boutique hotel in Unawatuna",
                      "Above the coast. Close to everything. Ten rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
                      eyebrow="Boutique Hotel · Rumassala · Galle Bay",
-                     extra=quickbook() + '<p class="note">Book direct for personal help with your stay · Free Jungle Beach shuttle</p>')}
+                     extra=quickbook() + '<p class="note">Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free Jungle Beach shuttle</p>')}
 
 <section class="band" aria-label="At a glance">
   <div class="wrap facts">
@@ -376,6 +428,8 @@ def build_home():
     <p><strong>2 km from Galle</strong><span>Galle Fort is about 10 minutes by tuk-tuk</span></p>
   </div>
 </section>
+
+{awards_band()}
 
 <section class="band band--alt" aria-labelledby="intro-h">
   <div class="wrap split">
@@ -701,7 +755,8 @@ def build_story():
   <div class="stack"><h2>Built around the view</h2><p class="lead">Timber, glass and green-draped walls, with every room turned towards the sea or the garden.</p>
     <div class="btns"><a class="btn" href="/rooms/">See the rooms</a><a class="btn btn--ghost" href="/sustainability/">Sustainability</a></div></div>
   {img("gallery/02", "Aerial view of Agnus Unawatuna surrounded by Rumassala forest", sizes="(max-width:900px) 100vw, 50vw")}
-</div></section>"""
+</div></section>
+{awards_band(alt=True)}"""
     write("/our-story/", page("/our-story/", "Our Story on Rumassala | Agnus Unawatuna",
                               "The family, architecture and Rumassala setting behind Agnus Unawatuna, an intimate boutique hotel overlooking the ocean and Galle Fort.",
                               body, hero_img="gallery/04", ld=[crumbs_ld("/our-story/", "Our story")]))
@@ -782,7 +837,8 @@ def build_book():
 <section class="band band--alt policy" aria-labelledby="pol-h"><div class="wrap split" style="align-items:flex-start">
   <div class="stack"><h2 id="pol-h">Cancellation policy</h2><p class="muted">Full terms on the <a href="/terms-and-conditions/">Terms &amp; conditions</a> page.</p></div>{POLICY}
 </div></section>
-<section class="band"><div class="wrap stack" style="max-width:760px"><h2>Why book direct?</h2>
+{awards_band()}
+<section class="band band--alt"><div class="wrap stack" style="max-width:760px"><h2>Why book direct?</h2>
 <ul class="dash"><li>Talk to the Agnus team about room choice, transfers and requests</li><li>Secure booking engine with live rates</li><li>Pay by card or bank transfer</li></ul>
 <p class="muted">You can also find us on the major travel websites.</p></div></section>"""
     write("/book-your-stay/", page("/book-your-stay/", "Book Direct | Agnus Unawatuna, Unawatuna",

@@ -188,3 +188,18 @@ details p{margin-top:12px;color:var(--cloud)}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.nav,.sticky,.quickbook{display:none}body{background:#fff;color:#000}}
+
+/* Awards (official Tripadvisor and Booking.com badges) */
+.awards__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(28px,4vw,56px)}
+.awards__group{display:grid;gap:20px;align-content:start}
+.awards__stat{display:grid;gap:6px;margin:0}
+.awards__stat strong{font:600 clamp(30px,3.2vw,44px)/1 var(--text);color:var(--white)}
+.awards__stat small{font-size:.5em;color:var(--mute)}
+.awards__stat span{color:var(--cloud)}.awards__stat b{color:var(--terra-text);font-weight:600}
+.awards__row{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.awards__row img{height:clamp(150px,16vw,200px);width:auto;flex:none;border-radius:10px;scroll-snap-align:start}
+.award-tile{flex:none;height:clamp(150px,16vw,200px);aspect-ratio:409/480;border-radius:10px;background:#143C5F;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;scroll-snap-align:start}
+.award-tile span{font:500 clamp(18px,1.8vw,24px)/1 var(--text);letter-spacing:.04em}
+.award-tile strong{font:700 clamp(17px,1.7vw,22px)/1.1 var(--text)}
+.award-tile small{font:600 13px/1 var(--text);opacity:.85;margin-top:6px}
+@media (min-width:900px){.awards__row{flex-wrap:wrap;overflow:visible}.awards__row img,.award-tile{height:150px}}
