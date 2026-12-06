@@ -871,6 +871,11 @@ def build_terms():
                                          "Booking conditions, payments, cancellations, child policy and terms of use for Agnus Unawatuna, operated by Agnus Hotels (Private) Limited.",
                                          body, ld=[crumbs_ld("/terms-and-conditions/", "Terms and conditions")]))
 
+# Menus served by the Agnus ERP. The ERP only opens them on the hotel network (the digital menus also
+# from approved countries), so they are linked from the guest Wi-Fi page only, not from public pages.
+MENU_DIGITAL = "https://erp.agnusuna.work/pos/digital-menus/"
+MENU_IN_ROOM = "https://erp.agnusuna.work/guests/in-room-menu/"
+
 APPS = [
     # (name, what it does, iOS App Store, Google Play, icon). Icons are the official App Store app icons.
     ("PickMe", "Tuk-tuks, cars and food delivery. Sri Lanka’s own ride app.", "https://apps.apple.com/lk/app/id1000163961",
@@ -895,7 +900,18 @@ def build_wifi():
     body = f"""<section class="hero hero--page wifi-hero">
   {img("gallery/18", "Rooftop infinity pool at Agnus Unawatuna", eager=True)}
   <div class="hero__in"><p class="eyebrow">Guest Wi-Fi</p><h1>Welcome to Agnus Unawatuna</h1>
-  <p class="lead">You’re connected. Here’s everything for today, from the weather to getting around.</p></div>
+  <p class="lead">You’re connected. Menus, today’s weather and getting around, all in one place.</p></div>
+</section>
+
+<section class="band band--tight menus-band" aria-labelledby="menus-h">
+  <div class="wrap">
+    <h2 id="menus-h" class="sr-only">Menus</h2>
+    <div class="menu-links">
+      <a class="menu-link" href="{MENU_DIGITAL}"><span class="menu-link__ic" aria-hidden="true">🍽️</span><span><strong>Restaurant &amp; bar menu</strong><small>Food, drinks and today’s specials</small></span><span class="menu-link__go" aria-hidden="true">→</span></a>
+      <a class="menu-link" href="{MENU_IN_ROOM}"><span class="menu-link__ic" aria-hidden="true">🛎️</span><span><strong>In-room dining</strong><small>Order to your room</small></span><span class="menu-link__go" aria-hidden="true">→</span></a>
+    </div>
+    <p class="muted menu-note">Menus open on the hotel Wi-Fi. Using mobile data? Connect to the Agnus Wi-Fi first, or ask reception.</p>
+  </div>
 </section>
 
 <section class="band wifi" aria-labelledby="wx-h">
