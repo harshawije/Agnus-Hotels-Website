@@ -94,7 +94,7 @@ p{margin:0}
 .dash li::before{content:"–";position:absolute;left:0;color:var(--terra-text);font-weight:700}
 
 /* Cards / grids */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px}
 .card{display:flex;flex-direction:column;gap:12px}
 .card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
 .card p{color:var(--mute)}
@@ -203,3 +203,5 @@ details p{margin-top:12px;color:var(--cloud)}
 .award-tile strong{font:700 clamp(17px,1.7vw,22px)/1.1 var(--text)}
 .award-tile small{font:600 13px/1 var(--text);opacity:.85;margin-top:6px}
 @media (min-width:900px){.awards__row{flex-wrap:wrap;overflow:visible}.awards__row img,.award-tile{height:150px}}
+/* Photo tiles in a grid: same shape regardless of the original photo's proportions */
+.tile{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}

@@ -647,9 +647,9 @@ def build_lounge():
   </div>
 </section>
 <section class="band band--alt"><div class="wrap grid">
-  {img("lounge/2", "Lounge chairs and bar on the rooftop at dusk", sizes="(max-width:700px) 100vw, 33vw", cls="card")}
-  {img("lounge/7", "Rooftop seating under a purple evening sky", sizes="(max-width:700px) 100vw, 33vw", cls="card")}
-  {img("lounge/3", "Sun setting behind clouds over Galle Bay", sizes="(max-width:700px) 100vw, 33vw", cls="card")}
+  {img("lounge/2", "Lounge chairs and bar on the rooftop at dusk", sizes="(max-width:700px) 100vw, 33vw", cls="tile")}
+  {img("lounge/7", "Rooftop seating under a purple evening sky", sizes="(max-width:700px) 100vw, 33vw", cls="tile")}
+  {img("lounge/3", "Sun setting behind clouds over Galle Bay", sizes="(max-width:700px) 100vw, 33vw", cls="tile")}
 </div></section>
 <section class="band"><div class="wrap stack" style="max-width:760px">
   <h2>Celebrations on the rooftop</h2>
