@@ -221,12 +221,18 @@ details p{margin-top:12px;color:var(--cloud)}
 .weather__facts dd{margin:4px 0 0;font-weight:600;color:var(--white)}
 .weather__days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .weather__days li{display:grid;grid-template-columns:48px 32px 1fr auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.app-tile{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:60px;border:1px solid rgba(255,255,255,.14);border-radius:12px;text-decoration:none;color:var(--white)}
-.app-tile:hover,.app-tile:focus-visible{border-color:var(--terra-text)}
-.app-tile__icon{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 18px var(--text)}
-.app-tile strong{display:block;font-size:16px}.app-tile small{display:block;color:var(--mute);font-size:13px}
-.app-tile__get{margin-left:auto;font-size:13px;font-weight:600;color:var(--terra-text);white-space:nowrap}
+.apps{display:grid;gap:14px}
+.app-card{display:flex;gap:16px;align-items:flex-start;padding:16px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1)}
+.app-card__icon{flex:none;width:64px;height:64px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.app-card__body{min-width:0;flex:1}
+.app-card h3{font:600 18px/1.2 var(--text);margin:2px 0 4px;color:var(--white)}
+.app-card p{margin:0 0 12px;color:var(--mute);font-size:14px;line-height:1.45}
+.store-btns{display:flex;flex-wrap:wrap;gap:8px}
+.store-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border-radius:10px;background:#000;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font:600 15px/1.1 var(--text);transition:border-color .15s,transform .15s}
+.store-btn svg{width:22px;height:22px;flex:none}
+.store-btn small{display:block;font-size:10px;font-weight:500;letter-spacing:.02em;opacity:.85}
+.store-btn:hover,.store-btn:focus-visible{border-color:#fff;transform:translateY(-1px)}
+.store-btn.is-other{opacity:.7}
 .sos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sos a{display:flex;gap:14px;align-items:baseline;min-height:44px;padding:8px 0;color:var(--white);text-decoration:none;border-top:1px solid rgba(255,255,255,.08)}
 .sos strong{font:700 24px var(--text);color:var(--terra-text);min-width:64px}

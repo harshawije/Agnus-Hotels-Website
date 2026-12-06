@@ -6,7 +6,7 @@ The complete site is in `public/`: plain HTML, CSS and images, so it needs no se
 - `content/terms.json` holds the Terms & conditions text. `images.json` and `awards.json` list image sizes.
 - `public/images/` holds the self-hosted WebP photos.
 - `public/_redirects` sends old Squarespace addresses to the new pages.
-- `public/_headers` sets caching rules.
+- `public/_headers` sets caching rules. Pages link to `site.css` and `site.js` with a content hash (`?v=…`), so visitors get the new version straight after each deploy.
 - Bookings go to Cloudbeds (property `nVLZPO`). The live widget is on `/rooms/` and `/book-your-stay/`.
 
 ## Publish on Cloudflare Pages (free)

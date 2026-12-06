@@ -78,11 +78,15 @@
     if (l) l.textContent = 'Check availability';
   });
 
-  // App tiles (guest Wi-Fi page): send guests to the right app store for their phone
+  // Ride-app cards (guest Wi-Fi page): put the store for this phone first, and dim the other one
   {
     const ua = navigator.userAgent;
     const os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : '';
-    if (os) document.querySelectorAll('.app-tile').forEach((a) => { if (a.dataset[os]) a.href = a.dataset[os]; });
+    if (os) document.querySelectorAll('.store-btns').forEach((g) => {
+      g.querySelectorAll('.store-btn').forEach((b) => {
+        if (b.dataset.store === os) g.prepend(b); else b.classList.add('is-other');
+      });
+    });
   }
 
   // Live Unawatuna weather (guest Wi-Fi page), from Open-Meteo: free, no key needed
@@ -98,11 +102,14 @@
       const hm = (t) => t ? t.slice(11, 16) : '–';
       const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short' });
       const LAT = 6.0096, LON = 80.2497;
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+      const get = (url) => {
+        const c = new AbortController(); const t = setTimeout(() => c.abort(), 10000);
+        return fetch(url, { signal: c.signal }).then((r) => { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); });
+      };
+      get('https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
         '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
         '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunset' +
         '&timezone=Asia%2FColombo&forecast_days=4')
-        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then((d) => {
           const c = d.current, w = wx(c.weather_code), dy = d.daily;
           $('icon').textContent = w[1];
@@ -122,9 +129,8 @@
           }).join('');
         })
         .catch(() => { $('desc').textContent = 'The forecast isn’t available right now. Please ask reception.'; });
-      fetch('https://marine-api.open-meteo.com/v1/marine?latitude=' + LAT + '&longitude=' + LON +
+      get('https://marine-api.open-meteo.com/v1/marine?latitude=' + LAT + '&longitude=' + LON +
         '&current=wave_height,sea_surface_temperature&timezone=Asia%2FColombo')
-        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then((d) => {
           const c = d.current;
           if (c.sea_surface_temperature == null && c.wave_height == null) return;

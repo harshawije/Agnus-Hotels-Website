@@ -9,6 +9,7 @@ so Google rankings and old links carry over. Images are self-hosted WebP in
 public/images (made from the Squarespace originals) so nothing depends on
 Squarespace once it is cancelled.
 """
+import hashlib
 import html
 import json
 import os
@@ -219,6 +220,11 @@ def faq_html(faqs):
     ) + "</div>"
 
 
+
+def asset_v(name):
+    """Short content hash for an asset, so each change gets a new URL and is never served stale from cache."""
+    return hashlib.sha1((Path(__file__).parent / "public" / "assets" / name).read_bytes()).hexdigest()[:10]
+
 def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None):
     """Wrap a page body in the shared head, header and footer."""
     canonical = SITE + path
@@ -256,7 +262,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={asset_v('site.css')}">
 {preload}
 {lds}
 </head>
@@ -297,7 +303,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
   <span>Book direct with the Agnus team</span>
   <div><a class="btn btn--ghost" href="{WA}">WhatsApp</a><a class="btn" href="/book-your-stay/">Book now</a></div>
 </div>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={asset_v('site.js')}" defer></script>
 </body>
 </html>
 """
@@ -866,11 +872,11 @@ def build_terms():
                                          body, ld=[crumbs_ld("/terms-and-conditions/", "Terms and conditions")]))
 
 APPS = [
-    # (name, tagline, iOS App Store, Google Play, website fallback, tile colour)
-    ("PickMe", "Tuk-tuks, cars & food", "https://apps.apple.com/lk/app/id1000163961",
-     "https://play.google.com/store/apps/details?id=com.pickme.passenger", "https://pickme.lk/", "#FFC20E"),
-    ("Uber", "Rides & Uber Eats", "https://apps.apple.com/lk/app/uber/id368677368",
-     "https://play.google.com/store/apps/details?id=com.ubercab", "https://www.uber.com/lk/en/", "#000000"),
+    # (name, what it does, iOS App Store, Google Play, icon). Icons are the official App Store app icons.
+    ("PickMe", "Tuk-tuks, cars and food delivery. Sri Lanka’s own ride app.", "https://apps.apple.com/lk/app/id1000163961",
+     "https://play.google.com/store/apps/details?id=com.pickme.passenger", "/images/apps/pickme.webp"),
+    ("Uber", "Rides and Uber Eats, using your usual Uber account.", "https://apps.apple.com/lk/app/uber/id368677368",
+     "https://play.google.com/store/apps/details?id=com.ubercab", "/images/apps/uber.webp"),
 ]
 
 
@@ -878,11 +884,14 @@ def build_wifi():
     """Guest Wi-Fi landing page. Set it as the redirect URL in the Wi-Fi hotspot settings.
     Not linked from the menu, not in the sitemap and marked noindex."""
     apps = "".join(
-        f"""<a class="app-tile" href="{web}" data-ios="{ios}" data-android="{android}" rel="noopener" target="_blank">
-  <span class="app-tile__icon" style="background:{colour};color:{'#1B1F27' if colour == '#FFC20E' else '#fff'}" aria-hidden="true">{name[0]}</span>
-  <span><strong>{name}</strong><small>{tag}</small></span><span class="app-tile__get">Get app</span></a>"""
-        for name, tag, ios, android, web, colour in APPS
-    )
+        f"""<article class="app-card">
+  <img class="app-card__icon" src="{icon}" alt="{name} app icon" width="64" height="64" loading="lazy">
+  <div class="app-card__body"><h3>{name}</h3><p>{tag}</p>
+    <div class="store-btns">
+      <a class="store-btn" data-store="ios" href="{ios}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small>Download on the</small>App Store</span></a>
+      <a class="store-btn" data-store="android" href="{android}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FFCE00" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.8 2.2c1.1.6 1.1 1.7 0 2.3z"/><path fill="#FF3A44" d="M16.8 15.4 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1z"/><path fill="#00F076" d="M16.8 8.6 5 1.9c-.5-.3-1-.3-1.4-.1l9.8 10.2z"/></svg><span><small>Get it on</small>Google Play</span></a>
+    </div></div>
+</article>""" for name, tag, ios, android, icon in APPS)
     body = f"""<section class="hero hero--page wifi-hero">
   {img("gallery/18", "Rooftop infinity pool at Agnus Unawatuna", eager=True)}
   <div class="hero__in"><p class="eyebrow">Guest Wi-Fi</p><h1>Welcome to Agnus Unawatuna</h1>
