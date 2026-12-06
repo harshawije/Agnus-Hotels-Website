@@ -15,7 +15,7 @@ The Cloudflare Pages project is connected to this repository:
 
 - Production branch: `master`
 - Framework preset: None, with no build command
-- Build output directory: `public`
+- Build output directory: `public` (also set in `wrangler.toml`, which Cloudflare reads on every deployment)
 
 Every push to `master` publishes the site. Run `python3 build.py` and commit the updated `public/` folder before pushing.
 
