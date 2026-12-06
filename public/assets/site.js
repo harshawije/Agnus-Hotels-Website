@@ -77,4 +77,62 @@
     const l = document.querySelector('.book__widget .submit_link');
     if (l) l.textContent = 'Check availability';
   });
+
+  // App tiles (guest Wi-Fi page): send guests to the right app store for their phone
+  {
+    const ua = navigator.userAgent;
+    const os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : '';
+    if (os) document.querySelectorAll('.app-tile').forEach((a) => { if (a.dataset[os]) a.href = a.dataset[os]; });
+  }
+
+  // Live Unawatuna weather (guest Wi-Fi page), from Open-Meteo: free, no key needed
+  {
+    const box = document.querySelector('[data-weather]');
+    if (box) {
+      const $ = (k) => box.querySelector('[data-wx-' + k + ']');
+      const WX = {0: ['Clear sky', '☀️'], 1: ['Mainly clear', '🌤️'], 2: ['Partly cloudy', '⛅'], 3: ['Overcast', '☁️'],
+        45: ['Fog', '🌫️'], 48: ['Fog', '🌫️'], 51: ['Light drizzle', '🌦️'], 53: ['Drizzle', '🌦️'], 55: ['Heavy drizzle', '🌧️'],
+        61: ['Light rain', '🌦️'], 63: ['Rain', '🌧️'], 65: ['Heavy rain', '🌧️'], 80: ['Light showers', '🌦️'], 81: ['Showers', '🌧️'],
+        82: ['Heavy showers', '⛈️'], 95: ['Thunderstorms', '⛈️'], 96: ['Thunderstorms', '⛈️'], 99: ['Thunderstorms', '⛈️']};
+      const wx = (c) => WX[c] || ['Mixed weather', '🌥️'];
+      const hm = (t) => t ? t.slice(11, 16) : '–';
+      const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short' });
+      const LAT = 6.0096, LON = 80.2497;
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunset' +
+        '&timezone=Asia%2FColombo&forecast_days=4')
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((d) => {
+          const c = d.current, w = wx(c.weather_code), dy = d.daily;
+          $('icon').textContent = w[1];
+          $('temp').textContent = Math.round(c.temperature_2m);
+          $('desc').textContent = w[0] + ' · today ' + Math.round(dy.temperature_2m_max[0]) + '° / ' + Math.round(dy.temperature_2m_min[0]) + '°';
+          $('feels').textContent = Math.round(c.apparent_temperature) + '°C';
+          $('hum').textContent = c.relative_humidity_2m + '%';
+          $('wind').textContent = Math.round(c.wind_speed_10m) + ' km/h';
+          $('rain').textContent = (dy.precipitation_probability_max[0] ?? '–') + '%';
+          $('uv').textContent = Math.round(dy.uv_index_max[0]);
+          $('sunset').textContent = hm(dy.sunset[0]);
+          $('days').innerHTML = dy.time.slice(1).map((t, i) => {
+            const x = wx(dy.weather_code[i + 1]);
+            return '<li><span>' + day(t) + '</span><span aria-hidden="true">' + x[1] + '</span><span>' +
+              Math.round(dy.temperature_2m_max[i + 1]) + '° / ' + Math.round(dy.temperature_2m_min[i + 1]) + '°</span>' +
+              '<span class="muted">' + (dy.precipitation_probability_max[i + 1] ?? '–') + '% rain</span></li>';
+          }).join('');
+        })
+        .catch(() => { $('desc').textContent = 'The forecast isn’t available right now. Please ask reception.'; });
+      fetch('https://marine-api.open-meteo.com/v1/marine?latitude=' + LAT + '&longitude=' + LON +
+        '&current=wave_height,sea_surface_temperature&timezone=Asia%2FColombo')
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((d) => {
+          const c = d.current;
+          if (c.sea_surface_temperature == null && c.wave_height == null) return;
+          $('sea').textContent = c.sea_surface_temperature != null ? Math.round(c.sea_surface_temperature) + '°C' : '–';
+          $('waves').textContent = c.wave_height != null ? c.wave_height.toFixed(1) + ' m' : '–';
+          box.querySelectorAll('[data-sea]').forEach((el) => { el.hidden = false; });
+        })
+        .catch(() => {});
+    }
+  }
 }

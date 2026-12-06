@@ -865,6 +865,106 @@ def build_terms():
                                          "Booking conditions, payments, cancellations, child policy and terms of use for Agnus Unawatuna, operated by Agnus Hotels (Private) Limited.",
                                          body, ld=[crumbs_ld("/terms-and-conditions/", "Terms and conditions")]))
 
+APPS = [
+    # (name, tagline, iOS App Store, Google Play, website fallback, tile colour)
+    ("PickMe", "Tuk-tuks, cars & food", "https://apps.apple.com/lk/app/id1000163961",
+     "https://play.google.com/store/apps/details?id=com.pickme.passenger", "https://pickme.lk/", "#FFC20E"),
+    ("Uber", "Rides & Uber Eats", "https://apps.apple.com/lk/app/uber/id368677368",
+     "https://play.google.com/store/apps/details?id=com.ubercab", "https://www.uber.com/lk/en/", "#000000"),
+]
+
+
+def build_wifi():
+    """Guest Wi-Fi landing page. Set it as the redirect URL in the Wi-Fi hotspot settings.
+    Not linked from the menu, not in the sitemap and marked noindex."""
+    apps = "".join(
+        f"""<a class="app-tile" href="{web}" data-ios="{ios}" data-android="{android}" rel="noopener" target="_blank">
+  <span class="app-tile__icon" style="background:{colour};color:{'#1B1F27' if colour == '#FFC20E' else '#fff'}" aria-hidden="true">{name[0]}</span>
+  <span><strong>{name}</strong><small>{tag}</small></span><span class="app-tile__get">Get app</span></a>"""
+        for name, tag, ios, android, web, colour in APPS
+    )
+    body = f"""<section class="hero hero--page wifi-hero">
+  {img("gallery/18", "Rooftop infinity pool at Agnus Unawatuna", eager=True)}
+  <div class="hero__in"><p class="eyebrow">Guest Wi-Fi</p><h1>Welcome to Agnus Unawatuna</h1>
+  <p class="lead">You’re connected. Here’s everything for today, from the weather to getting around.</p></div>
+</section>
+
+<section class="band wifi" aria-labelledby="wx-h">
+  <div class="wrap wifi__grid">
+    <article class="panel weather" data-weather aria-live="polite">
+      <p class="eyebrow">Unawatuna weather</p>
+      <h2 id="wx-h" class="sr-only">Unawatuna weather</h2>
+      <div class="weather__now">
+        <span class="weather__icon" data-wx-icon>⛅</span>
+        <div><p class="weather__temp"><span data-wx-temp>–</span>°C</p><p data-wx-desc class="muted">Loading the latest forecast…</p></div>
+      </div>
+      <dl class="weather__facts">
+        <div><dt>Feels like</dt><dd data-wx-feels>–</dd></div>
+        <div><dt>Humidity</dt><dd data-wx-hum>–</dd></div>
+        <div><dt>Wind</dt><dd data-wx-wind>–</dd></div>
+        <div><dt>Rain today</dt><dd data-wx-rain>–</dd></div>
+        <div><dt>UV index</dt><dd data-wx-uv>–</dd></div>
+        <div><dt>Sunset</dt><dd data-wx-sunset>–</dd></div>
+        <div data-sea hidden><dt>Sea</dt><dd data-wx-sea>–</dd></div>
+        <div data-sea hidden><dt>Waves</dt><dd data-wx-waves>–</dd></div>
+      </dl>
+      <ol class="weather__days" data-wx-days></ol>
+      <p class="note">Forecast by Open-Meteo. Sea conditions change quickly; always check before swimming.</p>
+    </article>
+
+    <div class="stack">
+      <article class="panel">
+        <p class="eyebrow">Getting around</p>
+        <h2>Ride apps that work here</h2>
+        <div class="apps">{apps}</div>
+        <p class="muted">Prefer a local tuk-tuk? Ask reception and we’ll call one for you.</p>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">Talk to us</p>
+        <h2>The Agnus team</h2>
+        <div class="btns"><a class="btn" href="{WA}">WhatsApp us</a><a class="btn btn--ghost" href="tel:{PHONE_HOTEL[1]}">Call reception</a></div>
+        <p class="muted">Hotel {PHONE_HOTEL[0]} · Mobile {PHONE_MOBILE[0]} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt" aria-labelledby="stay-h">
+  <div class="wrap">
+    <h2 id="stay-h" style="margin-bottom:24px">During your stay</h2>
+    <div class="grid">
+      <div class="sage"><h3>Breakfast</h3><p>Made to order in the second-floor Main Restaurant. For a Sri Lankan breakfast, please let us know the day before.</p></div>
+      <div class="sage"><h3>Free beach shuttle</h3><p>Drop-off and pick-up at Jungle Beach, and a one-way drop-off at Unawatuna Beach. Ask reception for today’s times.</p></div>
+      <div class="sage"><h3>Bonavista Lounge</h3><p>Rooftop drinks and light dishes beside the infinity pool. Best at sunset.</p></div>
+      <div class="sage"><h3>Tours &amp; transfers</h3><p>Whale watching, Galle Fort, safaris and airport transfers. We’re happy to arrange them.</p></div>
+    </div>
+    <div class="btns" style="margin-top:28px"><a class="btn btn--ghost" href="/restaurant/">Food &amp; drinks</a><a class="btn btn--ghost" href="/things-to-do/">Things to do</a><a class="btn btn--ghost" href="/beaches-near-agnus-unawatuna/">Beaches guide</a></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="sos-h">
+  <div class="wrap wifi__grid">
+    <article class="panel">
+      <p class="eyebrow">In an emergency</p>
+      <h2 id="sos-h">Sri Lanka emergency numbers</h2>
+      <ul class="sos">
+        <li><a href="tel:119"><strong>119</strong> Police</a></li>
+        <li><a href="tel:1990"><strong>1990</strong> Ambulance (Suwa Seriya, free)</a></li>
+        <li><a href="tel:110"><strong>110</strong> Fire &amp; rescue</a></li>
+      </ul>
+      <p class="muted">Then let reception know on {PHONE_HOTEL[0]} so we can help.</p>
+    </article>
+    <article class="panel">
+      <p class="eyebrow">Enjoying your stay?</p>
+      <h2>Tell other travellers</h2>
+      <p class="muted">Reviews from guests are how we’ve won Travellers’ Choice every year since 2020. A few words mean a lot to our team.</p>
+      <div class="btns"><a class="btn" href="{SOCIAL['Tripadvisor']}" rel="noopener" target="_blank">Review us on Tripadvisor</a><a class="btn btn--ghost" href="/book-your-stay/">Book your next stay</a></div>
+    </article>
+  </div>
+</section>"""
+    html_ = page("/internet/", "Wi-Fi connected | Agnus Unawatuna", "Welcome to Agnus Unawatuna: today’s weather, getting around and hotel information.", body)
+    write("/internet/", html_.replace('<meta name="theme-color"', '<meta name="robots" content="noindex, nofollow">\n<meta name="theme-color"'))
+
 
 def build_404():
     body = f"""{hero("lounge/3", "Sunset over Galle Bay", "This page has drifted out to sea",
@@ -882,6 +982,9 @@ def build_meta():
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     # Old Squarespace addresses -> new pages (Cloudflare Pages and Netlify read this file).
     (OUT / "_redirects").write_text("""/home  /  301
+/wifi  /internet/  301
+/wi-fi  /internet/  301
+/guest  /internet/  301
 /gallery-index-maple  /gallery/  301
 /our-history  /our-story/  301
 /book  /book-your-stay/  301
@@ -902,6 +1005,6 @@ def build_meta():
 if __name__ == "__main__":
     for fn in [build_home, build_rooms, build_restaurant, build_lounge, build_things, build_beaches, build_gallery,
                build_story, build_sustainability, build_events, build_faq, build_contact, build_book, build_terms,
-               build_404, build_meta]:
+               build_wifi, build_404, build_meta]:
         fn()
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)

@@ -205,3 +205,28 @@ details p{margin-top:12px;color:var(--cloud)}
 @media (min-width:900px){.awards__row{flex-wrap:wrap;overflow:visible}.awards__row img,.award-tile{height:150px}}
 /* Photo tiles in a grid: same shape regardless of the original photo's proportions */
 .tile{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
+
+/* Guest Wi-Fi page */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wifi-hero{min-height:min(48vh,420px)}
+.wifi__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.panel{background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.panel h2{font-size:clamp(22px,2.2vw,28px)}
+.weather__now{display:flex;align-items:center;gap:18px}
+.weather__icon{font-size:56px;line-height:1}
+.weather__temp{font:600 clamp(44px,5vw,64px)/1 var(--text);margin:0;color:var(--white)}
+.weather__facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin:6px 0 0}
+.weather__facts div{background:rgba(255,255,255,.04);border-radius:8px;padding:10px 12px}
+.weather__facts dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.weather__facts dd{margin:4px 0 0;font-weight:600;color:var(--white)}
+.weather__days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.weather__days li{display:grid;grid-template-columns:48px 32px 1fr auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.app-tile{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:60px;border:1px solid rgba(255,255,255,.14);border-radius:12px;text-decoration:none;color:var(--white)}
+.app-tile:hover,.app-tile:focus-visible{border-color:var(--terra-text)}
+.app-tile__icon{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 18px var(--text)}
+.app-tile strong{display:block;font-size:16px}.app-tile small{display:block;color:var(--mute);font-size:13px}
+.app-tile__get{margin-left:auto;font-size:13px;font-weight:600;color:var(--terra-text);white-space:nowrap}
+.sos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sos a{display:flex;gap:14px;align-items:baseline;min-height:44px;padding:8px 0;color:var(--white);text-decoration:none;border-top:1px solid rgba(255,255,255,.08)}
+.sos strong{font:700 24px var(--text);color:var(--terra-text);min-width:64px}
