@@ -131,7 +131,7 @@ def hotel_ld():
         "petsAllowed": False,
         "amenityFeature": [
             {"@type": "LocationFeatureSpecification", "name": n, "value": True}
-            for n in ["Rooftop infinity pool", "Restaurant", "Rooftop bar (Bonavista Lounge)", "Free beach shuttle",
+            for n in ["Rooftop infinity pool", "Restaurant", "Rooftop bar (Bonavista Lounge)", "Free tuk-tuk beach shuttle",
                       "Air conditioning", "Free Wi-Fi", "Solar power"]
         ],
         "award": AWARD_TEXT,
@@ -389,7 +389,8 @@ ROOMS = [
 FAQS = [
     ("What kind of hotel is Agnus Unawatuna?", "An intimate 10-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
     ("Is Agnus Unawatuna a beachfront hotel?", "No. Agnus is a hillside sea-view hotel, not a beachfront property. Its elevated Rumassala setting gives panoramic ocean views while keeping you close to the beaches around Unawatuna."),
-    ("How far are the beaches, and is there a shuttle?", "The nearest beach, Jungle Beach, is about a 10-minute walk. We run a complimentary shuttle to Jungle Beach with drop-off and pick-up, and a complimentary one-way drop-off to Unawatuna Beach."),
+    ("How far are the beaches, and is there a shuttle?", "The nearest beach, Jungle Beach, is about a 10-minute walk. Our free tuk-tuk shuttle takes you to Jungle Beach and picks you up again, and gives you a free one-way drop-off at Unawatuna Beach."),
+    ("Do you offer airport transfers?", "Yes. We can arrange a private car to and from Bandaranaike International Airport (Colombo) and other arrival points. Airport transfers are not included in the room rate and are charged separately; send us your flight details for a quote."),
     ("How close is Agnus to Galle Fort?", "Galle Fort is about 10 minutes by tuk-tuk, depending on traffic, so it is easy to explore its streets, museums, shops and restaurants and come back to a quieter hillside."),
     ("What room categories are available?", "Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Oceanview Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room."),
     ("Do all rooms have a full ocean view?", "No. The Panoramic Double and Deluxe Twin have the strongest sea views. Deluxe Oceanview rooms have partial sea views framed by greenery, Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
@@ -412,6 +413,37 @@ POLICY = """<dl>
 
 
 # ---------------------------------------------------------------- pages
+
+def shuttle_section(*, photos=True, alt=False, guest=False, link=("/beaches-near-agnus-unawatuna/", "Beaches guide")):
+    """Free tuk-tuk beach shuttle: Jungle Beach there and back, Unawatuna Beach one way."""
+    routes = [
+        ("explore/jungle-beach", "Jungle Beach from above", "Free · there and back", "Jungle Beach",
+         "We drop you off and pick you up. The nearest beach, a quiet cove below Rumassala, about 10 minutes on foot if you’d rather walk."),
+        ("explore/unawatuna-beach", "Unawatuna Beach with palm trees", "Free · one way", "Unawatuna Beach",
+         "We drop you off at the main bay, with its cafés and restaurants. For the ride back, take a tuk-tuk or PickMe, or ask us to arrange one."),
+    ]
+    cards = "".join(
+        f"""<article class="route{'' if photos else ' route--compact'}">
+      {img(im, alt_, sizes="(max-width:700px) 100vw, 50vw") if photos else ''}
+      <div class="route__body"><span class="route__badge">{badge}</span><h3>{name}</h3><p>{text}</p></div>
+    </article>""" for im, alt_, badge, name, text in routes)
+    cta = (f'<div class="btns"><a class="btn" href="{WA}">WhatsApp reception</a><a class="btn btn--ghost" href="tel:{PHONE_HOTEL[1]}">Call reception</a></div>'
+           if guest else f'<p><a class="link-arrow" href="{link[0]}">{link[1]}</a></p>')
+    return f"""<section class="band{' band--alt' if alt else ''}" aria-labelledby="shuttle-h">
+  <div class="wrap shuttle">
+    <div class="shuttle__head">
+      <p class="eyebrow">Free tuk-tuk shuttle</p>
+      <h2 id="shuttle-h">Your ride to the beach is on us</h2>
+      <p class="lead">Hop in one of our tuk-tuks, including our locally made electric one, and we’ll take you down to the sand.</p>
+      <p class="muted">Ask reception for today’s times and we’ll have the tuk-tuk ready.</p>
+      {cta}
+    </div>
+    <div class="shuttle__routes">{cards}</div>
+    <p class="muted shuttle__note"><strong>Airport transfers</strong> aren’t part of the free shuttle, but we can arrange a private car to and from the airport at an extra charge. Send us your flight details for a quote.</p>
+  </div>
+</section>"""
+
+
 def build_home():
     room_cards = "".join(
         f"""<article class="card">
@@ -426,13 +458,13 @@ def build_home():
                      "Sea-view boutique hotel in Unawatuna",
                      "Above the coast. Close to everything. Ten rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
                      eyebrow="Boutique Hotel · Rumassala · Galle Bay",
-                     extra=quickbook() + '<p class="note">Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free Jungle Beach shuttle</p>')}
+                     extra=quickbook() + '<p class="note">Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free tuk-tuk beach shuttle</p>')}
 
 <section class="band" aria-label="At a glance">
   <div class="wrap facts">
     <p><strong>10 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
     <p><strong>Rooftop pool</strong><span>Infinity pool and Bonavista Lounge over Galle Bay</span></p>
-    <p><strong>10-minute walk</strong><span>To Jungle Beach, with a free shuttle there and back</span></p>
+    <p><strong>10-minute walk</strong><span>To Jungle Beach, or take our free tuk-tuk there and back</span></p>
     <p><strong>2 km from Galle</strong><span>Galle Fort is about 10 minutes by tuk-tuk</span></p>
   </div>
 </section>
@@ -446,13 +478,14 @@ def build_home():
       <h2 id="intro-h">A quiet hillside with the whole bay in view</h2>
       <hr class="rule">
       <p class="lead">Agnus Unawatuna sits on Rumassala, between Unawatuna and Galle. From the rooms, the rooftop pool and Bonavista Lounge you look across Galle Bay and the Indian Ocean to the historic Dutch Fort.</p>
-      <p class="muted">We are not a beachfront hotel, and that is the point: it is calm up here. Jungle Beach is a 10-minute walk, and our complimentary shuttle drops you off and picks you up.</p>
+      <p class="muted">We are not a beachfront hotel, and that is the point: it is calm up here. Jungle Beach is a 10-minute walk, and our free tuk-tuk takes you there and back.</p>
       <p><a class="link-arrow" href="/our-story/">Our story</a></p>
     </div>
     {img("gallery/18", "Rooftop infinity pool deck with sun loungers and umbrellas above the sea", sizes="(max-width:900px) 100vw, 50vw")}
   </div>
 </section>
 
+{shuttle_section()}
 <section class="band" aria-labelledby="rooms-h" style="padding-left:0;padding-right:0">
   <div class="band__head" style="padding:0 var(--pad)">
     <div><p class="eyebrow">Rooms</p><h2 id="rooms-h">Five ways to wake up here</h2>
@@ -476,7 +509,7 @@ def build_home():
         <p class="card__num">Morning</p><h3>Breakfast, made to order</h3><p>In the second-floor Main Restaurant, looking out to Galle Bay. Ask for a Sri Lankan breakfast the day before.</p>
         <a class="link-arrow" href="/restaurant/">Food &amp; drinks</a></article>
       <article class="card">{img("explore/jungle-beach", "Jungle Beach cove below Rumassala from above", sizes="(max-width:700px) 100vw, 33vw")}
-        <p class="card__num">Midday</p><h3>Jungle Beach</h3><p>Ten minutes on foot, or take our complimentary shuttle there and back.</p>
+        <p class="card__num">Midday</p><h3>Jungle Beach</h3><p>Ten minutes on foot, or take our free tuk-tuk there and back.</p>
         <a class="link-arrow" href="/beaches-near-agnus-unawatuna/">Beaches guide</a></article>
       <article class="card">{img("lounge/1", "Bonavista Lounge on the rooftop at dusk", sizes="(max-width:700px) 100vw, 33vw")}
         <p class="card__num">Sunset</p><h3>Bonavista Lounge</h3><p>Cocktails and sharing plates by the infinity pool as the Galle skyline lights up.</p>
@@ -677,9 +710,9 @@ def build_lounge():
 
 PLACES = [
     ("jungle-beach", "Jungle Beach", "Aerial view of Jungle Beach and the Rumassala headland", "About a 10-minute walk · free shuttle both ways",
-     "The nearest beach to Agnus, set below the Rumassala hillside and quieter than the main bay. Our complimentary shuttle drops you off and picks you up. Sea conditions change, so always check before swimming or snorkelling.", "Photo: Suresh Atapattu"),
+     "The nearest beach to Agnus, set below the Rumassala hillside and quieter than the main bay. Our free tuk-tuk drops you off and picks you up. Sea conditions change, so always check before swimming or snorkelling.", "Photo: Suresh Atapattu"),
     ("unawatuna-beach", "Unawatuna Beach", "Unawatuna Beach with palm trees and a fishing boat", "Free one-way drop-off",
-     "A curved bay with cafés, restaurants and places to relax. Our complimentary one-way shuttle takes you there; reception can help with your return.", "Photo: Harsha Wijewardene"),
+     "A curved bay with cafés, restaurants and places to relax. Our free tuk-tuk drops you off; reception can help with your return.", "Photo: Harsha Wijewardene"),
     ("galle-fort", "Galle Fort", "Aerial view of Galle Fort", "About 10 minutes by tuk-tuk",
      "A UNESCO World Heritage Site, first established by the Portuguese and later fortified by the Dutch. Walk the ramparts in the late afternoon, then explore the museums, galleries, cafés and independent shops.", "Photo: Suresh Atapattu"),
     ("peace-pagoda", "Japanese Peace Pagoda", "The Japanese Peace Pagoda on Rumassala above the bay", "On Rumassala",
@@ -710,20 +743,21 @@ def build_things():
 
 
 def build_beaches():
-    faqs = [("Can you walk to the beach from Agnus?", "Yes. Jungle Beach is about a 10-minute walk. Rumassala is hilly, so if you prefer not to walk, use our complimentary Jungle Beach shuttle."),
-            ("Is there a free beach shuttle?", "Yes: drop-off and pick-up at Jungle Beach, and a one-way drop-off at Unawatuna Beach. Please confirm times with reception."),
+    faqs = [("Can you walk to the beach from Agnus?", "Yes. Jungle Beach is about a 10-minute walk. Rumassala is hilly, so if you prefer not to walk, use our free tuk-tuk shuttle."),
+            ("Is there a free beach shuttle?", "Yes. Our free tuk-tuk shuttle drops you off and picks you up at Jungle Beach, and gives you a one-way drop-off at Unawatuna Beach. Please confirm times with reception."),
             ("Is Agnus a beachfront hotel?", "No. Agnus sits above the coast on Rumassala, which gives panoramic views across Galle Bay from selected rooms, the rooftop pool and Bonavista Lounge.")]
     body = f"""{hero("gallery/07", "Golden sand and turquoise water at Jungle Beach",
-                     "Beaches near Agnus Unawatuna", "Jungle Beach is a 10-minute walk, with a free shuttle there and back. Unawatuna Beach includes a free drop-off.", crumb="Beaches guide")}
+                     "Beaches near Agnus Unawatuna", "Jungle Beach is a 10-minute walk, with a free tuk-tuk there and back. Unawatuna Beach includes a free drop-off.", crumb="Beaches guide")}
+{shuttle_section(photos=False, alt=True, link=("/book-your-stay/", "Book your stay"))}
 <section class="band"><div class="wrap split">
   <div class="stack"><p class="eyebrow">Nearest beach</p><h2>Jungle Beach</h2><hr class="rule">
-    <p class="lead">About a 10-minute walk from the hotel. Our complimentary shuttle includes both drop-off and pick-up.</p>
+    <p class="lead">About a 10-minute walk from the hotel. Our free tuk-tuk drops you off and picks you up.</p>
     <p class="muted">A quieter cove below the Rumassala hillside. Check sea conditions before swimming.</p></div>
   {img("explore/jungle-beach", "Jungle Beach from above", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
 <section class="band band--alt"><div class="wrap split split--rev">
   <div class="stack"><p class="eyebrow">For a longer beach day</p><h2>Unawatuna Beach</h2><hr class="rule">
-    <p class="lead">A popular bay with places to eat and drink. We provide a complimentary one-way drop-off; you arrange the return.</p></div>
+    <p class="lead">A popular bay with places to eat and drink. Our free tuk-tuk drops you off; for the ride back, take a tuk-tuk or PickMe.</p></div>
   {img("explore/unawatuna-beach", "Unawatuna Beach with palm trees", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
 <section class="band"><div class="wrap"><h2 style="margin-bottom:24px">Beach questions</h2>{faq_html(faqs)}
@@ -836,7 +870,7 @@ def build_contact():
       Hotel <a href="tel:{PHONE_HOTEL[1]}">{PHONE_HOTEL[0]}</a><br>
       Mobile &amp; WhatsApp <a href="tel:{PHONE_MOBILE[1]}">{PHONE_MOBILE[0]}</a></p>
     <div class="btns"><a class="btn" href="{WA}">WhatsApp us</a><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Agnus+Unawatuna+Rumassala">Get directions</a></div>
-    <div class="sage" style="margin-top:12px"><h3>Arriving</h3><p>Rumassala is hilly and some lanes are narrow. Tell us your arrival time and we can help with directions or arrange airport and station transfers.</p></div>
+    <div class="sage" style="margin-top:12px"><h3>Arriving</h3><p>Rumassala is hilly and some lanes are narrow. Tell us your arrival time and we can help with directions or arrange airport and station transfers (charged separately).</p></div>
   </div>
   <iframe class="map" title="Map showing Agnus Unawatuna on Rumassala" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
     src="https://www.google.com/maps?q=Agnus+Unawatuna,+Bonavista+Road,+Rumassala,+Unawatuna&amp;output=embed"></iframe>
@@ -967,14 +1001,14 @@ def build_wifi():
   </div>
 </section>
 
-<section class="band band--alt" aria-labelledby="stay-h">
+{shuttle_section(photos=False, alt=True, guest=True)}
+<section class="band" aria-labelledby="stay-h">
   <div class="wrap">
     <h2 id="stay-h" style="margin-bottom:24px">During your stay</h2>
     <div class="grid">
       <div class="sage"><h3>Breakfast</h3><p>Made to order in the second-floor Main Restaurant. For a Sri Lankan breakfast, please let us know the day before.</p></div>
-      <div class="sage"><h3>Free beach shuttle</h3><p>Drop-off and pick-up at Jungle Beach, and a one-way drop-off at Unawatuna Beach. Ask reception for today’s times.</p></div>
       <div class="sage"><h3>Bonavista Lounge</h3><p>Rooftop drinks and light dishes beside the infinity pool. Best at sunset.</p></div>
-      <div class="sage"><h3>Tours &amp; transfers</h3><p>Whale watching, Galle Fort, safaris and airport transfers. We’re happy to arrange them.</p></div>
+      <div class="sage"><h3>Tours &amp; transfers</h3><p>Whale watching, Galle Fort and safaris, plus private airport transfers (charged separately). We’re happy to arrange them.</p></div>
     </div>
     <div class="btns" style="margin-top:28px"><a class="btn btn--ghost" href="/restaurant/">Food &amp; drinks</a><a class="btn btn--ghost" href="/things-to-do/">Things to do</a><a class="btn btn--ghost" href="/beaches-near-agnus-unawatuna/">Beaches guide</a></div>
   </div>
