@@ -12,7 +12,6 @@ Squarespace once it is cancelled.
 import hashlib
 import html
 import json
-import math
 import os
 from datetime import date
 from pathlib import Path
@@ -27,13 +26,14 @@ TODAY = date.today().isoformat()
 IMG = json.loads((ROOT / "images.json").read_text())
 AWARD_IMG = json.loads((ROOT / "awards.json").read_text())
 
-# Award badges from the hotel's Google Drive (official files from Tripadvisor and Booking.com).
+# Award badges: official files from Tripadvisor and Booking.com.
+# Travellers' Choice 2026 and 2025: the winner certificates from Tripadvisor (Top 10% worldwide).
+# Travellers' Choice 2024: Tripadvisor's 2024 award logo, as sent to the printers in May 2024.
 # The 2020 and 2021 Booking.com awards were issued under the hotel's former name, Agnus Luxury Villa.
-# Travellers' Choice 2024 (owner-confirmed), 2025 and 2026 (Tripadvisor winner emails): no badge files
-# yet, so they show as text tiles. To use the official badges, add public/images/awards/tc-2026.webp etc.
-# and move the year into TRIPADVISOR below.
-TC_TEXT_YEARS = ["2026", "2025", "2024"]
 TRIPADVISOR = [
+    ("tc-2026", "Tripadvisor Travellers' Choice 2026: top 10% worldwide"),
+    ("tc-2025", "Tripadvisor Travellers' Choice 2025: top 10% worldwide"),
+    ("tc-2024", "Tripadvisor Travellers' Choice Awards 2024"),
     ("tc-2023", "Tripadvisor Travellers' Choice 2023"),
     ("tc-2022-botb", "Tripadvisor Travellers' Choice Best of the Best 2022"),
     ("tc-2021", "Tripadvisor Travellers' Choice 2021"),
@@ -47,7 +47,7 @@ BOOKING = [
     ("bk-2021", "Booking.com Traveller Review Awards 2021: 9.1 out of 10, awarded as Agnus Luxury Villa"),
     ("bk-2020", "Booking.com Traveller Review Awards 2020: 9.1 out of 10, awarded as Agnus Luxury Villa"),
 ]
-AWARD_TEXT = [f"Tripadvisor Travellers' Choice {y}" for y in TC_TEXT_YEARS] + [a for _, a in TRIPADVISOR + BOOKING]
+AWARD_TEXT = [a for _, a in TRIPADVISOR + BOOKING]
 
 PHONE_HOTEL = ("+94 91 222 8822", "+94912228822")
 PHONE_MOBILE = ("+94 77 520 0029", "+94775200029")
@@ -186,30 +186,6 @@ def widget_panel(title="Check live availability", text=""):
 
 
 
-def tc_tile_svg(year):
-    """Our own Travellers' Choice tile for years without an official badge file. Not Tripadvisor's
-    artwork (no owl logo): our laurel and stars, stating the award and the year."""
-    leaves = []
-    for side in (-1, 1):
-        for k in range(7):
-            deg = (150 + k * 17) if side < 0 else (30 - k * 17)   # sides and bottom of the ring only
-            a = math.radians(deg)
-            cx, cy = 204 + 94 * math.cos(a), 282 - 94 * math.sin(a)
-            rot = -deg + side * 25
-            leaves.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="9" ry="21" transform="rotate({rot:.1f} {cx:.1f} {cy:.1f})"/>')
-    star = "M0,-15 L4.4,-4.6 15.6,-4.6 6.6,2.2 9.8,13 0,6.4 -9.8,13 -6.6,2.2 -15.6,-4.6 -4.4,-4.6Z"
-    stars = "".join(f'<path d="{star}" transform="translate({204 + dx} {y})"/>' for dx, y in
-                    ((-34, 262), (0, 252), (34, 262), (-17, 296), (17, 296)))
-    return f"""<svg class="award-svg" viewBox="0 0 409 480" role="img" aria-label="Travellers’ Choice {year}, Tripadvisor">
-  <rect width="409" height="480" rx="30" fill="#143C5F"/>
-  <text x="204" y="92" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-weight="500" font-size="40" letter-spacing="2">{year}</text>
-  <text x="204" y="150" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="44">Travellers’</text>
-  <text x="204" y="198" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="44">Choice</text>
-  <g fill="#fff" opacity=".9">{''.join(leaves)}</g>
-  <circle cx="204" cy="282" r="62" fill="none" stroke="#fff" stroke-width="6"/>
-  <g fill="#F2C14E">{stars}</g>
-  <text x="204" y="428" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="34">Tripadvisor</text>
-</svg>"""
 
 def badge(key, alt):
     w, h = AWARD_IMG[key]
@@ -217,9 +193,7 @@ def badge(key, alt):
 
 
 def awards_band(alt=False):
-    tiles = "".join(
-        tc_tile_svg(y) for y in TC_TEXT_YEARS)
-    ta = tiles + "".join(badge(k, a) for k, a in TRIPADVISOR)
+    ta = "".join(badge(k, a) for k, a in TRIPADVISOR)
     bk = "".join(badge(k, a) for k, a in BOOKING)
     return f"""<section class="band{' band--alt' if alt else ''} awards" aria-labelledby="awards-h">
   <div class="wrap">
