@@ -611,6 +611,14 @@ def build_restaurant():
     {img("gallery/24", "Main Restaurant with timber ceiling and sea view windows", sizes="(max-width:900px) 100vw, 50vw")}
   </div>
 </section>
+<section class="band band--alt menus-band" aria-labelledby="menus-h">
+  <div class="wrap">
+    <p class="eyebrow">Menus</p>
+    <h2 id="menus-h" style="margin-bottom:20px">Our menus</h2>
+    {menu_links()}
+    <p class="muted menu-note">Staying with us? Menus open on the hotel Wi-Fi. Planning a visit? Email <a href="mailto:{EMAIL}">{EMAIL}</a> and we’ll send you the latest menu.</p>
+  </div>
+</section>
 <section class="band band--alt" aria-labelledby="food-h">
   <div class="wrap"><h2 id="food-h" style="margin-bottom:28px">From our kitchen</h2><div class="grid">{grid}</div></div>
 </section>
@@ -872,9 +880,17 @@ def build_terms():
                                          body, ld=[crumbs_ld("/terms-and-conditions/", "Terms and conditions")]))
 
 # Menus served by the Agnus ERP. The ERP only opens them on the hotel network (the digital menus also
-# from approved countries), so they are linked from the guest Wi-Fi page only, not from public pages.
+# from approved countries); everyone else sees the ERP's "Access restricted" page.
 MENU_DIGITAL = "https://erp.agnusuna.work/pos/digital-menus/"
 MENU_IN_ROOM = "https://erp.agnusuna.work/guests/in-room-menu/"
+
+
+def menu_links():
+    """The two ERP menu buttons, shared by the Food & Drinks and guest Wi-Fi pages."""
+    return f"""<div class="menu-links">
+      <a class="menu-link" href="{MENU_DIGITAL}"><span class="menu-link__ic" aria-hidden="true">🍽️</span><span><strong>Restaurant &amp; bar menu</strong><small>Food, drinks and today’s specials</small></span><span class="menu-link__go" aria-hidden="true">→</span></a>
+      <a class="menu-link" href="{MENU_IN_ROOM}"><span class="menu-link__ic" aria-hidden="true">🛎️</span><span><strong>In-room dining</strong><small>Order to your room</small></span><span class="menu-link__go" aria-hidden="true">→</span></a>
+    </div>"""
 
 APPS = [
     # (name, what it does, iOS App Store, Google Play, icon). Icons are the official App Store app icons.
@@ -906,10 +922,7 @@ def build_wifi():
 <section class="band band--tight menus-band" aria-labelledby="menus-h">
   <div class="wrap">
     <h2 id="menus-h" class="sr-only">Menus</h2>
-    <div class="menu-links">
-      <a class="menu-link" href="{MENU_DIGITAL}"><span class="menu-link__ic" aria-hidden="true">🍽️</span><span><strong>Restaurant &amp; bar menu</strong><small>Food, drinks and today’s specials</small></span><span class="menu-link__go" aria-hidden="true">→</span></a>
-      <a class="menu-link" href="{MENU_IN_ROOM}"><span class="menu-link__ic" aria-hidden="true">🛎️</span><span><strong>In-room dining</strong><small>Order to your room</small></span><span class="menu-link__go" aria-hidden="true">→</span></a>
-    </div>
+    {menu_links()}
     <p class="muted menu-note">Menus open on the hotel Wi-Fi. Using mobile data? Connect to the Agnus Wi-Fi first, or ask reception.</p>
   </div>
 </section>
