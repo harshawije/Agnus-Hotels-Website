@@ -403,12 +403,13 @@ FAQS = [
     ("Can I see the menu before I arrive?", f"Yes. Email {EMAIL} and we’ll send you the latest menu. During your stay, the restaurant, bar and in-room dining menus open on the hotel Wi-Fi."),
     ("What are the check-in and check-out times?", "Check-in is from 2pm and check-out is by 12 noon. If you’re arriving early or leaving late, let us know and we’ll help where we can."),
     ("Is there Wi-Fi?", "Yes, Wi-Fi is free for all guests. Once you connect, our guest page has the menus, today’s weather and ride apps."),
-    ("Are children welcome?", "Yes. Children under 5 stay free on existing bedding. Children aged 6 to 11, up to two sharing their parents’ room, stay on existing bedding and pay 50% of meal rates."),
+    ("Are children welcome?", "Yes. Children under 5 stay free in their parents’ room, and an extra bed is charged if you need one. Their meals are free when they share from your plate; if they order their own dishes, those are charged. Children aged 6 to 11, up to two sharing their parents’ room, stay on existing bedding and pay 50% of meal rates."),
     ("Are cots or cribs available?", "A crib can be requested before arrival, subject to availability. Please tell us the child’s age and your room category."),
     ("Can the hotel help arrange tours?", "Yes. We can help arrange tours, transfers and local activities, from whale watching to safaris. Contact us before arrival or speak to the team during your stay."),
     ("Can I bring my pet?", "We’re sorry, but pets can’t stay at the hotel."),
     ("What is the cancellation policy?", "For standard bookings, cancel 14 or more days before arrival for a full refund, less any bank charges. With less than 14 days’ notice, or if you don’t arrive, the full amount is charged. Early Bird offers, and all stays from 23 December to 10 January, are non-refundable."),
     ("How can I pay?", "You can pay by card or bank transfer. Book online and pay securely through our booking engine, or contact us to arrange a bank transfer."),
+    ("Is Agnus an eco-friendly hotel?", "We work at it. About 40% of our power comes from our own solar panels, rooms have glass and ceramic water bottles instead of plastic, all wastewater is processed and reused in the garden, and our beach shuttle includes an electric tuk-tuk."),
     ("How can I book directly?", f"Use Book your stay on this site for live availability and rates, or contact {EMAIL} or {PHONE_MOBILE[0]}. Booking direct makes it easy to discuss room preferences, transfers and special requests with us."),
 ]
 
@@ -417,7 +418,7 @@ POLICY = """<dl>
   <dt>Early Bird offers</dt><dd>Non-refundable.</dd>
   <dt>Super peak (23 December – 10 January)</dt><dd>All bookings are non-refundable.</dd>
   <dt>Changed dates</dt><dd>The policy follows your original arrival date, or the new one if you bring arrival forward.</dd>
-  <dt>Children</dt><dd>Under 5: free on existing bedding. Ages 6–11 (up to two children sharing their parents’ room): 50% of meal rates, on existing bedding.</dd>
+  <dt>Children</dt><dd>Under 5: stay free in their parents’ room; an extra bed is charged. Meals are free when shared with parents, and charged if ordered separately. Ages 6–11 (up to two children sharing their parents’ room): 50% of meal rates, on existing bedding.</dd>
 </dl>"""
 
 
@@ -821,22 +822,82 @@ def build_story():
                               body, hero_img="gallery/04", ld=[crumbs_ld("/our-story/", "Our story")]))
 
 
+SVG_SOLAR = """<svg viewBox="0 0 160 160" role="img" aria-labelledby="sv-solar">
+  <title id="sv-solar">Ring chart: 40% of the hotel’s power comes from solar</title>
+  <circle cx="80" cy="80" r="62" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>
+  <circle class="eco-ring" cx="80" cy="80" r="62" fill="none" stroke="#E9A23B" stroke-width="14" stroke-linecap="round"
+          stroke-dasharray="155.8 389.6" transform="rotate(-90 80 80)"/>
+  <g fill="none" stroke="#E9A23B" stroke-width="5" stroke-linecap="round">
+    <circle cx="80" cy="80" r="18" fill="#E9A23B"/>
+    <path d="M80 50v-9M80 119v-9M50 80h-9M119 80h-9M59 59l-6-6M107 107l-6-6M59 101l-6 6M107 53l-6 6"/>
+  </g>
+</svg>"""
+
+SVG_BOTTLES = """<svg viewBox="0 0 160 160" role="img" aria-labelledby="sv-bottle">
+  <title id="sv-bottle">A glass water bottle and a ceramic carafe with a cup</title>
+  <ellipse cx="80" cy="140" rx="58" ry="6" fill="rgba(255,255,255,.08)"/>
+  <g stroke="#9FD3E0" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M50 22h14v14c0 6 10 12 10 24v74a4 4 0 0 1-4 4H44a4 4 0 0 1-4-4V60c0-12 10-18 10-24z" fill="rgba(159,211,224,.12)"/>
+    <path d="M42 84h30v42H42z" fill="rgba(159,211,224,.28)" stroke="none"/>
+    <path d="M48 16h18v6H48z" fill="#9FD3E0"/>
+  </g>
+  <g stroke="#E3B48F" stroke-width="3.5" stroke-linejoin="round" fill="rgba(227,180,143,.18)">
+    <path d="M96 52h26l-3 10c10 10 12 24 10 42-2 18-8 30-20 34-12-4-18-16-20-34-2-18 0-32 10-42z"/>
+    <path d="M96 52l-6-4" fill="none" stroke-linecap="round"/>
+    <path d="M100 82h18M98 96h22" fill="none" stroke-width="2.5" opacity=".7"/>
+    <path d="M128 118h18l-2 18h-14z"/>
+  </g>
+</svg>"""
+
+SVG_WATER = """<svg viewBox="0 0 160 160" role="img" aria-labelledby="sv-water">
+  <title id="sv-water">Cycle: wastewater is processed and reused to water the garden</title>
+  <g fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3.5" stroke-linecap="round">
+    <path d="M30 62A54 54 0 0 1 130 62"/><path d="M130 98A54 54 0 0 1 30 98"/>
+  </g>
+  <path d="M130 62l2-13M130 62l-13-2M30 98l-2 13M30 98l13 2" stroke="rgba(255,255,255,.55)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M50 50c0 0-20 24-20 39a20 20 0 0 0 40 0c0-15-20-39-20-39z" fill="#5FB3D3"/>
+  <path d="M41 90a10 10 0 0 0 8 10" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+  <path d="M76 82h10" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/><path d="M83 77l5 5-5 5" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g transform="translate(94 52)">
+    <path d="M22 58V28" stroke="#8DBF6A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 32C22 12 37 2 50 2c0 20-13 33-28 30z" fill="#8DBF6A"/>
+    <path d="M22 40C22 25 10 17 0 17c0 15 10 25 22 23z" fill="#6FA651"/>
+    <path d="M4 58h36" stroke="#A9764F" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>"""
+
+
 def build_sustainability():
-    items = [("Solar power", "About half of the hotel’s energy comes from our own solar system, connected to the national grid."),
-             ("Wastewater recycled", "All wastewater from hotel operations is recycled and reused in the garden, reducing fresh-water use."),
-             ("Less plastic", "Plastic is gone from guest-facing service, and single-use plastic across the operation is down by about 90%. Drinking water comes in reusable glass bottles."),
-             ("Paperless where practical", "We use digital systems and communications wherever we can, and print only when operational, legal or guest needs require it."),
-             ("Electric beach transport", "Our beach shuttle fleet includes a locally made electric tuk-tuk alongside a petrol tuk-tuk."),
-             ("Local produce", "We buy produce from local growers.")]
+    pillars = [
+        (SVG_SOLAR, "40%", "of our power is solar", "Our own solar system supplies around 40% of the hotel’s power, with the national grid covering the rest."),
+        (SVG_BOTTLES, "Glass &amp; ceramic", "not plastic bottles", "Every room has ceramic and glass bottles for drinking water, and we keep single-use plastic to a minimum across the hotel."),
+        (SVG_WATER, "100%", "of wastewater reused", "All wastewater is processed and used to water our tropical garden, so the hillside stays green with less fresh water."),
+    ]
+    eco = "".join(f"""<article class="eco">
+      <div class="eco__art">{svg}</div>
+      <p class="eco__stat">{stat}</p><p class="eco__label">{label}</p>
+      <p class="eco__text">{text}</p>
+    </article>""" for svg, stat, label, text in pillars)
+    items = [("Paperless where practical", "We use digital systems and communications wherever we can, and print only when operational, legal or guest needs require it."),
+             ("Electric beach transport", "Our free beach shuttle includes a locally made electric tuk-tuk alongside a petrol tuk-tuk."),
+             ("Local produce", "We buy produce from local growers, and every meal is cooked to order, which keeps food waste down.")]
     cards = "".join(f'<div class="sage"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in items)
     body = f"""{hero("gallery/02", "Agnus Unawatuna surrounded by forest on Rumassala", "Sustainability at Agnus",
-                     "Practical measures that suit a small hotel, its garden and its hillside.", crumb="Sustainability")}
-<section class="band"><div class="wrap"><div class="grid">{cards}</div>
-<div class="stack" style="max-width:760px;margin-top:40px"><h2>An ongoing commitment</h2>
-<p class="lead">These measures do not make Agnus a zero-impact hotel. They are changes we have already made, and we keep looking for ways to reduce energy, water, plastic, paper and fuel use.</p>
-<p class="muted">Questions before booking? <a href="mailto:{EMAIL}">Email the Agnus team</a>.</p></div></div></section>"""
+                     "Sun on the roof, water for the garden and no plastic bottles in the rooms.", crumb="Sustainability")}
+<section class="band" aria-labelledby="eco-h"><div class="wrap">
+  <p class="eyebrow">What we do</p>
+  <h2 id="eco-h" style="margin-bottom:28px">Three changes that make the biggest difference</h2>
+  <div class="eco-grid">{eco}</div>
+</div></section>
+<section class="band band--alt" aria-labelledby="more-h"><div class="wrap">
+  <h2 id="more-h" style="margin-bottom:24px">And the everyday things</h2>
+  <div class="grid">{cards}</div>
+  <div class="stack" style="max-width:760px;margin-top:40px"><h2>An ongoing commitment</h2>
+  <p class="lead">These measures do not make Agnus a zero-impact hotel. They are changes we have already made, and we keep looking for ways to reduce energy, water, plastic, paper and fuel use.</p>
+  <p class="muted">Questions before booking? <a href="mailto:{EMAIL}">Email the Agnus team</a>.</p></div>
+</div></section>"""
     write("/sustainability/", page("/sustainability/", "Sustainability at Agnus Unawatuna",
-                                   "How Agnus Unawatuna uses solar power, recycles wastewater for its garden, reduces single-use plastic, limits paper use and runs an electric tuk-tuk.",
+                                   "About 40% of Agnus Unawatuna’s power is solar, rooms use glass and ceramic water bottles instead of plastic, and all wastewater is reused in the garden.",
                                    body, hero_img="gallery/02", ld=[crumbs_ld("/sustainability/", "Sustainability")]))
 
 

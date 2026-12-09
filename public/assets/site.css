@@ -263,3 +263,16 @@ details p{margin-top:12px;color:var(--cloud)}
 .route--compact .route__body{padding-top:20px}
 .shuttle__note{grid-column:1/-1;margin:0;padding:14px 18px;border-left:3px solid var(--terra);background:rgba(255,255,255,.03);border-radius:0 8px 8px 0;font-size:15px}
 .shuttle__note strong{color:var(--white)}
+
+/* Sustainability pillars */
+.eco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.eco{background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:28px 26px 30px;display:grid;gap:6px;align-content:start;text-align:center}
+.eco__art{width:150px;height:150px;margin:0 auto 10px}
+.eco__art svg{width:100%;height:100%;display:block}
+.eco__stat{margin:0;font:700 clamp(30px,3vw,38px)/1.1 var(--text);color:var(--white)}
+.eco__label{margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-text)}
+.eco__text{margin:10px 0 0;color:var(--mute);line-height:1.55}
+@media(prefers-reduced-motion:no-preference){
+  .eco-ring{animation:eco-fill 1.4s ease-out both}
+  @keyframes eco-fill{from{stroke-dasharray:0 389.6}}
+}
