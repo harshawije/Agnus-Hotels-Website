@@ -403,17 +403,20 @@ FAQS = [
     ("Can I see the menu before I arrive?", f"Yes. Email {EMAIL} and we’ll send you the latest menu. During your stay, the restaurant, bar and in-room dining menus open on the hotel Wi-Fi."),
     ("What are the check-in and check-out times?", "Check-in is from 2pm and check-out is by 12 noon. If you’re arriving early or leaving late, let us know and we’ll help where we can."),
     ("Is there Wi-Fi?", "Yes, Wi-Fi is free for all guests. Once you connect, our guest page has the menus, today’s weather and ride apps."),
-    ("Are children welcome?", "Yes. Children under 5 stay free in their parents’ room, and an extra bed is charged if you need one. Their meals are free when they share from your plate; if they order their own dishes, those are charged. Children aged 6 to 11, up to two sharing their parents’ room, stay on existing bedding and pay 50% of meal rates."),
+    ("Are children welcome?", "Yes. Children under 5 stay free in their parents’ room; an extra bed is charged if you need one. Their meals are free when they share from your plate; if they order their own dishes, those are charged. Children aged 6 to 11, up to two sharing their parents’ room, stay on existing bedding and pay 50% of meal rates."),
     ("Are cots or cribs available?", "A crib can be requested before arrival, subject to availability. Please tell us the child’s age and your room category."),
     ("Can the hotel help arrange tours?", "Yes. We can help arrange tours, transfers and local activities, from whale watching to safaris. Contact us before arrival or speak to the team during your stay."),
     ("Can I bring my pet?", "We’re sorry, but pets can’t stay at the hotel."),
     ("What is the cancellation policy?", "For standard bookings, cancel 14 or more days before arrival for a full refund, less any bank charges. With less than 14 days’ notice, or if you don’t arrive, the full amount is charged. Early Bird offers, and all stays from 23 December to 10 January, are non-refundable."),
+    ("Are taxes included in your rates?", "Yes. Our rates include all government taxes (VAT, SSCL and TDL) and the 10% service charge, so the price you see when you book is the price you pay for your room and meal plan."),
+    ("Can a third person stay in our room?", "In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Double Room with Galle Bay View and the Deluxe Oceanview Room with Partial Sea View can’t take a third guest."),
     ("How can I pay?", "You can pay by card or bank transfer. Book online and pay securely through our booking engine, or contact us to arrange a bank transfer."),
     ("Is Agnus an eco-friendly hotel?", "We work at it. About 40% of our power comes from our own solar panels, rooms have glass and ceramic water bottles instead of plastic, all wastewater is processed and reused in the garden, and our beach shuttle includes an electric tuk-tuk."),
     ("How can I book directly?", f"Use Book your stay on this site for live availability and rates, or contact {EMAIL} or {PHONE_MOBILE[0]}. Booking direct makes it easy to discuss room preferences, transfers and special requests with us."),
 ]
 
 POLICY = """<dl>
+  <dt>Taxes</dt><dd>Our rates include all taxes (VAT, SSCL and TDL) and the 10% service charge.</dd>
   <dt>Standard bookings</dt><dd>Cancel 14 or more days before arrival for a full refund, less any bank charges. With less than 14 days’ notice, or if you don’t arrive, the full amount is charged.</dd>
   <dt>Early Bird offers</dt><dd>Non-refundable.</dd>
   <dt>Super peak (23 December – 10 January)</dt><dd>All bookings are non-refundable.</dd>
@@ -975,7 +978,7 @@ def build_book():
 </div></section>
 {awards_band()}
 <section class="band band--alt"><div class="wrap stack" style="max-width:760px"><h2>Why book direct?</h2>
-<ul class="dash"><li>Talk to the Agnus team about room choice, transfers and requests</li><li>Secure booking engine with live rates</li><li>Pay by card or bank transfer</li></ul>
+<ul class="dash"><li>Talk to the Agnus team about room choice, transfers and requests</li><li>Secure booking engine with live rates</li><li>Rates include all taxes and service charge</li><li>Pay by card or bank transfer</li></ul>
 <p class="muted">You can also find us on the major travel websites.</p></div></section>"""
     write("/book-your-stay/", page("/book-your-stay/", "Book Direct | Agnus Unawatuna, Unawatuna",
                                    "Check live availability and book Agnus Unawatuna direct, with personal help from our team and secure booking for your boutique stay above Galle Bay.",
