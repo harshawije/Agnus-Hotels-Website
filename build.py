@@ -496,18 +496,20 @@ def build_home():
 </section>
 
 {shuttle_section()}
-<section class="band" aria-labelledby="rooms-h" style="padding-left:0;padding-right:0">
-  <div class="band__head" style="padding:0 var(--pad)">
+<section class="band" aria-labelledby="rooms-h">
+  <div class="wrap">
+  <div class="band__head">
     <div><p class="eyebrow">Rooms</p><h2 id="rooms-h">Five ways to wake up here</h2>
     <p class="muted">Every room has air conditioning, a rainfall shower and its own verandah, balcony or garden.</p></div>
     <div class="scroller__btns" data-scroller-btns></div>
   </div>
-  <div class="scroller" data-scroller>
+  <div class="scroller scroller--contained" data-scroller>
     <div class="scroller__track" tabindex="0" aria-label="Room types">{room_cards}</div>
-    <div class="btns" style="padding:20px var(--pad) 0;justify-content:space-between;align-items:center">
+    <div class="btns" style="padding-top:20px;justify-content:space-between;align-items:center">
       <a class="btn btn--ghost" href="/rooms/">Compare all rooms</a>
       <div class="scroller__btns"><button type="button" data-prev aria-label="Previous rooms">←</button><button type="button" data-next aria-label="Next rooms">→</button></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -537,13 +539,27 @@ def build_home():
   </div>
 </section>
 
+<section class="band band--alt" aria-labelledby="eco-home-h">
+  <div class="wrap">
+    <div class="band__head">
+      <div><p class="eyebrow">Sustainability</p><h2 id="eco-home-h">Lighter on the hillside</h2></div>
+      <a class="link-arrow" href="/sustainability/">How we do it</a>
+    </div>
+    <div class="eco-strip">
+      <div class="eco-mini"><div class="eco-mini__art">{SVG_SOLAR}</div><p><strong>40%</strong>of our power is solar</p></div>
+      <div class="eco-mini"><div class="eco-mini__art">{SVG_BOTTLES}</div><p><strong>Glass &amp; ceramic</strong>water bottles in every room</p></div>
+      <div class="eco-mini"><div class="eco-mini__art">{SVG_WATER}</div><p><strong>100%</strong>of wastewater reused in the garden</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" aria-labelledby="explore-h">
   <div class="wrap split">
     <div class="stack">
       <p class="eyebrow">On your doorstep</p>
       <h2 id="explore-h">Things to do in Unawatuna &amp; Galle</h2>
       <ul class="dash">
-        <li>Jungle Beach · 10-minute walk, free shuttle</li>
+        <li>Jungle Beach · 10-minute walk, or our free tuk-tuk</li>
         <li>Unawatuna Beach · free one-way drop-off</li>
         <li>Galle Fort (UNESCO) · about 10 minutes by tuk-tuk</li>
         <li>Japanese Peace Pagoda · on Rumassala</li>

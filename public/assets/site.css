@@ -40,7 +40,7 @@ p{margin:0}
 
 /* Header */
 .nav{position:sticky;top:0;z-index:40;background:rgba(27,31,39,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav__in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);max-width:1600px;margin:0 auto}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto}
 .logo{display:flex;align-items:center;gap:14px;color:var(--white);text-decoration:none}
 .logo img{height:52px;width:auto}
 .logo span{font:300 14px var(--display);letter-spacing:.3em;white-space:nowrap}
@@ -171,7 +171,7 @@ details p{margin-top:12px;color:var(--cloud)}
 
 /* Footer */
 .foot{border-top:1px solid var(--line);padding:56px var(--pad) 120px;background:var(--ink)}
-.foot__in{max-width:1600px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 56px;justify-content:space-between}
+.foot__in{max-width:var(--max);margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 56px;justify-content:space-between}
 .foot__brand{flex:1 1 260px;display:grid;gap:14px;align-content:start}
 .foot__brand img{height:88px;width:auto}
 .foot address{font-style:normal;color:var(--cloud);line-height:1.8}
@@ -180,7 +180,7 @@ details p{margin-top:12px;color:var(--cloud)}
 .foot__legal{flex:1 1 100%;font-size:13px;color:#8F9298;border-top:1px solid var(--line);padding-top:20px}
 
 /* Sticky booking bar */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px var(--pad);background:rgba(35,40,51,.97);border-top:1px solid var(--line)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px max(var(--pad), calc((100% - var(--max)) / 2));background:rgba(35,40,51,.97);border-top:1px solid var(--line)}
 .sticky span{color:var(--cloud);font-size:15px}
 .sticky > div{display:flex;gap:10px}
 .sticky .btn{min-height:44px}
@@ -276,3 +276,17 @@ details p{margin-top:12px;color:var(--cloud)}
   .eco-ring{animation:eco-fill 1.4s ease-out both}
   @keyframes eco-fill{from{stroke-dasharray:0 389.6}}
 }
+
+/* Rooms scroller on the home page: stays inside the page container */
+.scroller--contained .scroller__track{padding:0 0 12px}
+.scroller--contained .scroller__track > *{flex-basis:84%}
+@media(min-width:640px){.scroller--contained .scroller__track > *{flex-basis:calc((100% - 20px)/2)}}
+@media(min-width:1000px){.scroller--contained .scroller__track > *{flex-basis:calc((100% - 40px)/3)}}
+
+/* Sustainability strip on the home page */
+.eco-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.eco-mini{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--ink);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius)}
+.eco-mini__art{flex:none;width:84px;height:84px}
+.eco-mini__art svg{width:100%;height:100%;display:block}
+.eco-mini p{margin:0;color:var(--mute);line-height:1.4}
+.eco-mini strong{display:block;font:700 22px/1.2 var(--text);color:var(--white);margin-bottom:2px}
