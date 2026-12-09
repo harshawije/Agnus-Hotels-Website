@@ -12,6 +12,7 @@ Squarespace once it is cancelled.
 import hashlib
 import html
 import json
+import math
 import os
 from datetime import date
 from pathlib import Path
@@ -184,6 +185,32 @@ def widget_panel(title="Check live availability", text=""):
 </div>"""
 
 
+
+def tc_tile_svg(year):
+    """Our own Travellers' Choice tile for years without an official badge file. Not Tripadvisor's
+    artwork (no owl logo): our laurel and stars, stating the award and the year."""
+    leaves = []
+    for side in (-1, 1):
+        for k in range(7):
+            deg = (150 + k * 17) if side < 0 else (30 - k * 17)   # sides and bottom of the ring only
+            a = math.radians(deg)
+            cx, cy = 204 + 94 * math.cos(a), 282 - 94 * math.sin(a)
+            rot = -deg + side * 25
+            leaves.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="9" ry="21" transform="rotate({rot:.1f} {cx:.1f} {cy:.1f})"/>')
+    star = "M0,-15 L4.4,-4.6 15.6,-4.6 6.6,2.2 9.8,13 0,6.4 -9.8,13 -6.6,2.2 -15.6,-4.6 -4.4,-4.6Z"
+    stars = "".join(f'<path d="{star}" transform="translate({204 + dx} {y})"/>' for dx, y in
+                    ((-34, 262), (0, 252), (34, 262), (-17, 296), (17, 296)))
+    return f"""<svg class="award-svg" viewBox="0 0 409 480" role="img" aria-label="Travellers’ Choice {year}, Tripadvisor">
+  <rect width="409" height="480" rx="30" fill="#143C5F"/>
+  <text x="204" y="92" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-weight="500" font-size="40" letter-spacing="2">{year}</text>
+  <text x="204" y="150" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="44">Travellers’</text>
+  <text x="204" y="198" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="44">Choice</text>
+  <g fill="#fff" opacity=".9">{''.join(leaves)}</g>
+  <circle cx="204" cy="282" r="62" fill="none" stroke="#fff" stroke-width="6"/>
+  <g fill="#F2C14E">{stars}</g>
+  <text x="204" y="428" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="34">Tripadvisor</text>
+</svg>"""
+
 def badge(key, alt):
     w, h = AWARD_IMG[key]
     return f'<img src="/images/awards/{key}.webp" width="{w // 2}" height="{h // 2}" alt="{e(alt)}" loading="lazy" decoding="async">'
@@ -191,8 +218,7 @@ def badge(key, alt):
 
 def awards_band(alt=False):
     tiles = "".join(
-        f'<div class="award-tile" role="img" aria-label="Tripadvisor Travellers\' Choice {y}"><span>{y}</span><strong>Travellers’ Choice</strong><small>Tripadvisor</small></div>'
-        for y in TC_TEXT_YEARS)
+        tc_tile_svg(y) for y in TC_TEXT_YEARS)
     ta = tiles + "".join(badge(k, a) for k, a in TRIPADVISOR)
     bk = "".join(badge(k, a) for k, a in BOOKING)
     return f"""<section class="band{' band--alt' if alt else ''} awards" aria-labelledby="awards-h">
@@ -401,9 +427,11 @@ FAQS = [
     ("What is breakfast like?", "Breakfast is made to order and served in the Main Restaurant, looking out over Galle Bay. Choose from the menu and we’ll cook it for you. For a traditional Sri Lankan breakfast, please let us know the day before, as it takes extra preparation."),
     ("Can you cater for allergies and dietary needs?", "Yes. Because everything is cooked to order, our kitchen can often adapt dishes, including vegetarian options. Please tell us about allergies and dietary needs before you arrive, so we can plan ahead."),
     ("Can I see the menu before I arrive?", f"Yes. Email {EMAIL} and we’ll send you the latest menu. During your stay, the restaurant, bar and in-room dining menus open on the hotel Wi-Fi."),
-    ("What are the check-in and check-out times?", "Check-in is from 2pm and check-out is by 12 noon. If you’re arriving early or leaving late, let us know and we’ll help where we can."),
+    ("What are the check-in and check-out times?", "Check-in is from 2pm and check-out is by 12 noon."),
+    ("Can I check out late?", "Late check-out depends on availability. We’re usually full, so it’s rarely possible, but ask us on the day and we’ll do our best. You’re welcome to leave your bags with us after check-out."),
+    ("Can you store our luggage?", "Yes. If you arrive before check-in or leave after check-out, we’ll look after your bags at reception."),
     ("Is there Wi-Fi?", "Yes, Wi-Fi is free for all guests. Once you connect, our guest page has the menus, today’s weather and ride apps."),
-    ("Are children welcome?", "Yes. Children under 5 stay free in their parents’ room; an extra bed is charged if you need one. Their meals are free when they share from your plate; if they order their own dishes, those are charged. Children aged 6 to 11, up to two sharing their parents’ room, stay on existing bedding and pay 50% of meal rates."),
+    ("Are children welcome?", "Yes. Children aged 5 and under stay free in their parents’ room; an extra bed is charged if you need one. Their meals are free when they share from your plate; if they order their own dishes, those are charged. Children aged 6 to 11, up to two sharing their parents’ room, stay on existing bedding and pay 50% of meal rates."),
     ("Are cots or cribs available?", "A crib can be requested before arrival, subject to availability. Please tell us the child’s age and your room category."),
     ("Can the hotel help arrange tours?", "Yes. We can help arrange tours, transfers and local activities, from whale watching to safaris. Contact us before arrival or speak to the team during your stay."),
     ("Can I bring my pet?", "We’re sorry, but pets can’t stay at the hotel."),
@@ -421,7 +449,7 @@ POLICY = """<dl>
   <dt>Early Bird offers</dt><dd>Non-refundable.</dd>
   <dt>Super peak (23 December – 10 January)</dt><dd>All bookings are non-refundable.</dd>
   <dt>Changed dates</dt><dd>The policy follows your original arrival date, or the new one if you bring arrival forward.</dd>
-  <dt>Children</dt><dd>Under 5: stay free in their parents’ room; an extra bed is charged. Meals are free when shared with parents, and charged if ordered separately. Ages 6–11 (up to two children sharing their parents’ room): 50% of meal rates, on existing bedding.</dd>
+  <dt>Children</dt><dd>5 and under: stay free in their parents’ room; an extra bed is charged. Meals are free when shared with parents, and charged if ordered separately. Ages 6–11 (up to two children sharing their parents’ room): 50% of meal rates, on existing bedding.</dd>
 </dl>"""
 
 

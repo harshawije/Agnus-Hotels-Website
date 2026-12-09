@@ -290,3 +290,5 @@ details p{margin-top:12px;color:var(--cloud)}
 .eco-mini__art svg{width:100%;height:100%;display:block}
 .eco-mini p{margin:0;color:var(--mute);line-height:1.4}
 .eco-mini strong{display:block;font:700 22px/1.2 var(--text);color:var(--white);margin-bottom:2px}
+.award-svg{flex:none;height:clamp(150px,16vw,200px);width:auto;aspect-ratio:409/480;display:block;scroll-snap-align:start}
+@media (min-width:900px){.award-svg{height:150px}}
