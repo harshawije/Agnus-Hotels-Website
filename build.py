@@ -113,7 +113,7 @@ def hotel_ld():
         "@id": SITE + "/#hotel",
         "name": "Agnus Unawatuna",
         "url": SITE + "/",
-        "description": "Boutique 10-room sea-view hotel on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
+        "description": "Boutique 15-room sea-view hotel on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
         "telephone": PHONE_HOTEL[1],
         "email": EMAIL,
         "image": [SITE + "/images/hero/aerial-sunset-1600.webp", SITE + "/images/gallery/18-1600.webp"],
@@ -126,7 +126,7 @@ def hotel_ld():
             "postalCode": "80600",
             "addressCountry": "LK",
         },
-        "numberOfRooms": 10,
+        "numberOfRooms": 15,
         "checkinTime": "14:00",
         "checkoutTime": "12:00",
         "petsAllowed": False,
@@ -387,7 +387,7 @@ ROOMS = [
 ]
 
 FAQS = [
-    ("What kind of hotel is Agnus Unawatuna?", "An intimate 10-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
+    ("What kind of hotel is Agnus Unawatuna?", "An intimate 15-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
     ("Is Agnus Unawatuna a beachfront hotel?", "No. Agnus is a hillside sea-view hotel, not a beachfront property. Its elevated Rumassala setting gives panoramic ocean views while keeping you close to the beaches around Unawatuna."),
     ("How far are the beaches, and is there a shuttle?", "The nearest beach, Jungle Beach, is about a 10-minute walk. Our free tuk-tuk shuttle takes you to Jungle Beach and picks you up again, and gives you a free one-way drop-off at Unawatuna Beach."),
     ("Do you offer airport transfers?", "Yes. We can arrange a private car to and from Bandaranaike International Airport (Colombo) and other arrival points. Airport transfers are not included in the room rate and are charged separately; send us your flight details for a quote."),
@@ -471,13 +471,13 @@ def build_home():
     )
     body = f"""{hero("hero/aerial-sunset", "Aerial view of Agnus Unawatuna on the Rumassala hillside at sunset, overlooking Galle Bay",
                      "Sea-view boutique hotel in Unawatuna",
-                     "Above the coast. Close to everything. Ten rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
+                     "Above the coast. Close to everything. Fifteen rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
                      eyebrow="Boutique Hotel · Rumassala · Galle Bay",
                      extra=quickbook() + '<p class="note">Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free tuk-tuk beach shuttle</p>')}
 
 <section class="band" aria-label="At a glance">
   <div class="wrap facts">
-    <p><strong>10 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
+    <p><strong>15 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
     <p><strong>Rooftop pool</strong><span>Infinity pool and Bonavista Lounge over Galle Bay</span></p>
     <p><strong>10-minute walk</strong><span>To Jungle Beach, or take our free tuk-tuk there and back</span></p>
     <p><strong>2 km from Galle</strong><span>Galle Fort is about 10 minutes by tuk-tuk</span></p>
@@ -585,7 +585,7 @@ def build_home():
 </section>
 """
     write("/", page("/", "Agnus Unawatuna | Boutique Sea-View Hotel in Unawatuna, Galle",
-                    "A 10-room boutique hotel on Rumassala, Unawatuna, with a rooftop infinity pool, Galle Bay views and a free Jungle Beach shuttle. 2 km from Galle. Book direct.",
+                    "A 15-room boutique hotel on Rumassala, Unawatuna, with a rooftop infinity pool, Galle Bay views and a free Jungle Beach shuttle. 2 km from Galle. Book direct.",
                     body, hero_img="hero/aerial-sunset", ld=[hotel_ld(), faq_ld(FAQS[1:4] + FAQS[5:6])]))
 
 
@@ -620,7 +620,7 @@ def build_rooms():
     room_faqs = [FAQS[5], FAQS[6], FAQS[10], ("Is breakfast included?", "Breakfast is made to order. What each rate includes is shown in the booking engine when you choose your room.")]
     body = f"""{hero("rooms/panoramic-double-1", "Panoramic Double Room at Agnus Unawatuna with floor-to-ceiling windows over Galle Bay",
                      "Ocean &amp; garden view rooms in Unawatuna",
-                     "Ten rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
+                     "Fifteen rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
                      crumb="Rooms", extra=f'<nav class="pills" aria-label="Room types">{pills}</nav>')}
 <section class="band band--alt" id="book" aria-labelledby="book-h">{widget_panel()}</section>
 {rooms_html}
@@ -650,7 +650,7 @@ def build_rooms():
         ],
     }
     write("/rooms/", page("/rooms/", "Ocean & Garden View Rooms in Unawatuna | Agnus Unawatuna",
-                          "Five room types at Agnus Unawatuna, a 10-room boutique hotel on Rumassala: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
+                          "Five room types at Agnus Unawatuna, a 15-room boutique hotel on Rumassala: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
                           body, hero_img="rooms/panoramic-double-1",
                           ld=[rooms_ld, faq_ld(room_faqs), crumbs_ld("/rooms/", "Rooms")]))
 
@@ -823,7 +823,7 @@ def build_story():
 <section class="band"><div class="wrap split">
   <div class="stack"><p class="eyebrow">Established 2018</p><h2>Designed by an architect who grew up here</h2><hr class="rule">
     <p class="lead">Agnus Unawatuna is designed, owned and run by Sri Lankan architect D. H. Wijewardene, whose family has lived on Rumassala for three generations.</p>
-    <p class="muted">The hotel has 10 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
+    <p class="muted">The hotel has 15 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
   {img("gallery/06", "Agnus Unawatuna façade with hanging plants and timber", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
 <section class="band band--alt"><div class="wrap stack" style="max-width:820px">
@@ -931,7 +931,7 @@ def build_events():
   <article class="card">{img("gallery/14", "Lounge with sea views for meetings and gatherings", sizes="(max-width:700px) 100vw, 33vw")}
     <p class="card__num">Up to 50 guests</p><h3>Private events &amp; meetings</h3><p>Workshops, meetings and private dinners. Book the whole hotel for your group and we take care of the rest.</p></article>
   <article class="card">{img("gallery/19", "Pool deck for group retreats", sizes="(max-width:700px) 100vw, 33vw")}
-    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 10 rooms, the rooftop and the restaurant to yourselves.</p></article>
+    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 15 rooms, the rooftop and the restaurant to yourselves.</p></article>
 </div>
 <div class="btns" style="margin-top:36px"><a class="btn" href="mailto:{EMAIL}?subject=Event%20enquiry">Enquire by email</a><a class="btn btn--ghost" href="{WA}">WhatsApp us</a></div>
 </section>"""
