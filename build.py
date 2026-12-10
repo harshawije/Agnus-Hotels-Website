@@ -113,7 +113,7 @@ def hotel_ld():
         "@id": SITE + "/#hotel",
         "name": "Agnus Unawatuna",
         "url": SITE + "/",
-        "description": "Boutique 10-room sea-view hotel on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
+        "description": "Boutique 15-room sea-view hotel on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
         "telephone": PHONE_HOTEL[1],
         "email": EMAIL,
         "image": [SITE + "/images/hero/aerial-sunset-1600.webp", SITE + "/images/gallery/18-1600.webp"],
@@ -126,7 +126,7 @@ def hotel_ld():
             "postalCode": "80600",
             "addressCountry": "LK",
         },
-        "numberOfRooms": 10,
+        "numberOfRooms": 15,
         "checkinTime": "14:00",
         "checkoutTime": "12:00",
         "petsAllowed": False,
@@ -354,16 +354,16 @@ ROOMS = [
                "Balcony chairs overlooking the ocean at sunset",
                "Deluxe Twin Room with wall-mounted TV and sea view",
                "Bathroom with blue mosaic rainfall shower"]),
-    dict(id="deluxe-oceanview", short="Deluxe Oceanview", name="Deluxe Oceanview Room with Partial Sea View",
+    dict(id="deluxe-oceanview", short="Deluxe Ocean View", name="Deluxe Ocean View Room with Partial Sea View",
          view="Partial sea view", outdoor="Private verandah & balcony", wireless=True,
          space="Partial sea view, private verandah and balcony",
          best="a calm balance of sea and greenery",
          text="Partial sea views framed by Rumassala’s tropical greenery give this room a calm, naturally sheltered feel. Step onto the private verandah and balcony for fresh coastal air and glimpses of the ocean through the landscape.",
-         alts=["Deluxe Oceanview Room with a king bed and ocean artwork",
-               "Deluxe Oceanview Room with timber wardrobe and bedside lights",
-               "Bed and wardrobe in the Deluxe Oceanview Room",
-               "Deluxe Oceanview Room with desk and TV",
-               "Deluxe Oceanview Room in evening light"]),
+         alts=["Deluxe Ocean View Room with a king bed and ocean artwork",
+               "Deluxe Ocean View Room with timber wardrobe and bedside lights",
+               "Bed and wardrobe in the Deluxe Ocean View Room",
+               "Deluxe Ocean View Room with desk and TV",
+               "Deluxe Ocean View Room in evening light"]),
     dict(id="deluxe-garden-view", short="Garden View", name="Deluxe Garden View Room",
          view="Garden view", outdoor="Private verandah & balcony", wireless=True,
          space="Garden view, private verandah and balcony",
@@ -387,16 +387,16 @@ ROOMS = [
 ]
 
 FAQS = [
-    ("What kind of hotel is Agnus Unawatuna?", "An intimate 10-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
+    ("What kind of hotel is Agnus Unawatuna?", "An intimate 15-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
     ("Is Agnus Unawatuna a beachfront hotel?", "No. Agnus is a hillside sea-view hotel, not a beachfront property. Its elevated Rumassala setting gives panoramic ocean views while keeping you close to the beaches around Unawatuna."),
     ("How far are the beaches, and is there a shuttle?", "The nearest beach, Jungle Beach, is about a 10-minute walk. Our free tuk-tuk shuttle takes you to Jungle Beach and picks you up again, and gives you a free one-way drop-off at Unawatuna Beach."),
     ("Do you offer airport transfers?", "Yes. We can arrange a private car to and from Bandaranaike International Airport (Colombo) and other arrival points. Airport transfers are not included in the room rate and are charged separately; send us your flight details for a quote."),
     ("How close is Agnus to Galle Fort?", "Galle Fort is about 10 minutes by tuk-tuk, depending on traffic, so it is easy to explore its streets, museums, shops and restaurants and come back to a quieter hillside."),
-    ("What room categories are available?", "Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Oceanview Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room."),
-    ("Do all rooms have a full ocean view?", "No. The Panoramic Double and Deluxe Twin have the strongest sea views. Deluxe Oceanview rooms have partial sea views framed by greenery, Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
-    ("Do rooms have private outdoor space?", "Yes. The Panoramic Double, Deluxe Twin, Deluxe Oceanview and Deluxe Garden View rooms have a private verandah and balcony. Deluxe Garden Access rooms open directly onto a private garden."),
+    ("What room categories are available?", "Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Ocean View Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room."),
+    ("Do all rooms have a full ocean view?", "No. The Panoramic Double and Deluxe Twin have the strongest sea views. Deluxe Ocean View rooms have partial sea views framed by greenery, Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
+    ("Do rooms have private outdoor space?", "Yes. The Panoramic Double, Deluxe Twin, Deluxe Ocean View and Deluxe Garden View rooms have a private verandah and balcony. Deluxe Garden Access rooms open directly onto a private garden."),
     ("Is there a swimming pool?", "Yes. A rooftop infinity pool overlooks Galle Bay, the Indian Ocean and the distant Galle skyline. It is one of the best places in the hotel to watch the sunset."),
-    ("Does the hotel have a restaurant and bar?", "Yes. The second-floor Main Restaurant serves made-to-order breakfast and Sri Lankan and international dishes. Bonavista Lounge, beside the rooftop pool, serves drinks and light dishes."),
+    ("Does the hotel have a restaurant and bar?", "Yes. The Main Restaurant, on the second floor at entrance level, serves made-to-order breakfast and Sri Lankan and international dishes. Bonavista Lounge, beside the rooftop pool, serves drinks and light dishes."),
     ("Do you serve a buffet?", "No, and that’s by choice. Every meal at Agnus is cooked to order, so your food comes to the table fresh, hot and just the way you like it, rather than sitting under a heat lamp. Choose what you fancy from our à la carte menu, and tell us how you’d like it: less spice, no onion, eggs your way."),
     ("What is breakfast like?", "Breakfast is made to order and served in the Main Restaurant, looking out over Galle Bay. Choose from the menu and we’ll cook it for you. For a traditional Sri Lankan breakfast, please let us know the day before, as it takes extra preparation."),
     ("Can you cater for allergies and dietary needs?", "Yes. Because everything is cooked to order, our kitchen can often adapt dishes, including vegetarian options. Please tell us about allergies and dietary needs before you arrive, so we can plan ahead."),
@@ -411,7 +411,7 @@ FAQS = [
     ("Can I bring my pet?", "We’re sorry, but pets can’t stay at the hotel."),
     ("What is the cancellation policy?", "For standard bookings, cancel 14 or more days before arrival for a full refund, less any bank charges. With less than 14 days’ notice, or if you don’t arrive, the full amount is charged. Early Bird offers, and all stays from 23 December to 10 January, are non-refundable."),
     ("Are taxes included in your rates?", "Yes. Our rates include all government taxes (VAT, SSCL and TDL) and the 10% service charge, so the price you see when you book is the price you pay for your room and meal plan."),
-    ("Can a third person stay in our room?", "In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Double Room with Galle Bay View and the Deluxe Oceanview Room with Partial Sea View can’t take a third guest."),
+    ("Can a third person stay in our room?", "In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Double Room with Galle Bay View and the Deluxe Ocean View Room with Partial Sea View can’t take a third guest."),
     ("How can I pay?", "You can pay by card or bank transfer. Book online and pay securely through our booking engine, or contact us to arrange a bank transfer."),
     ("Is Agnus an eco-friendly hotel?", "We work at it. About 40% of our power comes from our own solar panels, rooms have glass and ceramic water bottles instead of plastic, all wastewater is processed and reused in the garden, and our beach shuttle includes an electric tuk-tuk."),
     ("How can I book directly?", f"Use Book your stay on this site for live availability and rates, or contact {EMAIL} or {PHONE_MOBILE[0]}. Booking direct makes it easy to discuss room preferences, transfers and special requests with us."),
@@ -471,13 +471,13 @@ def build_home():
     )
     body = f"""{hero("hero/aerial-sunset", "Aerial view of Agnus Unawatuna on the Rumassala hillside at sunset, overlooking Galle Bay",
                      "Sea-view boutique hotel in Unawatuna",
-                     "Above the coast. Close to everything. Ten rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
+                     "Above the coast. Close to everything. Fifteen rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
                      eyebrow="Boutique Hotel · Rumassala · Galle Bay",
                      extra=quickbook() + '<p class="note">Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free tuk-tuk beach shuttle</p>')}
 
 <section class="band" aria-label="At a glance">
   <div class="wrap facts">
-    <p><strong>10 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
+    <p><strong>15 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
     <p><strong>Rooftop pool</strong><span>Infinity pool and Bonavista Lounge over Galle Bay</span></p>
     <p><strong>10-minute walk</strong><span>To Jungle Beach, or take our free tuk-tuk there and back</span></p>
     <p><strong>2 km from Galle</strong><span>Galle Fort is about 10 minutes by tuk-tuk</span></p>
@@ -523,7 +523,7 @@ def build_home():
     <div class="band__head"><div><p class="eyebrow">A day at Agnus</p><h2 id="day-h">Breakfast to rooftop sunset</h2></div></div>
     <div class="grid">
       <article class="card">{img("dining/food-08", "Breakfast table on the restaurant balcony with the sea behind", sizes="(max-width:700px) 100vw, 33vw")}
-        <p class="card__num">Morning</p><h3>Breakfast, made to order</h3><p>In the second-floor Main Restaurant, looking out to Galle Bay. Ask for a Sri Lankan breakfast the day before.</p>
+        <p class="card__num">Morning</p><h3>Breakfast, made to order</h3><p>In the Main Restaurant on the second floor (entrance level), looking out to Galle Bay. Ask for a Sri Lankan breakfast the day before.</p>
         <a class="link-arrow" href="/restaurant/">Food &amp; drinks</a></article>
       <article class="card">{img("explore/jungle-beach", "Jungle Beach cove below Rumassala from above", sizes="(max-width:700px) 100vw, 33vw")}
         <p class="card__num">Midday</p><h3>Jungle Beach</h3><p>Ten minutes on foot, or take our free tuk-tuk there and back.</p>
@@ -585,7 +585,7 @@ def build_home():
 </section>
 """
     write("/", page("/", "Agnus Unawatuna | Boutique Sea-View Hotel in Unawatuna, Galle",
-                    "A 10-room boutique hotel on Rumassala, Unawatuna, with a rooftop infinity pool, Galle Bay views and a free Jungle Beach shuttle. 2 km from Galle. Book direct.",
+                    "A 15-room boutique hotel on Rumassala, Unawatuna, with a rooftop infinity pool, Galle Bay views and a free Jungle Beach shuttle. 2 km from Galle. Book direct.",
                     body, hero_img="hero/aerial-sunset", ld=[hotel_ld(), faq_ld(FAQS[1:4] + FAQS[5:6])]))
 
 
@@ -620,7 +620,7 @@ def build_rooms():
     room_faqs = [FAQS[5], FAQS[6], FAQS[10], ("Is breakfast included?", "Breakfast is made to order. What each rate includes is shown in the booking engine when you choose your room.")]
     body = f"""{hero("rooms/panoramic-double-1", "Panoramic Double Room at Agnus Unawatuna with floor-to-ceiling windows over Galle Bay",
                      "Ocean &amp; garden view rooms in Unawatuna",
-                     "Ten rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
+                     "Fifteen rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
                      crumb="Rooms", extra=f'<nav class="pills" aria-label="Room types">{pills}</nav>')}
 <section class="band band--alt" id="book" aria-labelledby="book-h">{widget_panel()}</section>
 {rooms_html}
@@ -650,7 +650,7 @@ def build_rooms():
         ],
     }
     write("/rooms/", page("/rooms/", "Ocean & Garden View Rooms in Unawatuna | Agnus Unawatuna",
-                          "Five room types at Agnus Unawatuna, a 10-room boutique hotel on Rumassala: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
+                          "Five room types at Agnus Unawatuna, a 15-room boutique hotel on Rumassala: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
                           body, hero_img="rooms/panoramic-double-1",
                           ld=[rooms_ld, faq_ld(room_faqs), crumbs_ld("/rooms/", "Rooms")]))
 
@@ -661,14 +661,14 @@ def build_restaurant():
              ("food-10", "Full breakfast with eggs and sausages"), ("food-08", "Sri Lankan breakfast spread on the balcony")]
     grid = "".join(f'<figure class="card" style="margin:0">{img("dining/" + n, a, sizes="(max-width:700px) 100vw, 33vw")}<figcaption class="muted">{e(a)}</figcaption></figure>' for n, a in foods)
     body = f"""{hero("gallery/22", "Dining table on the restaurant balcony at sunset above the bay",
-                     "Restaurant with Galle Bay views", "Sri Lankan flavours, fresh local seafood and international favourites on the second floor, with the bay below.", crumb="Food & Drinks")}
+                     "Restaurant with Galle Bay views", "Sri Lankan flavours, fresh local seafood and international favourites on the second floor, at entrance level, with the bay below.", crumb="Food & Drinks")}
 <section class="band" aria-labelledby="main-h">
   <div class="wrap split">
     <div class="stack">
       <p class="eyebrow">Main Restaurant</p>
       <h2 id="main-h">Dining with views across Galle Bay</h2>
       <hr class="rule">
-      <p class="lead">An open, relaxed setting on the second floor for breakfast and other meals, looking towards Galle Bay and the coastline. The menu brings together Sri Lankan flavours and familiar international choices.</p>
+      <p class="lead">An open, relaxed setting on the second floor, at entrance level, for breakfast and other meals, looking towards Galle Bay and the coastline. The menu brings together Sri Lankan flavours and familiar international choices.</p>
       <p class="muted">Breakfast is made to order, not a buffet. Please request a Sri Lankan breakfast in advance, as it takes extra preparation. Menus change with the season and local supply; tell us about allergies or dietary needs before you visit.</p>
       <ul class="dash"><li>Made-to-order breakfast</li><li>Sri Lankan and international choices</li><li>Sea and city views from the restaurant level</li><li>Dietary requests considered with advance notice</li><li>Produce from local growers</li></ul>
     </div>
@@ -823,7 +823,7 @@ def build_story():
 <section class="band"><div class="wrap split">
   <div class="stack"><p class="eyebrow">Established 2018</p><h2>Designed by an architect who grew up here</h2><hr class="rule">
     <p class="lead">Agnus Unawatuna is designed, owned and run by Sri Lankan architect D. H. Wijewardene, whose family has lived on Rumassala for three generations.</p>
-    <p class="muted">The hotel has 10 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
+    <p class="muted">The hotel has 15 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
   {img("gallery/06", "Agnus Unawatuna façade with hanging plants and timber", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
 <section class="band band--alt"><div class="wrap stack" style="max-width:820px">
@@ -931,7 +931,7 @@ def build_events():
   <article class="card">{img("gallery/14", "Lounge with sea views for meetings and gatherings", sizes="(max-width:700px) 100vw, 33vw")}
     <p class="card__num">Up to 50 guests</p><h3>Private events &amp; meetings</h3><p>Workshops, meetings and private dinners. Book the whole hotel for your group and we take care of the rest.</p></article>
   <article class="card">{img("gallery/19", "Pool deck for group retreats", sizes="(max-width:700px) 100vw, 33vw")}
-    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 10 rooms, the rooftop and the restaurant to yourselves.</p></article>
+    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 15 rooms, the rooftop and the restaurant to yourselves.</p></article>
 </div>
 <div class="btns" style="margin-top:36px"><a class="btn" href="mailto:{EMAIL}?subject=Event%20enquiry">Enquire by email</a><a class="btn btn--ghost" href="{WA}">WhatsApp us</a></div>
 </section>"""
@@ -1097,7 +1097,7 @@ def build_wifi():
   <div class="wrap">
     <h2 id="stay-h" style="margin-bottom:24px">During your stay</h2>
     <div class="grid">
-      <div class="sage"><h3>Breakfast</h3><p>Made to order in the second-floor Main Restaurant. For a Sri Lankan breakfast, please let us know the day before.</p></div>
+      <div class="sage"><h3>Breakfast</h3><p>Made to order in the Main Restaurant on the second floor (entrance level). For a Sri Lankan breakfast, please let us know the day before.</p></div>
       <div class="sage"><h3>Bonavista Lounge</h3><p>Rooftop drinks and light dishes beside the infinity pool. Best at sunset.</p></div>
       <div class="sage"><h3>Tours &amp; transfers</h3><p>Whale watching, Galle Fort and safaris, plus private airport transfers (charged separately). We’re happy to arrange them.</p></div>
     </div>
