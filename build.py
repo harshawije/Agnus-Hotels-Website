@@ -53,6 +53,10 @@ PHONE_HOTEL = ("+94 91 222 8822", "+94912228822")
 PHONE_MOBILE = ("+94 77 520 0029", "+94775200029")
 EMAIL = "reservations@agnushotels.com"
 ADDRESS_LINES = ["Bonavista Road, Rumassala", "Unawatuna 80600, Sri Lanka"]
+# Behold.so feed of the hotel's latest Instagram posts, shown on the Gallery page.
+# Managed at behold.so (signed in with the agnus.una Instagram account).
+INSTAGRAM_FEED = "https://feeds.behold.so/tOwbcXL4cawLsm29TAfz"
+
 SOCIAL = {
     "Instagram": "https://www.instagram.com/agnus.una/",
     "Facebook": "https://www.facebook.com/agnus.unawatuna/",
@@ -813,7 +817,12 @@ def build_gallery():
 <section class="band"><div class="wrap"><div class="masonry">{figs}</div>
 <p class="note" style="margin-top:20px">Photos courtesy of Harsha Wijewardene.</p>
 <!-- Instagram: more photos and rooftop events -->
-<div class="btns" style="margin-top:28px"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">More photos on Instagram @agnus.una</a></div></div></section>"""
+<div class="btns" style="margin-top:28px"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">More photos on Instagram @agnus.una</a></div></div></section>
+<!-- Latest Instagram posts, loaded by site.js from the Behold feed (INSTAGRAM_FEED). Hidden if the feed can't load. -->
+<section class="band band--alt" data-insta="{INSTAGRAM_FEED}" hidden><div class="wrap">
+  <div class="band__head"><div><p class="eyebrow">@agnus.una</p><h2>Latest from Instagram</h2></div></div>
+  <div class="insta"></div>
+</div></section>"""
     write("/gallery/", page("/gallery/", "Photo Gallery | Agnus Unawatuna, Rumassala",
                             "Photos of Agnus Unawatuna: the rooftop infinity pool, Bonavista Lounge, rooms, restaurant and views across Galle Bay.",
                             body, hero_img="gallery/01", ld=[crumbs_ld("/gallery/", "Gallery")]))
