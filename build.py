@@ -8,6 +8,28 @@ Pages keep the same addresses as the old Squarespace site (/rooms, /restaurant, 
 so Google rankings and old links carry over. Images are self-hosted WebP in
 public/images (made from the Squarespace originals) so nothing depends on
 Squarespace once it is cancelled.
+
+WHERE TO CHANGE THINGS (search this file for the name in capitals or the function)
+  Booking link (Cloudbeds) ..... BOOK and WIDGET near the top; site.js has a copy of BOOK
+  Phone, email, address ........ PHONE_HOTEL, PHONE_MOBILE, EMAIL, ADDRESS_LINES, WA (WhatsApp)
+  Social links ................. SOCIAL
+  Menu and footer links ........ NAV, FOOTER_LINKS
+  Awards ....................... TRIPADVISOR, BOOKING (badge list) and awards_band() (headline, 9.4 score)
+  Room names and text .......... ROOMS; room bullet points: AMENITIES
+  Cancellation / child policy .. POLICY, the matching FAQS answers and content/terms.json
+  Prices ....................... not on this site: rates are set in Cloudbeds
+  FAQ .......................... FAQS (all of them on /faq/, a few on the home and Rooms pages)
+  Restaurant / in-room menus ... MENU_DIGITAL, MENU_IN_ROOM, menu_links() (menus live in the Agnus ERP)
+  Things to do ................. PLACES
+  Beach shuttle ................ shuttle_section()
+  Ride apps on the Wi-Fi page .. APPS
+  Terms & conditions ........... content/terms.json
+  Text of one page ............. that page's build_...() function, e.g. build_home(), build_restaurant()
+  Page title / Google snippet .. the last lines of that page's build_...() function
+  Colours and layout ........... public/assets/site.css (hand-written)
+
+After any change run `python3 build.py`, check the pages in public/, then commit.
+Pushing to master publishes the live site (agnushotels.com) through Cloudflare Pages.
 """
 import hashlib
 import html
@@ -19,9 +41,14 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 OUT = ROOT / "public"
 SITE = "https://agnushotels.com"
+# Cloudbeds booking engine (property nVLZPO). Every "Book" / "Check availability" button uses BOOK;
+# the live widget on /rooms/ and /book-your-stay/ uses WIDGET. site.js has its own copy of BOOK
+# (called BOOKING): change both together.
+# WA is the WhatsApp link (the mobile number without + or spaces).
 BOOK = "https://hotels.cloudbeds.com/en/reservation/nVLZPO"
 WIDGET = "https://hotels.cloudbeds.com/widget/load/nVLZPO/vert?newWindow=1"
 WA = "https://wa.me/94775200029"
+# Image sizes, read from images.json and awards.json (filled in when the photos were converted).
 TODAY = date.today().isoformat()
 IMG = json.loads((ROOT / "images.json").read_text())
 AWARD_IMG = json.loads((ROOT / "awards.json").read_text())
@@ -49,16 +76,21 @@ BOOKING = [
 ]
 AWARD_TEXT = [a for _, a in TRIPADVISOR + BOOKING]
 
+# ---------------------------------------------------------------- contact details
+# Used in the footer, Contact page, booking panel, FAQ answers and the Wi-Fi page.
+# Each phone is (as shown on the page, as dialled by a tap: digits only with +).
 PHONE_HOTEL = ("+94 91 222 8822", "+94912228822")
 PHONE_MOBILE = ("+94 77 520 0029", "+94775200029")
 EMAIL = "reservations@agnushotels.com"
 ADDRESS_LINES = ["Bonavista Road, Rumassala", "Unawatuna 80600, Sri Lanka"]
+# Social links in the footer. The Tripadvisor link is also used by the awards section.
 SOCIAL = {
     "Instagram": "https://www.instagram.com/agnus.una/",
     "Facebook": "https://www.facebook.com/agnus.unawatuna/",
     "Tripadvisor": "https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html",
 }
 
+# Main menu at the top of every page: (address, label). The "Book direct" button is added in page().
 NAV = [
     ("/rooms/", "Rooms"),
     ("/restaurant/", "Food & Drinks"),
@@ -67,6 +99,7 @@ NAV = [
     ("/gallery/", "Gallery"),
     ("/contact/", "Contact"),
 ]
+# "Explore" links in the footer: (address, label).
 FOOTER_LINKS = [
     ("/our-story/", "Our story"),
     ("/sustainability/", "Sustainability"),
@@ -77,6 +110,7 @@ FOOTER_LINKS = [
     ("/terms-and-conditions/", "Terms & conditions"),
 ]
 
+# e() makes text safe to put in HTML (turns & into &amp; and so on).
 e = html.escape
 
 
@@ -103,10 +137,13 @@ def img(name, alt, sizes="100vw", eager=False, cls="", style=""):
 
 
 def jsonld(obj):
+    """Data for Google (JSON-LD) in a <script> tag. Not visible on the page."""
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
 def hotel_ld():
+    """Google's hotel data: name, address, phone, check-in/out times, amenities and awards.
+    Keep it in step with the visible text when those facts change."""
     return {
         "@context": "https://schema.org",
         "@type": "Hotel",
@@ -142,6 +179,7 @@ def hotel_ld():
 
 
 def faq_ld(faqs):
+    """Google's FAQ data for a list of (question, answer) pairs."""
     return {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -152,6 +190,7 @@ def faq_ld(faqs):
 
 
 def crumbs_ld(path, title):
+    """Google's breadcrumb data (Home > this page)."""
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -163,6 +202,7 @@ def crumbs_ld(path, title):
 
 
 def quickbook(label="Check availability"):
+    """Arrive / Depart date boxes in the home page hero. They open Cloudbeds (BOOK) with the dates filled in (see site.js)."""
     return f"""<form class="quickbook" action="{BOOK}" method="get" target="_blank" aria-label="Check availability">
   <label>Arrive<input type="date" name="checkin" autocomplete="off"></label>
   <label>Depart<input type="date" name="checkout" autocomplete="off"></label>
@@ -171,7 +211,9 @@ def quickbook(label="Check availability"):
 
 
 def widget_panel(title="Check live availability", text=""):
-    return f"""<div class="book">
+    """Booking panel with the live Cloudbeds widget, used on /rooms/ and /book-your-stay/."""
+    return f"""<!-- Booking panel: Cloudbeds live availability widget -->
+<div class="book">
   <div class="book__copy">
     <h2 id="book-h">{title}</h2>
     <p class="lead">{text or "Pick your dates to see live rates for every room in our secure booking engine."}</p>
@@ -188,14 +230,18 @@ def widget_panel(title="Check live availability", text=""):
 
 
 def badge(key, alt):
+    """One award image from images/awards/, shown at half its stored size."""
     w, h = AWARD_IMG[key]
     return f'<img src="/images/awards/{key}.webp" width="{w // 2}" height="{h // 2}" alt="{e(alt)}" loading="lazy" decoding="async">'
 
 
 def awards_band(alt=False):
+    """Awards section (home, Our story and Book your stay). The badges come from TRIPADVISOR and
+    BOOKING at the top of this file; the headline text and the 9.4 / 10 score are written here."""
     ta = "".join(badge(k, a) for k, a in TRIPADVISOR)
     bk = "".join(badge(k, a) for k, a in BOOKING)
-    return f"""<section class="band{' band--alt' if alt else ''} awards" aria-labelledby="awards-h">
+    return f"""<!-- Awards: Tripadvisor and Booking.com badges -->
+<section class="band{' band--alt' if alt else ''} awards" aria-labelledby="awards-h">
   <div class="wrap">
     <div class="band__head"><div><p class="eyebrow">Guest-rated</p><h2 id="awards-h">Award-winning, year after year</h2>
       <p class="muted">Every award here comes from real guest reviews.</p></div></div>
@@ -215,6 +261,7 @@ def awards_band(alt=False):
 
 
 def faq_html(faqs):
+    """Fold-out question list for (question, answer) pairs."""
     return '<div class="faq">' + "".join(
         f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs
     ) + "</div>"
@@ -226,7 +273,12 @@ def asset_v(name):
     return hashlib.sha1((Path(__file__).parent / "public" / "assets" / name).read_bytes()).hexdigest()[:10]
 
 def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None):
-    """Wrap a page body in the shared head, header and footer."""
+    """Wrap a page body in the shared head, header and footer.
+
+    path: the page address · title: browser tab and Google result title · description: the
+    Google result snippet · body: the page content · hero_img: photo to preload and share ·
+    ld: Google data (JSON-LD) · og_image: picture shown when the page is shared, if not the hero.
+    Each build_...() function passes its own title and description at the bottom."""
     canonical = SITE + path
     og = og_image or (f"/images/{hero_img}-1600.webp" if hero_img else "/images/hero/aerial-sunset-1600.webp")
     nav = "".join(
@@ -268,6 +320,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<!-- Header: logo and main menu (menu links come from NAV in build.py) -->
 <header class="nav">
   <div class="nav__in">
     <a class="logo" href="/" aria-label="Agnus Unawatuna home"><img src="/images/logo-white.png" alt="Agnus logo" width="42" height="52"><span>AGNUS UNAWATUNA</span></a>
@@ -276,8 +329,10 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
   </div>
 </header>
 <main id="main">
+<!-- Page content -->
 {body}
 </main>
+<!-- Footer: address, contact details, links and company details -->
 <footer class="foot">
   <div class="foot__in">
     <div class="foot__brand">
@@ -299,6 +354,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
     <p class="foot__legal">© {date.today().year} Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · {social}</p>
   </div>
 </footer>
+<!-- Booking bar fixed to the bottom of the screen -->
 <div class="sticky" role="region" aria-label="Quick booking">
   <span>Book direct with the Agnus team</span>
   <div><a class="btn btn--ghost" href="{WA}">WhatsApp</a><a class="btn" href="/book-your-stay/">Book now</a></div>
@@ -310,6 +366,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 
 
 def write(path, content):
+    """Save a page into public/ ("/rooms/" becomes public/rooms/index.html)."""
     target = OUT / path.strip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
@@ -317,22 +374,35 @@ def write(path, content):
 
 
 def hero(image, alt, h1, lead="", eyebrow="", crumb=None, extra=""):
+    """Big photo at the top of a page with the page heading (h1).
+    image: photo name in images/ · alt: photo description · h1: heading · lead: line under it ·
+    eyebrow: small label above it · crumb: breadcrumb text (pages other than home) · extra: anything added below."""
     c = f'<p class="crumbs"><a href="/">Home</a> / {e(crumb)}</p>' if crumb else ""
     ey = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ""
     ld = f'<p class="lead">{lead}</p>' if lead else ""
     cls = "hero" if not crumb else "hero hero--page"
-    return f"""<section class="{cls}">
+    return f"""<!-- Hero: main photo and page heading -->
+<section class="{cls}">
   {img(image, alt, eager=True)}
   <div class="hero__in">{c}{ey}<h1>{h1}</h1>{ld}{extra}</div>
 </section>"""
 
 
 # ---------------------------------------------------------------- content
+# Bullet points shown under every room on the Rooms page.
 AMENITIES = [
     "En-suite bathroom with rainfall shower",
     "Air conditioning, Smart TV with cable channels",
     "Mini fridge, tea & coffee, writing desk, in-room safe",
 ]
+# The five room categories, in the order they appear on the home and Rooms pages.
+#   id       -> the page anchor (/rooms/#id) and the photo names images/rooms/<id>-1 … -5
+#   short    -> label on the pill buttons at the top of the Rooms page
+#   name     -> full room name (headings, comparison table, Google data)
+#   view, outdoor, wireless -> comparison table; wireless=True also adds "Wireless charging"
+#   space    -> first bullet point;  best -> the "Best for:" line
+#   text     -> room description (the home page shows only its first sentence)
+#   alts     -> descriptions of the five photos, for Google and screen readers
 ROOMS = [
     dict(id="panoramic-double", short="Panoramic Double", name="Panoramic Double Room with Galle Bay View",
          view="Galle Bay view", outdoor="Private verandah & balcony", wireless=True,
@@ -386,6 +456,12 @@ ROOMS = [
                "Lounge chairs and beds in the Deluxe Garden Access Room"]),
 ]
 
+# ---------------------------------------------------------------- FAQ
+# (question, answer). All of them appear on /faq/ and in the FAQ data Google reads.
+# Some pages pick questions by position (counting from 0): the home page shows numbers 1-3 and 5,
+# and the Rooms page shows 5, 6 and 10. If you add, remove or reorder questions, check
+# FAQS[...] in build_home() and build_rooms() still point at the right ones.
+# Policy answers here (cancellation, children, taxes) must match POLICY below and content/terms.json.
 FAQS = [
     ("What kind of hotel is Agnus Unawatuna?", "An intimate 10-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
     ("Is Agnus Unawatuna a beachfront hotel?", "No. Agnus is a hillside sea-view hotel, not a beachfront property. Its elevated Rumassala setting gives panoramic ocean views while keeping you close to the beaches around Unawatuna."),
@@ -417,6 +493,8 @@ FAQS = [
     ("How can I book directly?", f"Use Book your stay on this site for live availability and rates, or contact {EMAIL} or {PHONE_MOBILE[0]}. Booking direct makes it easy to discuss room preferences, transfers and special requests with us."),
 ]
 
+# Cancellation and children policy box, shown on /rooms/ and /book-your-stay/.
+# Room prices are not on this website: they live in Cloudbeds. Keep this in step with FAQS and content/terms.json.
 POLICY = """<dl>
   <dt>Taxes</dt><dd>Our rates include all taxes (VAT, SSCL and TDL) and the 10% service charge.</dd>
   <dt>Standard bookings</dt><dd>Cancel 14 or more days before arrival for a full refund, less any bank charges. With less than 14 days’ notice, or if you don’t arrive, the full amount is charged.</dd>
@@ -444,7 +522,8 @@ def shuttle_section(*, photos=True, alt=False, guest=False, link=("/beaches-near
     </article>""" for im, alt_, badge, name, text in routes)
     cta = (f'<div class="btns"><a class="btn" href="{WA}">WhatsApp reception</a><a class="btn btn--ghost" href="tel:{PHONE_HOTEL[1]}">Call reception</a></div>'
            if guest else f'<p><a class="link-arrow" href="{link[0]}">{link[1]}</a></p>')
-    return f"""<section class="band{' band--alt' if alt else ''}" aria-labelledby="shuttle-h">
+    return f"""<!-- Free tuk-tuk beach shuttle -->
+<section class="band{' band--alt' if alt else ''}" aria-labelledby="shuttle-h">
   <div class="wrap shuttle">
     <div class="shuttle__head">
       <p class="eyebrow">Free tuk-tuk shuttle</p>
@@ -460,6 +539,7 @@ def shuttle_section(*, photos=True, alt=False, guest=False, link=("/beaches-near
 
 
 def build_home():
+    """Home page (/). Text for each section is written below; rooms come from ROOMS and the questions from FAQS."""
     room_cards = "".join(
         f"""<article class="card">
   <a href="/rooms/#{r['id']}">{img(f"rooms/{r['id']}-1", r['alts'][0], sizes="(max-width:600px) 84vw, 400px")}</a>
@@ -475,6 +555,7 @@ def build_home():
                      eyebrow="Boutique Hotel · Rumassala · Galle Bay",
                      extra=quickbook() + '<p class="note">Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free tuk-tuk beach shuttle</p>')}
 
+<!-- Key facts -->
 <section class="band" aria-label="At a glance">
   <div class="wrap facts">
     <p><strong>10 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
@@ -486,6 +567,7 @@ def build_home():
 
 {awards_band()}
 
+<!-- Welcome -->
 <section class="band band--alt" aria-labelledby="intro-h">
   <div class="wrap split">
     <div class="stack">
@@ -501,6 +583,7 @@ def build_home():
 </section>
 
 {shuttle_section()}
+<!-- Rooms list (from ROOMS in build.py) -->
 <section class="band" aria-labelledby="rooms-h">
   <div class="wrap">
   <div class="band__head">
@@ -518,6 +601,7 @@ def build_home():
   </div>
 </section>
 
+<!-- A day at Agnus -->
 <section class="band band--alt" aria-labelledby="day-h">
   <div class="wrap">
     <div class="band__head"><div><p class="eyebrow">A day at Agnus</p><h2 id="day-h">Breakfast to rooftop sunset</h2></div></div>
@@ -535,6 +619,7 @@ def build_home():
   </div>
 </section>
 
+<!-- Our story teaser -->
 <section class="hero" aria-label="Our story" style="min-height:520px">
   {img("gallery/04", "Rumassala headland and the Japanese Peace Pagoda above the bay")}
   <div class="hero__in" style="max-width:1100px;margin:0">
@@ -544,6 +629,7 @@ def build_home():
   </div>
 </section>
 
+<!-- Sustainability strip -->
 <section class="band band--alt" aria-labelledby="eco-home-h">
   <div class="wrap">
     <div class="band__head">
@@ -558,6 +644,7 @@ def build_home():
   </div>
 </section>
 
+<!-- Things to do -->
 <section class="band" aria-labelledby="explore-h">
   <div class="wrap split">
     <div class="stack">
@@ -577,6 +664,7 @@ def build_home():
   </div>
 </section>
 
+<!-- FAQ: a few questions from FAQS in build.py -->
 <section class="band band--alt" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="band__head"><div><p class="eyebrow">Good to know</p><h2 id="faq-h">Questions, answered</h2></div><a class="link-arrow" href="/faq/">All FAQs</a></div>
@@ -590,6 +678,7 @@ def build_home():
 
 
 def build_rooms():
+    """Rooms page (/rooms/): booking widget, one block per room (from ROOMS), comparison table, policy and questions."""
     pills = "".join(f'<a class="pill" href="#{r["id"]}">{e(r["short"])}</a>' for r in ROOMS)
     rooms_html = ""
     for r in ROOMS:
@@ -599,7 +688,8 @@ def build_rooms():
         )
         extra = "Wireless charging; hair dryer, iron and crib on request" if r["wireless"] else "Hair dryer, iron and crib on request"
         lis = "".join(f"<li>{e(x)}</li>" for x in [r["space"], *AMENITIES, extra])
-        rooms_html += f"""<article class="room" id="{r['id']}" aria-labelledby="{r['id']}-h">
+        rooms_html += f"""<!-- Room: {e(r['short'])} -->
+<article class="room" id="{r['id']}" aria-labelledby="{r['id']}-h">
   <div class="room__media" data-gallery>
     <div class="gallery-track" tabindex="0" aria-label="{e(r['name'])} photos">{slides}</div>
     <div class="gallery-nav"><button type="button" data-prev aria-label="Previous photo">←</button><span data-count>1 / 5</span><button type="button" data-next aria-label="Next photo">→</button></div>
@@ -623,19 +713,23 @@ def build_rooms():
                      "Ten rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
                      crumb="Rooms", extra=f'<nav class="pills" aria-label="Room types">{pills}</nav>')}
 <section class="band band--alt" id="book" aria-labelledby="book-h">{widget_panel()}</section>
+<!-- Rooms list: one block per room, from ROOMS in build.py -->
 {rooms_html}
+<!-- Compare rooms table -->
 <section class="band" aria-labelledby="cmp-h">
   <div class="wrap">
     <h2 id="cmp-h" style="margin-bottom:24px">Compare rooms</h2>
     <div class="scroll-x"><table><thead><tr><th scope="col">Room</th><th scope="col">View</th><th scope="col">Outdoor space</th><th scope="col">Wireless charging</th></tr></thead><tbody>{rows}</tbody></table></div>
   </div>
 </section>
+<!-- Cancellation policy (POLICY in build.py) -->
 <section class="band band--alt policy" aria-labelledby="pol-h">
   <div class="wrap split" style="align-items:flex-start">
     <div class="stack"><h2 id="pol-h">Cancellation policy</h2><p class="muted">Full terms are on the <a href="/terms-and-conditions/">Terms &amp; conditions</a> page.</p></div>
     {POLICY}
   </div>
 </section>
+<!-- Room questions -->
 <section class="band" aria-labelledby="rfaq-h">
   <div class="wrap"><h2 id="rfaq-h" style="margin-bottom:24px">Room questions</h2>{faq_html(room_faqs)}</div>
 </section>"""
@@ -656,12 +750,14 @@ def build_rooms():
 
 
 def build_restaurant():
+    """Food & Drinks page (/restaurant/). The food photos and captions are in `foods` below."""
     foods = [("food-00", "Sri Lankan rice and curry served on a banana leaf"), ("food-01", "Sri Lankan rice and curry with poppadoms"),
              ("food-03", "Spaghetti with a view of the treetops"), ("food-04", "Seared tuna with lime"),
              ("food-10", "Full breakfast with eggs and sausages"), ("food-08", "Sri Lankan breakfast spread on the balcony")]
     grid = "".join(f'<figure class="card" style="margin:0">{img("dining/" + n, a, sizes="(max-width:700px) 100vw, 33vw")}<figcaption class="muted">{e(a)}</figcaption></figure>' for n, a in foods)
     body = f"""{hero("gallery/22", "Dining table on the restaurant balcony at sunset above the bay",
                      "Restaurant with Galle Bay views", "Sri Lankan flavours, fresh local seafood and international favourites on the second floor, with the bay below.", crumb="Food & Drinks")}
+<!-- Main Restaurant -->
 <section class="band" aria-labelledby="main-h">
   <div class="wrap split">
     <div class="stack">
@@ -675,6 +771,7 @@ def build_restaurant():
     {img("gallery/24", "Main Restaurant with timber ceiling and sea view windows", sizes="(max-width:900px) 100vw, 50vw")}
   </div>
 </section>
+<!-- Menu buttons -->
 <section class="band band--alt menus-band" aria-labelledby="menus-h">
   <div class="wrap">
     <p class="eyebrow">Menus</p>
@@ -683,9 +780,11 @@ def build_restaurant():
     <p class="muted menu-note">Staying with us? Menus open on the hotel Wi-Fi. Planning a visit? Email <a href="mailto:{EMAIL}">{EMAIL}</a> and we’ll send you the latest menu.</p>
   </div>
 </section>
+<!-- Food photos -->
 <section class="band band--alt" aria-labelledby="food-h">
   <div class="wrap"><h2 id="food-h" style="margin-bottom:28px">From our kitchen</h2><div class="grid">{grid}</div></div>
 </section>
+<!-- Bonavista Lounge teaser -->
 <section class="band" aria-labelledby="lounge-h">
   <div class="wrap split split--rev">
     <div class="stack">
@@ -698,6 +797,7 @@ def build_restaurant():
     {img("lounge/2", "Bonavista Lounge seating at dusk overlooking the sea", sizes="(max-width:900px) 100vw, 50vw")}
   </div>
 </section>
+<!-- Plan your visit -->
 <section class="band band--alt"><div class="wrap stack" style="max-width:760px">
   <h2>Plan your visit</h2>
   <ul class="dash"><li>Ask us for current restaurant and lounge opening times</li><li>Request a Sri Lankan breakfast in advance</li><li>Share allergies and dietary requirements before ordering</li></ul>
@@ -709,8 +809,10 @@ def build_restaurant():
 
 
 def build_lounge():
+    """Bonavista Lounge page (/lounge/)."""
     body = f"""{hero("lounge/4", "Rooftop Bonavista Lounge with chairs facing the sea at sunset",
                      "Bonavista rooftop lounge &amp; sunset bar", "Cocktails, light dishes and the widest sunset view in Unawatuna, beside our rooftop infinity pool.", crumb="Bonavista Lounge")}
+<!-- About the lounge -->
 <section class="band" aria-labelledby="l-h">
   <div class="wrap split">
     <div class="stack">
@@ -724,11 +826,13 @@ def build_lounge():
     {img("lounge/5", "Rooftop infinity pool and deck at sunset", sizes="(max-width:900px) 100vw, 50vw")}
   </div>
 </section>
+<!-- Photo strip -->
 <section class="band band--alt"><div class="wrap grid">
   {img("lounge/2", "Lounge chairs and bar on the rooftop at dusk", sizes="(max-width:700px) 100vw, 33vw", cls="tile")}
   {img("lounge/7", "Rooftop seating under a purple evening sky", sizes="(max-width:700px) 100vw, 33vw", cls="tile")}
   {img("lounge/3", "Sun setting behind clouds over Galle Bay", sizes="(max-width:700px) 100vw, 33vw", cls="tile")}
 </div></section>
+<!-- Celebrations -->
 <section class="band"><div class="wrap stack" style="max-width:760px">
   <h2>Celebrations on the rooftop</h2>
   <p class="lead">Birthdays, proposals, anniversaries and small gatherings. Arrangements depend on availability, weather and the occasion, so please contact us in advance.</p>
@@ -739,6 +843,7 @@ def build_lounge():
                            body, hero_img="lounge/4", ld=[crumbs_ld("/lounge/", "Bonavista Lounge")]))
 
 
+# Things to do page cards: (photo name in images/explore, title, photo description, how far, text, photo credit).
 PLACES = [
     ("jungle-beach", "Jungle Beach", "Aerial view of Jungle Beach and the Rumassala headland", "About a 10-minute walk · free shuttle both ways",
      "The nearest beach to Agnus, set below the Rumassala hillside and quieter than the main bay. Our free tuk-tuk drops you off and picks you up. Sea conditions change, so always check before swimming or snorkelling.", "Photo: Suresh Atapattu"),
@@ -758,6 +863,7 @@ PLACES = [
 
 
 def build_things():
+    """Things to do page (/things-to-do/). The cards come from PLACES above."""
     cards = "".join(
         f"""<article class="card">{img("explore/" + k, alt, sizes="(max-width:700px) 100vw, 33vw")}
   <p class="card__num">{e(how)}</p><h3>{e(name)}</h3><p>{e(text)}</p>{f'<p class="note">{e(credit)}</p>' if credit else ''}</article>"""
@@ -765,6 +871,7 @@ def build_things():
     )
     body = f"""{hero("explore/peace-pagoda", "Rumassala hill and the Peace Pagoda above Galle Bay",
                      "Things to do in Unawatuna &amp; Galle", "Beaches, a UNESCO fort, whales and wildlife, all within easy reach of Rumassala.", crumb="Things to do")}
+<!-- Places to visit (from PLACES in build.py) -->
 <section class="band"><div class="wrap"><div class="grid">{cards}</div>
 <div class="sage" style="margin-top:40px;max-width:760px"><h3>Good to know</h3><p>Our team can help arrange tours, transfers and tickets. Opening times, prices and conditions change, so ask us for current information before you set out.</p></div>
 </div></section>"""
@@ -774,23 +881,27 @@ def build_things():
 
 
 def build_beaches():
+    """Beaches guide (/beaches-near-agnus-unawatuna/). Its questions are in `faqs` below."""
     faqs = [("Can you walk to the beach from Agnus?", "Yes. Jungle Beach is about a 10-minute walk. Rumassala is hilly, so if you prefer not to walk, use our free tuk-tuk shuttle."),
             ("Is there a free beach shuttle?", "Yes. Our free tuk-tuk shuttle drops you off and picks you up at Jungle Beach, and gives you a one-way drop-off at Unawatuna Beach. Please confirm times with reception."),
             ("Is Agnus a beachfront hotel?", "No. Agnus sits above the coast on Rumassala, which gives panoramic views across Galle Bay from selected rooms, the rooftop pool and Bonavista Lounge.")]
     body = f"""{hero("gallery/07", "Golden sand and turquoise water at Jungle Beach",
                      "Beaches near Agnus Unawatuna", "Jungle Beach is a 10-minute walk, with a free tuk-tuk there and back. Unawatuna Beach includes a free drop-off.", crumb="Beaches guide")}
 {shuttle_section(photos=False, alt=True, link=("/book-your-stay/", "Book your stay"))}
+<!-- Jungle Beach -->
 <section class="band"><div class="wrap split">
   <div class="stack"><p class="eyebrow">Nearest beach</p><h2>Jungle Beach</h2><hr class="rule">
     <p class="lead">About a 10-minute walk from the hotel. Our free tuk-tuk drops you off and picks you up.</p>
     <p class="muted">A quieter cove below the Rumassala hillside. Check sea conditions before swimming.</p></div>
   {img("explore/jungle-beach", "Jungle Beach from above", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
+<!-- Unawatuna Beach -->
 <section class="band band--alt"><div class="wrap split split--rev">
   <div class="stack"><p class="eyebrow">For a longer beach day</p><h2>Unawatuna Beach</h2><hr class="rule">
     <p class="lead">A popular bay with places to eat and drink. Our free tuk-tuk drops you off; for the ride back, take a tuk-tuk or PickMe.</p></div>
   {img("explore/unawatuna-beach", "Unawatuna Beach with palm trees", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
+<!-- Beach questions -->
 <section class="band"><div class="wrap"><h2 style="margin-bottom:24px">Beach questions</h2>{faq_html(faqs)}
 <div class="btns" style="margin-top:32px"><a class="btn" href="/rooms/">See the rooms</a><a class="btn btn--ghost" href="/book-your-stay/">Check availability</a></div></div></section>"""
     write("/beaches-near-agnus-unawatuna/", page("/beaches-near-agnus-unawatuna/", "Beaches Near Agnus Unawatuna | Jungle Beach Guide",
@@ -799,6 +910,7 @@ def build_beaches():
 
 
 def build_gallery():
+    """Gallery page (/gallery/). Photos are images/gallery/01 … 30; `alts` describes each one in order."""
     alts = ["Agnus Unawatuna lit up at dusk among the palms", "Aerial view of the hotel in the Rumassala forest", "Rumassala headland and lighthouse from above",
             "Green-draped façade of Agnus Unawatuna", "The Peace Pagoda on Rumassala above the bay", "Entrance façade with hanging plants",
             "Jungle Beach at dusk", "Jungle Beach sand and surf", "Balcony view over the trees to the sea", "Lobby lounge and bar",
@@ -810,6 +922,7 @@ def build_gallery():
             "Restaurant entrance", "Sunset over the infinity pool", "Restaurant with timber ceiling"]
     figs = "".join(f'<figure>{img(f"gallery/{k + 1:02d}", a, sizes="(max-width:700px) 100vw, 33vw")}</figure>' for k, a in enumerate(alts))
     body = f"""{hero("gallery/01", "Agnus Unawatuna lit up at dusk among the palms", "Gallery", "The hotel, the rooftop and the view across Galle Bay.", crumb="Gallery")}
+<!-- Photo gallery -->
 <section class="band"><div class="wrap"><div class="masonry">{figs}</div>
 <p class="note" style="margin-top:20px">Photos courtesy of Harsha Wijewardene.</p></div></section>"""
     write("/gallery/", page("/gallery/", "Photo Gallery | Agnus Unawatuna, Rumassala",
@@ -818,20 +931,24 @@ def build_gallery():
 
 
 def build_story():
+    """Our story page (/our-story/)."""
     body = f"""{hero("gallery/04", "Rumassala headland rising above the bay", "Our story on Rumassala",
                      "A family home hill, an architect’s hotel and a view the colonial maps called <i>Buona Vista</i>.", crumb="Our story")}
+<!-- The architect -->
 <section class="band"><div class="wrap split">
   <div class="stack"><p class="eyebrow">Established 2018</p><h2>Designed by an architect who grew up here</h2><hr class="rule">
     <p class="lead">Agnus Unawatuna is designed, owned and run by Sri Lankan architect D. H. Wijewardene, whose family has lived on Rumassala for three generations.</p>
     <p class="muted">The hotel has 10 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
   {img("gallery/06", "Agnus Unawatuna façade with hanging plants and timber", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
+<!-- The hill -->
 <section class="band band--alt"><div class="wrap stack" style="max-width:820px">
   <p class="eyebrow">The hill</p><h2>Rumassala, the ‘pleasant view’</h2>
   <p class="lead">In colonial times Rumassala was known as <i>Buona Vista</i>, from the Spanish <i>buena vista</i>, ‘pleasant view’, for its outlook from the Indian Ocean to the green hills inland.</p>
   <p class="muted">The hill also appears in the Ramayana. In the legend, Hanuman was sent to the Himalayas for four medicinal herbs to heal Lakshman. Unable to tell them apart, he carried back a whole mountain, and a piece fell here to form Rumassala. The name Unawatuna is said to come from the Sinhala <i>Unna-watuna</i>, ‘fell down’.</p>
   <p class="muted">Sir Arthur C. Clarke wrote about the hill’s unusual magnetic properties, and its plants and wildlife still make it one of the most fascinating places near Galle.</p>
 </div></section>
+<!-- Built around the view -->
 <section class="band"><div class="wrap split split--rev">
   <div class="stack"><h2>Built around the view</h2><p class="lead">Timber, glass and green-draped walls, with every room turned towards the sea or the garden.</p>
     <div class="btns"><a class="btn" href="/rooms/">See the rooms</a><a class="btn btn--ghost" href="/sustainability/">Sustainability</a></div></div>
@@ -843,6 +960,8 @@ def build_story():
                               body, hero_img="gallery/04", ld=[crumbs_ld("/our-story/", "Our story")]))
 
 
+# Drawings for the sustainability figures (home page strip and /sustainability/).
+# The 40% ring: 155.8 is 40% of the circle's length (389.6). Change both the text and this number together.
 SVG_SOLAR = """<svg viewBox="0 0 160 160" role="img" aria-labelledby="sv-solar">
   <title id="sv-solar">Ring chart: 40% of the hotel’s power comes from solar</title>
   <circle cx="80" cy="80" r="62" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>
@@ -889,6 +1008,7 @@ SVG_WATER = """<svg viewBox="0 0 160 160" role="img" aria-labelledby="sv-water">
 
 
 def build_sustainability():
+    """Sustainability page (/sustainability/). The three big figures are in `pillars`, the smaller cards in `items`."""
     pillars = [
         (SVG_SOLAR, "40%", "of our power is solar", "Our own solar system supplies around 40% of the hotel’s power, with the national grid covering the rest."),
         (SVG_BOTTLES, "Glass &amp; ceramic", "not plastic bottles", "Every room has ceramic and glass bottles for drinking water, and we keep single-use plastic to a minimum across the hotel."),
@@ -905,11 +1025,13 @@ def build_sustainability():
     cards = "".join(f'<div class="sage"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in items)
     body = f"""{hero("gallery/02", "Agnus Unawatuna surrounded by forest on Rumassala", "Sustainability at Agnus",
                      "Sun on the roof, water for the garden and no plastic bottles in the rooms.", crumb="Sustainability")}
+<!-- Three sustainability pillars -->
 <section class="band" aria-labelledby="eco-h"><div class="wrap">
   <p class="eyebrow">What we do</p>
   <h2 id="eco-h" style="margin-bottom:28px">Three changes that make the biggest difference</h2>
   <div class="eco-grid">{eco}</div>
 </div></section>
+<!-- Everyday measures -->
 <section class="band band--alt" aria-labelledby="more-h"><div class="wrap">
   <h2 id="more-h" style="margin-bottom:24px">And the everyday things</h2>
   <div class="grid">{cards}</div>
@@ -923,8 +1045,10 @@ def build_sustainability():
 
 
 def build_events():
+    """Events page (/events/)."""
     body = f"""{hero("gallery/22", "Dinner table set on the terrace above Galle Bay", "Events &amp; private dining",
                      "Small weddings, celebrations and group stays on Rumassala.", crumb="Events")}
+<!-- Event types -->
 <section class="band"><div class="wrap grid">
   <article class="card">{img("lounge/7", "Rooftop lounge set for an evening event", sizes="(max-width:700px) 100vw, 33vw")}
     <p class="card__num">Up to 50 guests</p><h3>Weddings</h3><p>Celebrate with 30 to 50 guests at Bonavista Lounge on the rooftop. We cater for you and can help you plan the day.</p></article>
@@ -941,8 +1065,10 @@ def build_events():
 
 
 def build_faq():
+    """FAQ page (/faq/): every question in FAQS."""
     body = f"""{hero("gallery/18", "Rooftop infinity pool at Agnus Unawatuna at sunset", "Frequently asked questions",
                      "Clear answers to the questions guests ask most. Anything else, just ask.", crumb="FAQ")}
+<!-- All questions (from FAQS in build.py) -->
 <section class="band"><div class="wrap">{faq_html(FAQS)}
 <p class="lead" style="margin-top:36px">Still have a question? Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{PHONE_MOBILE[1]}">{PHONE_MOBILE[0]}</a>.</p></div></section>"""
     write("/faq/", page("/faq/", "FAQ | Rooms, Pool, Beaches & Location | Agnus Unawatuna",
@@ -951,8 +1077,10 @@ def build_faq():
 
 
 def build_contact():
+    """Contact page (/contact/): address, phones and email come from the contact details at the top of this file."""
     body = f"""{hero("gallery/01", "Agnus Unawatuna lit up at dusk", "Contact &amp; directions",
                      "On Bonavista Road, Rumassala, close to Jungle Beach and 2 km from Galle.", crumb="Contact")}
+<!-- Address, phone numbers and map -->
 <section class="band"><div class="wrap split" style="align-items:flex-start">
   <div class="stack">
     <p class="eyebrow">Reservations &amp; agent desk</p>
@@ -972,13 +1100,16 @@ def build_contact():
 
 
 def build_book():
+    """Book your stay page (/book-your-stay/): booking widget, policy, awards and why book direct."""
     body = f"""{hero("gallery/21", "Infinity pool and palm tree under a blue sky", "Book direct",
                      "Live availability and rates, with the Agnus team on hand for anything you need.", crumb="Book your stay")}
 <section class="band" id="book" aria-labelledby="book-h">{widget_panel("Check availability")}</section>
+<!-- Cancellation policy (POLICY in build.py) -->
 <section class="band band--alt policy" aria-labelledby="pol-h"><div class="wrap split" style="align-items:flex-start">
   <div class="stack"><h2 id="pol-h">Cancellation policy</h2><p class="muted">Full terms on the <a href="/terms-and-conditions/">Terms &amp; conditions</a> page.</p></div>{POLICY}
 </div></section>
 {awards_band()}
+<!-- Why book direct -->
 <section class="band band--alt"><div class="wrap stack" style="max-width:760px"><h2>Why book direct?</h2>
 <ul class="dash"><li>Talk to the Agnus team about room choice, transfers and requests</li><li>Secure booking engine with live rates</li><li>Rates include all taxes and service charge</li><li>Pay by card or bank transfer</li></ul>
 <p class="muted">You can also find us on the major travel websites.</p></div></section>"""
@@ -988,6 +1119,8 @@ def build_book():
 
 
 def build_terms():
+    """Terms & conditions page. The text is in content/terms.json as a list of [kind, text] pairs:
+    "h" is a heading, "p" a paragraph and "li" a bullet point."""
     items = json.loads((ROOT / "content" / "terms.json").read_text())
     parts, in_list = [], False
     for kind, text in items:
@@ -999,7 +1132,8 @@ def build_terms():
         parts.append(f"<{tag}>{e(text)}</{tag}>")
     if in_list:
         parts.append("</ul>")
-    body = f"""<section class="band"><div class="prose"><p class="crumbs"><a href="/">Home</a> / Terms &amp; conditions</p><h1 style="font-size:clamp(34px,4vw,52px)">Terms and conditions</h1>{''.join(parts)}</div></section>"""
+    body = f"""<!-- Terms text (from content/terms.json) -->
+<section class="band"><div class="prose"><p class="crumbs"><a href="/">Home</a> / Terms &amp; conditions</p><h1 style="font-size:clamp(34px,4vw,52px)">Terms and conditions</h1>{''.join(parts)}</div></section>"""
     write("/terms-and-conditions/", page("/terms-and-conditions/", "Terms and Conditions | Agnus Unawatuna",
                                          "Booking conditions, payments, cancellations, child policy and terms of use for Agnus Unawatuna, operated by Agnus Hotels (Private) Limited.",
                                          body, ld=[crumbs_ld("/terms-and-conditions/", "Terms and conditions")]))
@@ -1038,12 +1172,14 @@ def build_wifi():
       <a class="store-btn" data-store="android" href="{android}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FFCE00" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.8 2.2c1.1.6 1.1 1.7 0 2.3z"/><path fill="#FF3A44" d="M16.8 15.4 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1z"/><path fill="#00F076" d="M16.8 8.6 5 1.9c-.5-.3-1-.3-1.4-.1l9.8 10.2z"/></svg><span><small>Get it on</small>Google Play</span></a>
     </div></div>
 </article>""" for name, tag, ios, android, icon in APPS)
-    body = f"""<section class="hero hero--page wifi-hero">
+    body = f"""<!-- Hero -->
+<section class="hero hero--page wifi-hero">
   {img("gallery/18", "Rooftop infinity pool at Agnus Unawatuna", eager=True)}
   <div class="hero__in"><p class="eyebrow">Guest Wi-Fi</p><h1>Welcome to Agnus Unawatuna</h1>
   <p class="lead">You’re connected. Menus, today’s weather and getting around, all in one place.</p></div>
 </section>
 
+<!-- Menu buttons -->
 <section class="band band--tight menus-band" aria-labelledby="menus-h">
   <div class="wrap">
     <h2 id="menus-h" class="sr-only">Menus</h2>
@@ -1052,6 +1188,7 @@ def build_wifi():
   </div>
 </section>
 
+<!-- Weather, ride apps and contact -->
 <section class="band wifi" aria-labelledby="wx-h">
   <div class="wrap wifi__grid">
     <article class="panel weather" data-weather aria-live="polite">
@@ -1093,6 +1230,7 @@ def build_wifi():
 </section>
 
 {shuttle_section(photos=False, alt=True, guest=True)}
+<!-- During your stay -->
 <section class="band" aria-labelledby="stay-h">
   <div class="wrap">
     <h2 id="stay-h" style="margin-bottom:24px">During your stay</h2>
@@ -1105,6 +1243,7 @@ def build_wifi():
   </div>
 </section>
 
+<!-- Emergency numbers and reviews -->
 <section class="band" aria-labelledby="sos-h">
   <div class="wrap wifi__grid">
     <article class="panel">
@@ -1130,6 +1269,7 @@ def build_wifi():
 
 
 def build_404():
+    """Page shown for addresses that do not exist (public/404.html). Hidden from Google."""
     body = f"""{hero("lounge/3", "Sunset over Galle Bay", "This page has drifted out to sea",
                      "The address may have changed when we moved to our new website.", crumb="Not found",
                      extra='<div class="btns"><a class="btn" href="/">Home</a><a class="btn btn--ghost" href="/rooms/">Rooms</a></div>')}"""
@@ -1138,6 +1278,8 @@ def build_404():
 
 
 def build_meta():
+    """sitemap.xml and robots.txt for Google, plus Cloudflare's _redirects (old Squarespace addresses)
+    and _headers (caching and security rules)."""
     paths = ["/", "/rooms/", "/book-your-stay/", "/restaurant/", "/lounge/", "/things-to-do/", "/beaches-near-agnus-unawatuna/",
              "/gallery/", "/our-story/", "/sustainability/", "/events/", "/faq/", "/contact/", "/terms-and-conditions/"]
     urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in paths)
@@ -1165,6 +1307,8 @@ def build_meta():
 """)
 
 
+# Builds every page in turn. To add a page: write a build_...() function, add it to this list,
+# add its address to build_meta() for the sitemap and, if it should be in the menu, to NAV or FOOTER_LINKS.
 if __name__ == "__main__":
     for fn in [build_home, build_rooms, build_restaurant, build_lounge, build_things, build_beaches, build_gallery,
                build_story, build_sustainability, build_events, build_faq, build_contact, build_book, build_terms,
