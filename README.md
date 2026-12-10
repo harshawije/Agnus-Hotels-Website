@@ -9,11 +9,11 @@ The complete site is in `public/`: plain HTML, CSS and images, so it needs no se
 - `public/_headers` sets caching rules. Pages link to `site.css` and `site.js` with a content hash (`?v=…`), so visitors get the new version straight after each deploy.
 - Bookings go to Cloudbeds (property `nVLZPO`). The live widget is on `/rooms/` and `/book-your-stay/`.
 
-## Other languages (French, German, Russian, Chinese)
+## Other languages (French, German, Spanish, Russian, Chinese)
 
-Every page is also published at `/fr/`, `/de/`, `/ru/` and `/zh/` (for example `/fr/rooms/`), with a language menu in the header. `build.py` makes these pages from the English ones, so their layout always matches.
+Every page is also published at `/fr/`, `/de/`, `/es/`, `/ru/` and `/zh/` (for example `/fr/rooms/`), with a language menu in the header. `build.py` makes these pages from the English ones, so their layout always matches.
 
-- The translations are in `content/i18n/fr.json`, `de.json`, `ru.json` and `zh.json`. Each file lists every English text on the site next to its translation, so a translator can review a language without touching code.
+- The translations are in `content/i18n/fr.json`, `de.json`, `es.json`, `ru.json` and `zh.json`. Each file lists every English text on the site next to its translation, so a translator can review a language without touching code.
 - They were machine-translated. Have a native speaker check each language.
 - After changing English text, run `python3 build.py --update-translations`. New or changed texts are added to each language file with an empty translation, and texts no longer used are removed. Until a translation is filled in, the page shows the English text, and the build lists how many are missing.
 - In a translation, keep any HTML tags (such as `<strong>` or `<a href="…">`) exactly as they appear in the English.
