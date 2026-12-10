@@ -255,7 +255,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}{og}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#153B61">
+<meta name="theme-color" content="#1B1F27">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/images/icon-512.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
