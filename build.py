@@ -13,6 +13,8 @@ import hashlib
 import html
 import json
 import os
+import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -181,7 +183,7 @@ def widget_panel(title="Check live availability", text=""):
     <p class="lead">{text or "Pick your dates to see live rates for every room in our secure booking engine."}</p>
     <p class="muted">Prefer to talk? <a href="{WA}">WhatsApp {PHONE_MOBILE[0]}</a> or <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
-  <div class="book__widget">
+  <div class="book__widget" data-label="Check availability">
     <!-- Cloudbeds booking widget: it draws the form exactly where this script tag sits. -->
     <script src="{WIDGET}"></script>
     <noscript><a class="btn" href="{BOOK}">Check availability</a></noscript>
@@ -252,6 +254,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{canonical}">
+{hreflang_links(path)}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agnus Unawatuna">
 <meta property="og:title" content="{e(title)}">
@@ -274,9 +277,9 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav__in">
-    <a class="logo" href="/" aria-label="Agnus Unawatuna home"><img src="/images/logo-white.png" alt="Agnus logo" width="42" height="52"><span>AGNUS UNAWATUNA</span></a>
+    <a class="logo" href="/" aria-label="Agnus Unawatuna home"><img src="/images/logo-white.png" alt="Agnus logo" width="42" height="52"><span translate="no">AGNUS UNAWATUNA</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav class="nav__links" id="menu" aria-label="Main">{nav}<a class="btn" href="/book-your-stay/">Book direct</a></nav>
+    <nav class="nav__links" id="menu" aria-label="Main">{nav}<a class="btn" href="/book-your-stay/">Book direct</a>{lang_switch(path)}</nav>
   </div>
 </header>
 <main id="main">
@@ -300,7 +303,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
       <p class="eyebrow">Explore</p>
       {flinks}
     </div>
-    <p class="foot__legal">© {date.today().year} Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · {social}</p>
+    <p class="foot__legal" translate="no">© {date.today().year} Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · {social}</p>
   </div>
 </footer>
 <div class="sticky" role="region" aria-label="Quick booking">
@@ -314,6 +317,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 
 
 def write(path, content):
+    PAGES[path] = content
     target = OUT / path.strip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
@@ -1151,13 +1155,17 @@ def build_404():
                      "The address may have changed when we moved to our new website.", crumb="Not found",
                      extra='<div class="btns"><a class="btn" href="/">Home</a><a class="btn btn--ghost" href="/rooms/">Rooms</a></div>')}"""
     html_ = page("/404.html", "Page not found | Agnus Unawatuna", "This page could not be found.", body, hero_img="lounge/3")
-    (OUT / "404.html").write_text(html_.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"'), encoding="utf-8")
+    html_ = html_.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"')
+    PAGES["/404.html"] = html_
+    (OUT / "404.html").write_text(html_, encoding="utf-8")
 
 
 def build_meta():
     paths = ["/", "/rooms/", "/book-your-stay/", "/restaurant/", "/lounge/", "/things-to-do/", "/beaches-near-agnus-unawatuna/",
              "/gallery/", "/our-story/", "/sustainability/", "/events/", "/faq/", "/contact/", "/terms-and-conditions/"]
-    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in paths)
+    # English pages first, then the same pages in each other language (/fr/rooms/ …).
+    urls = "".join(f"<url><loc>{SITE}{lang_url(p, lang)}</loc><lastmod>{TODAY}</lastmod></url>"
+                   for lang in ["en", *LANGS] for p in paths)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     # Old Squarespace addresses -> new pages (Cloudflare Pages and Netlify read this file).
@@ -1182,9 +1190,249 @@ def build_meta():
 """)
 
 
+# ---------------------------------------------------------------- other languages
+# Every page is also published in French, German, Russian and Simplified Chinese, under /fr/, /de/,
+# /ru/ and /zh/. Those pages are not written by hand: after the English pages are built, each one is
+# copied and its English text swapped for the translation in content/i18n/<language>.json.
+# Those files map each English text to its translation. Text that has no translation yet stays in
+# English, and the build says how many are missing.
+# After changing English text, run  python3 build.py --update-translations  to add the new texts
+# (empty, to be translated) to every language file and drop the ones no longer used.
+LANGS = {  # folder: (language code for browsers and Google, name in its own language, Cloudbeds language)
+    "fr": ("fr", "Français", "fr"),
+    "de": ("de", "Deutsch", "de"),
+    "ru": ("ru", "Русский", "ru"),
+    "zh": ("zh-Hans", "简体中文", "zh"),
+}
+I18N_DIR = ROOT / "content" / "i18n"
+PAGES = {}  # English page address -> HTML, filled in by write() and build_404()
+TERMS_NOTICE = "This is a translation. If it differs from the English version, the English version prevails."
+# Words the live weather panel on the Wi-Fi page shows (from site.js); translated through the same files.
+WX_WORDS = ["Clear sky", "Mainly clear", "Partly cloudy", "Overcast", "Fog", "Light drizzle", "Drizzle", "Heavy drizzle",
+            "Light rain", "Rain", "Heavy rain", "Light showers", "Showers", "Heavy showers", "Thunderstorms",
+            "Mixed weather", "today", "rain", "The forecast isn’t available right now. Please ask reception."]
+
+
+def lang_url(path, lang):
+    """Address of a page in a language: ("/rooms/", "fr") -> "/fr/rooms/". English has no prefix."""
+    return path if lang == "en" else f"/{lang}{path}"
+
+
+def hreflang_links(path):
+    """<link rel="alternate" hreflang> tags telling Google about the same page in the other languages."""
+    if path == "/404.html":
+        return ""
+    alts = [("en", "en")] + [(code, k) for k, (code, _, _) in LANGS.items()] + [("x-default", "en")]
+    return "\n".join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{lang_url(path, k)}">' for code, k in alts)
+
+
+def lang_switch(path, current="en"):
+    """Language menu in the header. Each choice opens the same page in that language."""
+    target = "/" if path == "/404.html" else path
+    items = [("en", "en", "English")] + [(k, code, name) for k, (code, name, _) in LANGS.items()]
+    lis = "".join(
+        f'<li><a href="{lang_url(target, k)}" hreflang="{code}" lang="{code}"{" aria-current=true" if k == current else ""}>{name}</a></li>'
+        for k, code, name in items)
+    label = {"zh": "中文"}.get(current, current.upper())
+    word = {"fr": "Langue", "de": "Sprache", "ru": "Язык", "zh": "语言"}.get(current, "Language")
+    return (f'<details class="lang" translate="no"><summary aria-label="{word}: {dict((k, n) for k, _, n in items)[current]}">'
+            f'{label}</summary><ul>{lis}</ul></details>')
+
+
+# The translation step reads the finished English HTML. A "text" is the content of the smallest block that
+# holds words (a heading, paragraph, list item, question, button …), kept with any links or bold text inside
+# it, plus photo descriptions and other labels (alt, aria-label, title) and the Google title and description.
+_TOK = re.compile(r'<!--.*?-->|<script\b[^>]*>.*?</script>|<[^>]+>|[^<]+', re.S)
+_VOID = {"img", "input", "br", "meta", "link", "hr", "source", "wbr"}
+_UNITS = {"title", "h1", "h2", "h3", "h4", "p", "li", "dt", "dd", "summary", "figcaption", "th", "td", "button"}
+
+
+class _Node:
+    def __init__(self, tag, open_=""):
+        self.tag, self.open, self.kids, self.close = tag, open_, [], ""
+
+
+def _tree(src):
+    root, stack = _Node(None), []
+    stack.append(root)
+    for m in _TOK.finditer(src):
+        t = m.group(0)
+        if t.startswith("</"):
+            name = t[2:-1].strip().lower()
+            for i in range(len(stack) - 1, 0, -1):
+                if stack[i].tag == name:
+                    stack[i].close = t
+                    del stack[i:]
+                    break
+            else:
+                stack[-1].kids.append(t)
+        elif t.startswith("<") and not t.startswith(("<!", "<script")):
+            name = re.match(r"<([a-zA-Z][\w-]*)", t).group(1).lower()
+            n = _Node(name, t)
+            stack[-1].kids.append(n)
+            if name not in _VOID and not t.endswith("/>"):
+                stack.append(n)
+        else:
+            stack[-1].kids.append(t)
+    return root
+
+
+def _ser(n):
+    return n if isinstance(n, str) else n.open + "".join(map(_ser, n.kids)) + n.close
+
+
+def _has_unit(n):
+    return any(not isinstance(k, str) and (k.tag in _UNITS or _has_unit(k)) for k in n.kids)
+
+
+def _norm(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _translatable(key):
+    plain = re.sub(r"<[^>]+>", "", key)
+    return bool(re.search(r"[^\W\d_]", plain)) and not re.fullmatch(r"\s*([\w.+-]+@[\w.-]+|https?://\S+)\s*", plain)
+
+
+def _keep_ws(s, tr):
+    lead, core, trail = re.match(r"(\s*)(.*?)(\s*)$", s, re.S).groups()
+    return lead + tr(core) + trail
+
+
+def _attrs(tag, tr):
+    attr = lambda v: tr(v).replace('"', "&quot;")
+    if tag.startswith("<meta"):
+        if re.search(r'name="description"|property="og:(title|description)"', tag):
+            return re.sub(r'content="([^"]*)"', lambda m: f'content="{attr(m.group(1))}"', tag)
+        return tag
+    return re.sub(r'(\s)(alt|aria-label|title|data-label|placeholder)="([^"]*)"',
+                  lambda m: f'{m.group(1)}{m.group(2)}="{attr(m.group(3))}"', tag)
+
+
+def _ld(tok, tr, url):
+    data = json.loads(re.match(r"<script[^>]*>(.*)</script>$", tok, re.S).group(1))
+    def go(x, key=None):
+        if isinstance(x, dict):
+            return {k: go(v, k) for k, v in x.items()}
+        if isinstance(x, list):
+            return [go(v, key) for v in x]
+        if isinstance(x, str) and key in ("name", "description", "text", "award"):
+            return html.unescape(re.sub(r"<[^>]+>", "", tr(e(x))))
+        if isinstance(x, str) and key in ("url", "item"):
+            return url(x)
+        return x
+    return jsonld(go(data))
+
+
+def _walk(n, tr, url):
+    out = []
+    for k in n.kids:
+        if isinstance(k, str):
+            if k.startswith("<script") and "application/ld+json" in k:
+                out.append(_ld(k, tr, url))
+            elif k.startswith("<") or not k.strip():
+                out.append(k)
+            else:
+                out.append(_keep_ws(k, tr))
+            continue
+        open_ = _attrs(k.open, tr)
+        if 'translate="no"' in k.open or k.tag == "address":
+            out.append(open_ + "".join(map(_ser, k.kids)) + k.close)
+        elif k.tag in _UNITS and not _has_unit(k) and "".join(map(_ser, k.kids)).strip():
+            inner = _keep_ws("".join(map(_ser, k.kids)), tr)
+            inner = re.sub(r"<[a-zA-Z][^>]*>", lambda m: _attrs(m.group(0), tr), inner)
+            out.append(open_ + inner + k.close)
+        else:
+            out.append(open_ + _walk(k, tr, url) + k.close)
+    return "".join(out)
+
+
+def i18n_catalog():
+    """Every English text on the site that needs a translation, in page order."""
+    keys = {}
+    def record(s):
+        k = _norm(s)
+        if _translatable(k):
+            keys.setdefault(k, None)
+        return s
+    for src in PAGES.values():
+        _walk(_tree(src), record, lambda u: u)
+    for k in WX_WORDS + [TERMS_NOTICE]:
+        keys.setdefault(k, None)
+    return list(keys)
+
+
+def load_translations(lang):
+    f = I18N_DIR / f"{lang}.json"
+    data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return {_norm(k): v for k, v in data.items() if not k.startswith("@")}
+
+
+def localize(src, lang, path, T, missing):
+    """Turn one finished English page into the same page in another language."""
+    code, _, cloudbeds = LANGS[lang]
+    def tr(s):
+        k = _norm(s)
+        if not _translatable(k):
+            return s
+        if not T.get(k):
+            missing.add(k)
+            return s
+        return T[k]
+    def page_url(u):  # point links at the same language
+        for prefix in ("", SITE):
+            if u.startswith(prefix + "/") and u[len(prefix):].split("#")[0] in PAGES:
+                return prefix + lang_url(u[len(prefix):], lang)
+        return u
+    out = _walk(_tree(src), tr, page_url)
+    out = re.sub(r"<[a-zA-Z][^>]*>", lambda m: m.group(0) if "hreflang=" in m.group(0) else
+                 re.sub(r'(href|action)="([^"]*)"', lambda a: f'{a.group(1)}="{page_url(a.group(2))}"', m.group(0)), out)
+    out = out.replace('<html lang="en-GB">', f'<html lang="{code}">', 1)
+    out = re.sub(r'(property="og:url" content=")([^"]*)"', lambda m: f'{m.group(1)}{page_url(m.group(2))}"', out, count=1)
+    out = out.replace(BOOK, BOOK.replace("/en/", f"/{cloudbeds}/")).replace(WIDGET, f"{WIDGET}&amp;lang={cloudbeds}")
+    out = re.sub(r'<details class="lang".*?</details>', lambda m: lang_switch(path, lang), out, count=1, flags=re.S)
+    if path == "/terms-and-conditions/":
+        out = out.replace("</h1>", f'</h1><p class="lead">{tr(TERMS_NOTICE)}</p>', 1)
+    if path == "/internet/":
+        words = {w: T[w] for w in WX_WORDS if T.get(w)}
+        out = out.replace("data-weather ", f'data-weather data-wx-words="{e(json.dumps(words, ensure_ascii=False))}" ', 1)
+    return out
+
+
+def build_languages():
+    """Write the French, German, Russian and Chinese copies of every page."""
+    for lang in LANGS:
+        T, missing = load_translations(lang), set()
+        for path, src in PAGES.items():
+            target = OUT / lang / "404.html" if path == "/404.html" else OUT / lang / path.strip("/") / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(localize(src, lang, path, T, missing), encoding="utf-8")
+        if missing:
+            print(f"{lang}: {len(missing)} texts not translated yet (shown in English). "
+                  f"Run python3 build.py --update-translations, then fill in the empty ones in content/i18n/{lang}.json")
+
+
+def update_translations():
+    """Add new English texts (empty) to every language file and drop texts the site no longer uses."""
+    keys = i18n_catalog()
+    I18N_DIR.mkdir(parents=True, exist_ok=True)
+    for lang in LANGS:
+        f = I18N_DIR / f"{lang}.json"
+        old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        old_n = {_norm(k): v for k, v in old.items()}
+        new = {k: v for k, v in old.items() if k.startswith("@")}
+        new.update({k: old_n.get(k, "") for k in keys})
+        unused = [k for k in old_n if not k.startswith("@") and k not in new]
+        f.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{lang}: {sum(1 for k in keys if not new[k])} to translate, {len(unused)} unused removed")
+
+
 if __name__ == "__main__":
     for fn in [build_home, build_rooms, build_restaurant, build_lounge, build_things, build_beaches, build_gallery,
                build_story, build_sustainability, build_events, build_faq, build_contact, build_book, build_terms,
                build_wifi, build_404, build_meta]:
         fn()
+    if "--update-translations" in sys.argv:
+        update_translations()
+    build_languages()
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)

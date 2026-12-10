@@ -45,18 +45,35 @@ p{margin:0}
 .logo img{height:52px;width:auto}
 .logo span{font:300 14px var(--display);letter-spacing:.3em;white-space:nowrap}
 .nav__links{display:flex;align-items:center;gap:clamp(14px,1.8vw,26px);font-size:15px;font-weight:500}
-.nav__links a{color:var(--white);text-decoration:none}
+.nav__links a{color:var(--white);text-decoration:none;white-space:nowrap}
 .nav__links a[aria-current=page]{color:var(--terra-text)}
 .nav__links a:not(.btn):hover{color:var(--terra-text)}
+/* Language menu (EN / FR / DE / RU / 中文) at the end of the header links */
+.lang{position:relative;border:0;padding:0;background:none;border-radius:0}
+.lang summary{min-height:40px;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600;letter-spacing:.06em}
+.lang summary::after{content:"▾";font-size:12px;color:var(--mute)}
+.lang[open] summary::after{content:"▴"}
+.lang ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:170px;background:var(--ink-2);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:50}
+.lang li a{display:block;padding:10px 12px;border-radius:8px}
+.lang li a:hover{background:rgba(255,255,255,.06)}
+.nav__links .lang a[aria-current]{color:var(--terra-text)}
+/* Chinese pages: prefer Simplified Chinese system fonts for characters Inter doesn't have */
+:root:lang(zh-Hans){--text:Inter,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif}
 .menu-btn{display:none;min-height:44px;min-width:44px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--white);font:600 15px var(--text);padding:0 14px;cursor:pointer}
-@media(max-width:1080px){
+/* Below 1240px wide (tablets, phones, small laptops) the links fold into the "Menu" button */
+@media(max-width:1240px){
   .menu-btn{display:inline-flex;align-items:center;gap:8px}
   .nav__links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px}
   .nav__links a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
   .nav__links .btn{margin-top:16px}
   .nav[data-open] .nav__links{display:flex}
+  .lang{margin-top:14px}
+  .lang summary{justify-content:space-between}
+  .lang ul{position:static;margin-top:6px;padding:0;background:none;border:0;box-shadow:none}
 }
 @media(max-width:420px){.logo span{display:none}}
+/* French, German and Russian menu labels are longer: make room by showing only the logo image at mid widths */
+@media(min-width:1241px) and (max-width:1420px){:root:lang(fr) .logo span,:root:lang(de) .logo span,:root:lang(ru) .logo span{display:none}}
 
 /* Hero */
 .hero{position:relative;min-height:min(92vh,860px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
