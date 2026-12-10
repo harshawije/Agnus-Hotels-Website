@@ -445,4 +445,10 @@ with open(os.path.join(OUT, '_headers'), 'w') as f:
 /img/*
   Cache-Control: public, max-age=2592000
 """)
+with open(os.path.join(OUT, '_redirects'), 'w') as f:
+    f.write("""# Old Squarespace addresses → matching sections of the Tours page
+/beachholiday   /tours#beaches-and-bays              301
+/wildlife       /tours#whales-and-wildlife           301
+/galleheritage  /tours#galle-and-the-southern-coast  301
+""")
 print('built')
