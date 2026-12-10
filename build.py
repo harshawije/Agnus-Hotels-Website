@@ -732,7 +732,7 @@ def build_lounge():
 <section class="band"><div class="wrap stack" style="max-width:760px">
   <h2>Celebrations on the rooftop</h2>
   <p class="lead">Birthdays, proposals, anniversaries and small gatherings. Arrangements depend on availability, weather and the occasion, so please contact us in advance.</p>
-  <div class="btns"><a class="btn" href="/events/">Events &amp; celebrations</a><a class="btn btn--ghost" href="mailto:{EMAIL}">Email us</a></div>
+  <div class="btns"><a class="btn" href="/events/">Events &amp; celebrations</a><a class="btn btn--ghost" href="mailto:{EMAIL}">Email us</a><a class="btn btn--ghost" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">Rooftop events on Instagram</a></div>
 </div></section>"""
     write("/lounge/", page("/lounge/", "Bonavista Rooftop Lounge & Sunset Bar | Agnus Unawatuna",
                            "Cocktails, tapas and panoramic sunset views over Galle Bay and Galle Fort at Bonavista Lounge, the rooftop bar beside the infinity pool at Agnus Unawatuna.",
@@ -811,7 +811,9 @@ def build_gallery():
     figs = "".join(f'<figure>{img(f"gallery/{k + 1:02d}", a, sizes="(max-width:700px) 100vw, 33vw")}</figure>' for k, a in enumerate(alts))
     body = f"""{hero("gallery/01", "Agnus Unawatuna lit up at dusk among the palms", "Gallery", "The hotel, the rooftop and the view across Galle Bay.", crumb="Gallery")}
 <section class="band"><div class="wrap"><div class="masonry">{figs}</div>
-<p class="note" style="margin-top:20px">Photos courtesy of Harsha Wijewardene.</p></div></section>"""
+<p class="note" style="margin-top:20px">Photos courtesy of Harsha Wijewardene.</p>
+<!-- Instagram: more photos and rooftop events -->
+<div class="btns" style="margin-top:28px"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">More photos on Instagram @agnus.una</a></div></div></section>"""
     write("/gallery/", page("/gallery/", "Photo Gallery | Agnus Unawatuna, Rumassala",
                             "Photos of Agnus Unawatuna: the rooftop infinity pool, Bonavista Lounge, rooms, restaurant and views across Galle Bay.",
                             body, hero_img="gallery/01", ld=[crumbs_ld("/gallery/", "Gallery")]))
@@ -934,7 +936,13 @@ def build_events():
     <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 15 rooms, the rooftop and the restaurant to yourselves.</p></article>
 </div>
 <div class="btns" style="margin-top:36px"><a class="btn" href="mailto:{EMAIL}?subject=Event%20enquiry">Enquire by email</a><a class="btn btn--ghost" href="{WA}">WhatsApp us</a></div>
-</section>"""
+</section>
+<!-- Rooftop events: points guests to Instagram for what's on -->
+<section class="band band--alt"><div class="wrap stack" style="max-width:820px">
+  <p class="eyebrow">On the rooftop</p><h2>Rooftop events at Bonavista Lounge</h2>
+  <p class="lead">We host events on our rooftop, at Bonavista Lounge beside the infinity pool. Follow us on Instagram for upcoming events and more details.</p>
+  <div class="btns"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">Follow @agnus.una on Instagram</a></div>
+</div></section>"""
     write("/events/", page("/events/", "Events, Weddings & Private Dining | Agnus Unawatuna",
                            "Small weddings, celebrations, meetings and group retreats for up to 50 guests at Agnus Unawatuna and its rooftop Bonavista Lounge.",
                            body, hero_img="gallery/22", ld=[crumbs_ld("/events/", "Events")]))
