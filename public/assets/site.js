@@ -38,7 +38,7 @@
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      let url = BOOKING;
+      let url = form.action || BOOKING; // the form's own booking page, in the page's language
       if (inEl.value && outEl.value && outEl.value > inEl.value) {
         url += '#checkin=' + inEl.value + '&checkout=' + outEl.value;
       }
@@ -75,7 +75,7 @@
   // Give the Cloudbeds widget button a clearer label once it has drawn
   window.addEventListener('load', () => {
     const l = document.querySelector('.book__widget .submit_link');
-    if (l) l.textContent = 'Check availability';
+    if (l) l.textContent = l.closest('.book__widget').dataset.label || 'Check availability';
   });
 
   // Ride-app cards (guest Wi-Fi page): put the store for this phone first, and dim the other one
@@ -94,13 +94,17 @@
     const box = document.querySelector('[data-weather]');
     if (box) {
       const $ = (k) => box.querySelector('[data-wx-' + k + ']');
+      // Translated words on the /fr/, /de/, /ru/ and /zh/ Wi-Fi pages (added by build.py); English otherwise
+      const T = JSON.parse(box.dataset.wxWords || '{}');
+      const say = (s) => T[s] || s;
+      const locale = document.documentElement.lang || 'en-GB';
       const WX = {0: ['Clear sky', '☀️'], 1: ['Mainly clear', '🌤️'], 2: ['Partly cloudy', '⛅'], 3: ['Overcast', '☁️'],
         45: ['Fog', '🌫️'], 48: ['Fog', '🌫️'], 51: ['Light drizzle', '🌦️'], 53: ['Drizzle', '🌦️'], 55: ['Heavy drizzle', '🌧️'],
         61: ['Light rain', '🌦️'], 63: ['Rain', '🌧️'], 65: ['Heavy rain', '🌧️'], 80: ['Light showers', '🌦️'], 81: ['Showers', '🌧️'],
         82: ['Heavy showers', '⛈️'], 95: ['Thunderstorms', '⛈️'], 96: ['Thunderstorms', '⛈️'], 99: ['Thunderstorms', '⛈️']};
-      const wx = (c) => WX[c] || ['Mixed weather', '🌥️'];
+      const wx = (c) => { const w = WX[c] || ['Mixed weather', '🌥️']; return [say(w[0]), w[1]]; };
       const hm = (t) => t ? t.slice(11, 16) : '–';
-      const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short' });
+      const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString(locale, { weekday: 'short' });
       const LAT = 6.0096, LON = 80.2497;
       const get = (url) => {
         const c = new AbortController(); const t = setTimeout(() => c.abort(), 10000);
@@ -114,7 +118,7 @@
           const c = d.current, w = wx(c.weather_code), dy = d.daily;
           $('icon').textContent = w[1];
           $('temp').textContent = Math.round(c.temperature_2m);
-          $('desc').textContent = w[0] + ' · today ' + Math.round(dy.temperature_2m_max[0]) + '° / ' + Math.round(dy.temperature_2m_min[0]) + '°';
+          $('desc').textContent = w[0] + ' · ' + say('today') + ' ' + Math.round(dy.temperature_2m_max[0]) + '° / ' + Math.round(dy.temperature_2m_min[0]) + '°';
           $('feels').textContent = Math.round(c.apparent_temperature) + '°C';
           $('hum').textContent = c.relative_humidity_2m + '%';
           $('wind').textContent = Math.round(c.wind_speed_10m) + ' km/h';
@@ -125,10 +129,10 @@
             const x = wx(dy.weather_code[i + 1]);
             return '<li><span>' + day(t) + '</span><span aria-hidden="true">' + x[1] + '</span><span>' +
               Math.round(dy.temperature_2m_max[i + 1]) + '° / ' + Math.round(dy.temperature_2m_min[i + 1]) + '°</span>' +
-              '<span class="muted">' + (dy.precipitation_probability_max[i + 1] ?? '–') + '% rain</span></li>';
+              '<span class="muted">' + (dy.precipitation_probability_max[i + 1] ?? '–') + '% ' + say('rain') + '</span></li>';
           }).join('');
         })
-        .catch(() => { $('desc').textContent = 'The forecast isn’t available right now. Please ask reception.'; });
+        .catch(() => { $('desc').textContent = say('The forecast isn’t available right now. Please ask reception.'); });
       get('https://marine-api.open-meteo.com/v1/marine?latitude=' + LAT + '&longitude=' + LON +
         '&current=wave_height,sea_surface_temperature&timezone=Asia%2FColombo')
         .then((d) => {
