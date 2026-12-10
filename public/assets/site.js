@@ -141,4 +141,26 @@
         .catch(() => {});
     }
   }
+
+  // Latest Instagram posts (Gallery page), from the hotel's Behold.so feed. The section stays hidden if it fails.
+  {
+    const box = document.querySelector('[data-insta]');
+    if (box) {
+      fetch(box.dataset.insta).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+        const grid = box.querySelector('.insta');
+        (d.posts || []).slice(0, 6).forEach((p) => {
+          const src = p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl;
+          if (!src || !/^https:\/\/www\.instagram\.com\//.test(p.permalink || '')) return;
+          const a = document.createElement('a');
+          a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener';
+          if (p.mediaType === 'VIDEO') a.className = 'is-video';
+          const img = document.createElement('img');
+          img.src = src; img.loading = 'lazy'; img.width = 700; img.height = 700;
+          img.alt = (p.prunedCaption || 'Instagram post').split('\n')[0].slice(0, 140);
+          a.append(img); grid.append(a);
+        });
+        if (grid.children.length) box.hidden = false;
+      }).catch(() => {});
+    }
+  }
 }
