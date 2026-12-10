@@ -63,6 +63,17 @@ SOCIAL = {
     "Instagram": "https://www.instagram.com/agnus.una/",
     "Facebook": "https://www.facebook.com/agnus.unawatuna/",
     "Tripadvisor": "https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html",
+    "YouTube": "https://www.youtube.com/@agnus.unawatuna",
+}
+
+# The hotel's YouTube videos, shown with video() below. "id" is the part after watch?v= in the YouTube address.
+VIDEOS = {
+    "tour": {"id": "d7ovp9CUCbA", "title": "Agnus Unawatuna", "date": "2024-10-26",
+             "label": "Play the video tour of Agnus Unawatuna",
+             "caption": "A short tour of the hotel: the garden view rooms, the gardens, the pool and the shared spaces."},
+    "rooftop": {"id": "-qepbtK2GEA", "title": "Agnus Unawatuna - Rooftop", "date": "2024-10-26",
+                "label": "Play the video of the rooftop at Agnus Unawatuna",
+                "caption": "The rooftop at Agnus Unawatuna: Bonavista Lounge and the infinity pool above Galle Bay."},
 }
 
 NAV = [
@@ -106,6 +117,33 @@ def img(name, alt, sizes="100vw", eager=False, cls="", style=""):
     if style:
         attrs.append(f'style="{style}"')
     return "<img " + " ".join(attrs) + ">"
+
+
+def video(key):
+    """A YouTube video that loads only when the visitor presses play (site.js swaps in the player).
+    Until then it is just the poster picture, so the page stays fast. Without JavaScript it opens YouTube."""
+    v = VIDEOS[key]
+    vid, watch = v["id"], f"https://www.youtube.com/watch?v={v['id']}"
+    return f"""<figure class="video">
+  <a class="video__poster" href="{watch}" data-yt="{vid}" aria-label="{e(v['label'])}" target="_blank" rel="noopener">
+    <img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/{vid}/hqdefault.jpg 480w, https://i.ytimg.com/vi/{vid}/maxresdefault.jpg 1280w" sizes="(max-width:1000px) 100vw, 1000px" width="1280" height="720" alt="" loading="lazy" decoding="async">
+    <span class="video__btn" aria-hidden="true"></span>
+  </a>
+  <figcaption>{e(v['caption'])} <a href="{watch}" rel="noopener" target="_blank">Watch on YouTube</a></figcaption>
+</figure>"""
+
+
+def video_ld(key):
+    """Search-engine details for a video (schema.org VideoObject)."""
+    v = VIDEOS[key]
+    return {
+        "@context": "https://schema.org", "@type": "VideoObject",
+        "name": v["title"], "description": v["caption"],
+        "thumbnailUrl": [f"https://i.ytimg.com/vi/{v['id']}/maxresdefault.jpg"],
+        "uploadDate": v["date"],
+        "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
+        "contentUrl": f"https://www.youtube.com/watch?v={v['id']}",
+    }
 
 
 def jsonld(obj):
@@ -506,6 +544,8 @@ def build_home():
     </div>
     {img("gallery/18", "Rooftop infinity pool deck with sun loungers and umbrellas above the sea", sizes="(max-width:900px) 100vw, 50vw")}
   </div>
+  <!-- Video tour (YouTube): see VIDEOS -->
+  <div class="wrap" style="margin-top:clamp(40px,6vw,72px)">{video("tour")}</div>
 </section>
 
 {shuttle_section()}
@@ -594,7 +634,7 @@ def build_home():
 """
     write("/", page("/", "Agnus Unawatuna | Boutique Sea-View Hotel in Unawatuna, Galle",
                     "A 15-room boutique hotel on Rumassala, Unawatuna, with a rooftop infinity pool, Galle Bay views and a free Jungle Beach shuttle. 2 km from Galle. Book direct.",
-                    body, hero_img="hero/aerial-sunset", ld=[hotel_ld(), faq_ld(FAQS[1:4] + FAQS[5:6])]))
+                    body, hero_img="hero/aerial-sunset", ld=[hotel_ld(), faq_ld(FAQS[1:4] + FAQS[5:6]), video_ld("tour")]))
 
 
 def build_rooms():
@@ -820,8 +860,8 @@ def build_gallery():
     body = f"""{hero("gallery/01", "Agnus Unawatuna lit up at dusk among the palms", "Gallery", "The hotel, the rooftop and the view across Galle Bay.", crumb="Gallery")}
 <section class="band"><div class="wrap"><div class="masonry">{figs}</div>
 <p class="note" style="margin-top:20px">Photos courtesy of Harsha Wijewardene.</p>
-<!-- Instagram: more photos and rooftop events -->
-<div class="btns" style="margin-top:28px"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">More photos on Instagram @agnus.una</a></div></div></section>
+<!-- Instagram and YouTube: more photos, videos and rooftop events -->
+<div class="btns" style="margin-top:28px"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">More photos on Instagram @agnus.una</a><a class="btn btn--ghost" href="{SOCIAL['YouTube']}" rel="noopener" target="_blank">Our videos on YouTube</a></div></div></section>
 <!-- Latest Instagram posts, loaded by site.js from the Behold feed (INSTAGRAM_FEED). Hidden if the feed can't load. -->
 <section class="band band--alt" data-insta="{INSTAGRAM_FEED}" hidden><div class="wrap">
   <div class="band__head"><div><p class="eyebrow" translate="no">@agnus.una</p><h2>Latest from Instagram</h2></div></div>
@@ -954,11 +994,12 @@ def build_events():
 <section class="band band--alt"><div class="wrap stack" style="max-width:820px">
   <p class="eyebrow">On the rooftop</p><h2>Rooftop events at Bonavista Lounge</h2>
   <p class="lead">We host events on our rooftop, at Bonavista Lounge beside the infinity pool. Follow us on Instagram for upcoming events and more details.</p>
-  <div class="btns"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">Follow @agnus.una on Instagram</a></div>
+  {video("rooftop")}
+  <div class="btns"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">Follow @agnus.una on Instagram</a><a class="btn btn--ghost" href="{SOCIAL['YouTube']}" rel="noopener" target="_blank">Our videos on YouTube</a></div>
 </div></section>"""
     write("/events/", page("/events/", "Events, Weddings & Private Dining | Agnus Unawatuna",
                            "Small weddings, celebrations, meetings and group retreats for up to 50 guests at Agnus Unawatuna and its rooftop Bonavista Lounge.",
-                           body, hero_img="gallery/22", ld=[crumbs_ld("/events/", "Events")]))
+                           body, hero_img="gallery/22", ld=[crumbs_ld("/events/", "Events"), video_ld("rooftop")]))
 
 
 def build_faq():
