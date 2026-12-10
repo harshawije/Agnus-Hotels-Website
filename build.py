@@ -824,7 +824,7 @@ def build_gallery():
 <div class="btns" style="margin-top:28px"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">More photos on Instagram @agnus.una</a></div></div></section>
 <!-- Latest Instagram posts, loaded by site.js from the Behold feed (INSTAGRAM_FEED). Hidden if the feed can't load. -->
 <section class="band band--alt" data-insta="{INSTAGRAM_FEED}" hidden><div class="wrap">
-  <div class="band__head"><div><p class="eyebrow">@agnus.una</p><h2>Latest from Instagram</h2></div></div>
+  <div class="band__head"><div><p class="eyebrow" translate="no">@agnus.una</p><h2>Latest from Instagram</h2></div></div>
   <div class="insta"></div>
 </div></section>"""
     write("/gallery/", page("/gallery/", "Photo Gallery | Agnus Unawatuna, Rumassala",
@@ -1191,7 +1191,7 @@ def build_meta():
 
 
 # ---------------------------------------------------------------- other languages
-# Every page is also published in French, German, Russian and Simplified Chinese, under /fr/, /de/,
+# Every page is also published in French, German, Spanish, Russian and Simplified Chinese, under /fr/, /de/, /es/,
 # /ru/ and /zh/. Those pages are not written by hand: after the English pages are built, each one is
 # copied and its English text swapped for the translation in content/i18n/<language>.json.
 # Those files map each English text to its translation. Text that has no translation yet stays in
@@ -1201,6 +1201,7 @@ def build_meta():
 LANGS = {  # folder: (language code for browsers and Google, name in its own language, Cloudbeds language)
     "fr": ("fr", "Français", "fr"),
     "de": ("de", "Deutsch", "de"),
+    "es": ("es", "Español", "es"),
     "ru": ("ru", "Русский", "ru"),
     "zh": ("zh-Hans", "简体中文", "zh"),
 }
@@ -1234,7 +1235,7 @@ def lang_switch(path, current="en"):
         f'<li><a href="{lang_url(target, k)}" hreflang="{code}" lang="{code}"{" aria-current=true" if k == current else ""}>{name}</a></li>'
         for k, code, name in items)
     label = {"zh": "中文"}.get(current, current.upper())
-    word = {"fr": "Langue", "de": "Sprache", "ru": "Язык", "zh": "语言"}.get(current, "Language")
+    word = {"fr": "Langue", "de": "Sprache", "es": "Idioma", "ru": "Язык", "zh": "语言"}.get(current, "Language")
     return (f'<details class="lang" translate="no"><summary aria-label="{word}: {dict((k, n) for k, _, n in items)[current]}">'
             f'{label}</summary><ul>{lis}</ul></details>')
 

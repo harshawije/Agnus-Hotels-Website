@@ -73,7 +73,7 @@ p{margin:0}
 }
 @media(max-width:420px){.logo span{display:none}}
 /* French, German and Russian menu labels are longer: make room by showing only the logo image at mid widths */
-@media(min-width:1241px) and (max-width:1420px){:root:lang(fr) .logo span,:root:lang(de) .logo span,:root:lang(ru) .logo span{display:none}}
+@media(min-width:1241px) and (max-width:1420px){:root:lang(fr) .logo span,:root:lang(de) .logo span,:root:lang(es) .logo span,:root:lang(ru) .logo span{display:none}}
 
 /* Hero */
 .hero{position:relative;min-height:min(92vh,860px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
