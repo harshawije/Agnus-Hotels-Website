@@ -396,7 +396,7 @@ FAQS = [
     ("Do all rooms have a full ocean view?", "No. The Panoramic Double and Deluxe Twin have the strongest sea views. Deluxe Ocean View rooms have partial sea views framed by greenery, Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
     ("Do rooms have private outdoor space?", "Yes. The Panoramic Double, Deluxe Twin, Deluxe Ocean View and Deluxe Garden View rooms have a private verandah and balcony. Deluxe Garden Access rooms open directly onto a private garden."),
     ("Is there a swimming pool?", "Yes. A rooftop infinity pool overlooks Galle Bay, the Indian Ocean and the distant Galle skyline. It is one of the best places in the hotel to watch the sunset."),
-    ("Does the hotel have a restaurant and bar?", "Yes. The second-floor Main Restaurant serves made-to-order breakfast and Sri Lankan and international dishes. Bonavista Lounge, beside the rooftop pool, serves drinks and light dishes."),
+    ("Does the hotel have a restaurant and bar?", "Yes. The Main Restaurant on the lobby level serves made-to-order breakfast and Sri Lankan and international dishes. Bonavista Lounge, beside the rooftop pool, serves drinks and light dishes."),
     ("Do you serve a buffet?", "No, and that’s by choice. Every meal at Agnus is cooked to order, so your food comes to the table fresh, hot and just the way you like it, rather than sitting under a heat lamp. Choose what you fancy from our à la carte menu, and tell us how you’d like it: less spice, no onion, eggs your way."),
     ("What is breakfast like?", "Breakfast is made to order and served in the Main Restaurant, looking out over Galle Bay. Choose from the menu and we’ll cook it for you. For a traditional Sri Lankan breakfast, please let us know the day before, as it takes extra preparation."),
     ("Can you cater for allergies and dietary needs?", "Yes. Because everything is cooked to order, our kitchen can often adapt dishes, including vegetarian options. Please tell us about allergies and dietary needs before you arrive, so we can plan ahead."),
@@ -523,7 +523,7 @@ def build_home():
     <div class="band__head"><div><p class="eyebrow">A day at Agnus</p><h2 id="day-h">Breakfast to rooftop sunset</h2></div></div>
     <div class="grid">
       <article class="card">{img("dining/food-08", "Breakfast table on the restaurant balcony with the sea behind", sizes="(max-width:700px) 100vw, 33vw")}
-        <p class="card__num">Morning</p><h3>Breakfast, made to order</h3><p>In the second-floor Main Restaurant, looking out to Galle Bay. Ask for a Sri Lankan breakfast the day before.</p>
+        <p class="card__num">Morning</p><h3>Breakfast, made to order</h3><p>In the lobby-level Main Restaurant, looking out to Galle Bay. Ask for a Sri Lankan breakfast the day before.</p>
         <a class="link-arrow" href="/restaurant/">Food &amp; drinks</a></article>
       <article class="card">{img("explore/jungle-beach", "Jungle Beach cove below Rumassala from above", sizes="(max-width:700px) 100vw, 33vw")}
         <p class="card__num">Midday</p><h3>Jungle Beach</h3><p>Ten minutes on foot, or take our free tuk-tuk there and back.</p>
@@ -661,14 +661,14 @@ def build_restaurant():
              ("food-10", "Full breakfast with eggs and sausages"), ("food-08", "Sri Lankan breakfast spread on the balcony")]
     grid = "".join(f'<figure class="card" style="margin:0">{img("dining/" + n, a, sizes="(max-width:700px) 100vw, 33vw")}<figcaption class="muted">{e(a)}</figcaption></figure>' for n, a in foods)
     body = f"""{hero("gallery/22", "Dining table on the restaurant balcony at sunset above the bay",
-                     "Restaurant with Galle Bay views", "Sri Lankan flavours, fresh local seafood and international favourites on the second floor, with the bay below.", crumb="Food & Drinks")}
+                     "Restaurant with Galle Bay views", "Sri Lankan flavours, fresh local seafood and international favourites on the lobby level, with the bay below.", crumb="Food & Drinks")}
 <section class="band" aria-labelledby="main-h">
   <div class="wrap split">
     <div class="stack">
       <p class="eyebrow">Main Restaurant</p>
       <h2 id="main-h">Dining with views across Galle Bay</h2>
       <hr class="rule">
-      <p class="lead">An open, relaxed setting on the second floor for breakfast and other meals, looking towards Galle Bay and the coastline. The menu brings together Sri Lankan flavours and familiar international choices.</p>
+      <p class="lead">An open, relaxed setting on the lobby level for breakfast and other meals, looking towards Galle Bay and the coastline. The menu brings together Sri Lankan flavours and familiar international choices.</p>
       <p class="muted">Breakfast is made to order, not a buffet. Please request a Sri Lankan breakfast in advance, as it takes extra preparation. Menus change with the season and local supply; tell us about allergies or dietary needs before you visit.</p>
       <ul class="dash"><li>Made-to-order breakfast</li><li>Sri Lankan and international choices</li><li>Sea and city views from the restaurant level</li><li>Dietary requests considered with advance notice</li><li>Produce from local growers</li></ul>
     </div>
@@ -1097,7 +1097,7 @@ def build_wifi():
   <div class="wrap">
     <h2 id="stay-h" style="margin-bottom:24px">During your stay</h2>
     <div class="grid">
-      <div class="sage"><h3>Breakfast</h3><p>Made to order in the second-floor Main Restaurant. For a Sri Lankan breakfast, please let us know the day before.</p></div>
+      <div class="sage"><h3>Breakfast</h3><p>Made to order in the lobby-level Main Restaurant. For a Sri Lankan breakfast, please let us know the day before.</p></div>
       <div class="sage"><h3>Bonavista Lounge</h3><p>Rooftop drinks and light dishes beside the infinity pool. Best at sunset.</p></div>
       <div class="sage"><h3>Tours &amp; transfers</h3><p>Whale watching, Galle Fort and safaris, plus private airport transfers (charged separately). We’re happy to arrange them.</p></div>
     </div>
