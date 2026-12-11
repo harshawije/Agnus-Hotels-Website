@@ -108,7 +108,7 @@ Les repas des enfants sont réglés directement sur place.
 
 Un lit supplémentaire, pour un enfant ou un troisième adulte, est facturé par nuit, et le supplément comprend les repas de cette personne selon la formule réservée. Merci d’en faire la demande lors de la réservation.
 
-La Chambre double panoramique avec vue sur la baie de Galle et la Chambre Deluxe vue océan avec vue partielle sur la mer ne peuvent accueillir ni lit supplémentaire ni troisième personne.
+La chambre double Deluxe panoramique avec vue sur la mer et la chambre double Deluxe avec vue partielle sur la mer ne peuvent pas accueillir de lit d’appoint ni de troisième personne.
 
 Des lits bébé peuvent être demandés avant l’arrivée, sous réserve de disponibilité.
 

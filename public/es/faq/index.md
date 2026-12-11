@@ -28,15 +28,15 @@ El Fuerte de Galle está a unos 10 minutos en tuk-tuk, según el tráfico, así 
 
 ### ¿Qué categorías de habitación hay disponibles?
 
-Cinco: Habitación Doble Panorámica con vista a la bahía de Galle, Habitación Deluxe con dos camas y vista al océano, Habitación Deluxe Vista al Océano con vista parcial al mar, Habitación Deluxe Vista al Jardín y Habitación Deluxe Acceso al Jardín.
+Siete, con los mismos nombres (en inglés) que en nuestro motor de reservas: Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ### ¿Todas las habitaciones tienen vista completa al océano?
 
-No. Las habitaciones Doble Panorámica y Deluxe con dos camas tienen vistas al océano sin obstáculos. La habitación Deluxe Vista al Océano también mira al océano, aunque algunos obstáculos bloquean parcialmente la vista. Las habitaciones Vista al Jardín dan al paisaje tropical y las habitaciones Acceso al Jardín se abren a un jardín privado.
+No. La Habitación Doble Deluxe Panorámica y las habitaciones Deluxe Doble o con dos camas y Doble Deluxe con vista al océano tienen vistas despejadas al océano. La Habitación Doble Deluxe con vista parcial al mar también mira al océano, aunque algunos obstáculos tapan parte de la vista. Las habitaciones con vista al jardín dan al paisaje tropical y las de acceso al jardín se abren a un jardín privado.
 
 ### ¿Las habitaciones tienen espacio exterior privado?
 
-Sí. Las habitaciones Doble Panorámica, Deluxe con dos camas, Deluxe Vista al Océano y Deluxe Vista al Jardín tienen veranda y balcón privados. Las habitaciones Deluxe Acceso al Jardín dan directamente a un jardín privado.
+Sí. Todas las habitaciones con vista al mar o al jardín tienen terraza y balcón privados. Las habitaciones Deluxe con acceso al jardín, en la planta baja, se abren directamente a un jardín privado.
 
 ### ¿Hay piscina?
 
@@ -104,7 +104,11 @@ Sí. Nuestras tarifas incluyen todos los impuestos gubernamentales (IVA, SSCL y 
 
 ### ¿Puede alojarse una tercera persona en nuestra habitación?
 
-En la mayoría de las habitaciones, sí: una cama supletoria para un niño o un tercer adulto se cobra por noche e incluye sus comidas según su régimen. La Habitación Doble Panorámica con vista a la bahía de Galle y la Habitación Deluxe Vista al Océano con vista parcial al mar no admiten un tercer huésped.
+En la mayoría de las habitaciones, sí: la cama supletoria para un niño o un tercer adulto se cobra por noche e incluye sus comidas según su régimen. La Habitación Doble Deluxe Panorámica con vista al mar y la Habitación Doble Deluxe con vista parcial al mar admiten dos huéspedes como máximo, así que no pueden alojar a un tercero.
+
+### ¿Podemos tener dos camas?
+
+Sí, en las habitaciones Deluxe Doble o con dos camas, con vista al océano o al jardín. Pueden prepararse con una cama doble o dos camas; díganos qué prefiere al reservar. Las habitaciones que solo llevan «Double» en el nombre tienen cama doble.
 
 ### ¿Cómo puedo pagar?
 

@@ -108,7 +108,7 @@ Die Mahlzeitenpreise für Kinder werden direkt im Hotel erhoben.
 
 Ein Zustellbett für ein Kind oder einen dritten Erwachsenen wird pro Nacht berechnet; der Zuschlag umfasst die Mahlzeiten des Gastes gemäß der gebuchten Verpflegungsart. Bitte geben Sie dies bei der Buchung an.
 
-Im Panorama-Doppelzimmer mit Blick auf die Bucht von Galle und im Deluxe-Zimmer mit teilweisem Meerblick sind weder ein Zustellbett noch ein dritter Gast möglich.
+Im Panorama-Deluxe-Doppelzimmer mit Meerblick und im Deluxe-Doppelzimmer mit teilweisem Meerblick sind kein Zustellbett und kein dritter Gast möglich.
 
 Babybetten können vor der Anreise angefragt werden, je nach Verfügbarkeit.
 

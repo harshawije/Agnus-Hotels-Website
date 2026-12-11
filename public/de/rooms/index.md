@@ -2,9 +2,9 @@
 
 # Zimmer mit Meer- & Gartenblick in Unawatuna
 
-Fünfzehn Zimmer in fünf Kategorien am Hang des Rumassala. Jedes hat Klimaanlage, eine Regendusche und eine eigene Veranda, einen Balkon oder Garten.
+Fünfzehn Zimmer in sieben Typen am Hang von Rumassala. Jedes hat Klimaanlage, Regendusche und eine eigene Veranda, einen Balkon oder Garten.
 
-![Panorama-Doppelzimmer im Agnus Unawatuna mit raumhohen Fenstern zur Bucht von Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![Panorama-Deluxe-Doppelzimmer im Agnus Unawatuna mit raumhohen Fenstern zur Bucht von Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
 ## Live-Verfügbarkeit prüfen
 
@@ -14,23 +14,25 @@ Lieber persönlich? [WhatsApp +94 77 520 0029](https://wa.me/94775200029) oder [
 
 [Verfügbarkeit prüfen](https://hotels.cloudbeds.com/de/reservation/nVLZPO)
 
-![Panorama-Doppelzimmer mit raumhohen Fenstern zur Bucht von Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![Panorama-Deluxe-Doppelzimmer mit raumhohen Fenstern zur Bucht von Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
-![Sitzplatz auf dem Balkon des Panorama-Doppelzimmers mit Blick aufs Meer](https://agnushotels.com/images/rooms/panoramic-double-2-1600.webp)
+![Sitzplätze auf dem Balkon des Panorama-Deluxe-Doppelzimmers mit Blick aufs Meer](https://agnushotels.com/images/rooms/panoramic-double-2-1600.webp)
 
-![Sitzecke an den Eckfenstern des Panorama-Doppelzimmers](https://agnushotels.com/images/rooms/panoramic-double-3-1600.webp)
+![Sitzecke an den Eckfenstern des Panorama-Deluxe-Doppelzimmers](https://agnushotels.com/images/rooms/panoramic-double-3-1600.webp)
 
-![Die Bucht von Galle in der Abenddämmerung vom Balkon des Panorama-Doppelzimmers](https://agnushotels.com/images/rooms/panoramic-double-4-1600.webp)
+![Die Bucht von Galle in der Dämmerung vom Balkon des Panorama-Deluxe-Doppelzimmers](https://agnushotels.com/images/rooms/panoramic-double-4-1600.webp)
 
-![Regendusche im Bad des Panorama-Doppelzimmers](https://agnushotels.com/images/rooms/panoramic-double-5-1600.webp)
+![Regendusche im Bad des Panorama-Deluxe-Doppelzimmers](https://agnushotels.com/images/rooms/panoramic-double-5-1600.webp)
 
 Blick auf die Bucht von Galle
 
-## Panorama-Doppelzimmer mit Blick auf die Bucht von Galle
+## Panorama-Deluxe-Doppelzimmer mit Meerblick
 
 Erwachen Sie mit einem weiten Blick über die Bucht von Galle, den Indischen Ozean und die historische Silhouette von Galle. Mit eigener Veranda und Balkon bietet dieses besondere Doppelzimmer die weiteste Aussicht im ganzen Agnus Unawatuna.
 
 - Panoramablick, eigene Veranda und Balkon
+- Doppelbett
+- Bis zu 2 Gäste
 - Eigenes Bad mit Regendusche
 - Klimaanlage, Smart-TV mit Kabelprogrammen
 - Minikühlschrank, Tee & Kaffee, Schreibtisch, Zimmersafe
@@ -42,51 +44,85 @@ Erwachen Sie mit einem weiten Blick über die Bucht von Galle, den Indischen Oze
 
 [Anfrage zu diesem Zimmer](https://wa.me/94775200029)
 
-![Deluxe-Zweibettzimmer mit Meerblick durch raumhohe Fenster](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
+![Zimmer mit Meerblick, Doppelbett und raumhohen Fenstern zum Meer](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-![Deluxe-Zweibettzimmer mit Schreibtisch und dem Meer dahinter](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
+![Zimmer mit Meerblick, Schreibtisch, Doppelbett und dem Meer dahinter](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
 
 ![Balkonstühle mit Blick aufs Meer bei Sonnenuntergang](https://agnushotels.com/images/rooms/deluxe-twin-3-1600.webp)
 
-![Deluxe-Zweibettzimmer mit Wand-TV und Meerblick](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
+![Zimmer mit Meerblick und Wandfernseher](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
 
 ![Bad mit Regendusche in blauem Mosaik](https://agnushotels.com/images/rooms/deluxe-twin-5-1600.webp)
 
 Meerblick
 
-## Deluxe-Zweibettzimmer mit Meerblick
+## Deluxe-Doppel- oder Zweibettzimmer mit Meerblick
 
-Ungehinderter Blick auf den Indischen Ozean von der eigenen Veranda und dem Balkon – eine unserer beliebtesten Zimmerkategorien. Die Aufteilung eignet sich ideal für Freunde, Familienmitglieder oder Reisegefährten, die Komfort und eine unvergessliche Aussicht auf die Küste suchen.
+Freier Blick auf den Indischen Ozean von einer privaten Veranda mit Balkon. Diese Zimmer gibt es mit Doppelbett oder zwei Einzelbetten, für Paare ebenso wie für Freunde oder Familien, die zusammen reisen. Sagen Sie uns bei der Buchung, was Sie möchten.
 
 - Meerblick, eigene Veranda und Balkon
+- Doppelbett oder zwei Einzelbetten
+- Bis zu 3 Gäste (der dritte im Zustellbett)
 - Eigenes Bad mit Regendusche
 - Klimaanlage, Smart-TV mit Kabelprogrammen
 - Minikühlschrank, Tee & Kaffee, Schreibtisch, Zimmersafe
 - Föhn, Bügeleisen und Babybett auf Anfrage
 
-**Ideal für:** Freunde, Familie oder Reisegefährten
+**Ideal für:** Paare, Freunde oder Familien, die zusammen reisen
 
 [Daten prüfen & buchen](https://agnushotels.com/de/rooms/#book)
 
 [Anfrage zu diesem Zimmer](https://wa.me/94775200029)
 
-![Deluxe-Zimmer mit teilweisem Meerblick, Kingsize-Bett und Meeresbildern](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+![Zimmer mit Meerblick, Doppelbett und raumhohen Fenstern zum Meer](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-![Deluxe-Zimmer mit teilweisem Meerblick, Holzkleiderschrank und Nachttischlampen](https://agnushotels.com/images/rooms/deluxe-oceanview-2-1600.webp)
+![Zimmer mit Meerblick, Schreibtisch, Doppelbett und dem Meer dahinter](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
 
-![Bett und Kleiderschrank im Deluxe-Zimmer mit teilweisem Meerblick](https://agnushotels.com/images/rooms/deluxe-oceanview-3-1600.webp)
+![Balkonstühle mit Blick aufs Meer bei Sonnenuntergang](https://agnushotels.com/images/rooms/deluxe-twin-3-1600.webp)
 
-![Deluxe-Zimmer mit teilweisem Meerblick, Schreibtisch und TV](https://agnushotels.com/images/rooms/deluxe-oceanview-4-1600.webp)
+![Zimmer mit Meerblick und Wandfernseher](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
 
-![Deluxe-Zimmer mit teilweisem Meerblick im Abendlicht](https://agnushotels.com/images/rooms/deluxe-oceanview-5-1600.webp)
+![Bad mit Regendusche in blauem Mosaik](https://agnushotels.com/images/rooms/deluxe-twin-5-1600.webp)
+
+Meerblick
+
+## Deluxe-Doppelzimmer mit Meerblick
+
+Derselbe freie Blick auf den Indischen Ozean, private Veranda mit Balkon und ein Doppelbett. Ein komfortables, helles Zimmer für Paare, mit dem Meer vor Augen vom Morgen bis zum Sonnenuntergang.
+
+- Meerblick, eigene Veranda und Balkon
+- Doppelbett
+- Bis zu 3 Gäste (der dritte im Zustellbett)
+- Eigenes Bad mit Regendusche
+- Klimaanlage, Smart-TV mit Kabelprogrammen
+- Minikühlschrank, Tee & Kaffee, Schreibtisch, Zimmersafe
+- Föhn, Bügeleisen und Babybett auf Anfrage
+
+**Ideal für:** Paare, die freien Meerblick möchten
+
+[Daten prüfen & buchen](https://agnushotels.com/de/rooms/#book)
+
+[Anfrage zu diesem Zimmer](https://wa.me/94775200029)
+
+![Deluxe-Doppelzimmer mit teilweisem Meerblick, Kingsize-Bett und Meeresbild](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+
+![Deluxe-Doppelzimmer mit teilweisem Meerblick, Holzschrank und Nachttischlampen](https://agnushotels.com/images/rooms/deluxe-oceanview-2-1600.webp)
+
+![Bett und Schrank im Deluxe-Doppelzimmer mit teilweisem Meerblick](https://agnushotels.com/images/rooms/deluxe-oceanview-3-1600.webp)
+
+![Deluxe-Doppelzimmer mit teilweisem Meerblick, Schreibtisch und Fernseher](https://agnushotels.com/images/rooms/deluxe-oceanview-4-1600.webp)
+
+![Deluxe-Doppelzimmer mit teilweisem Meerblick im Abendlicht](https://agnushotels.com/images/rooms/deluxe-oceanview-5-1600.webp)
 
 Teilweiser Meerblick
 
-## Deluxe-Zimmer mit teilweisem Meerblick
+## Deluxe-Doppelzimmer mit teilweisem Meerblick
 
 Ein teilweiser Meerblick, eingerahmt vom tropischen Grün des Rumassala, verleiht diesem Zimmer eine ruhige, natürlich geschützte Atmosphäre. Treten Sie auf die eigene Veranda und den Balkon hinaus, genießen Sie die frische Küstenluft und den Blick durch das Grün aufs Meer.
 
 - Teilweiser Meerblick, eigene Veranda und Balkon
+- Doppelbett
+- Bis zu 2 Gäste
 - Eigenes Bad mit Regendusche
 - Klimaanlage, Smart-TV mit Kabelprogrammen
 - Minikühlschrank, Tee & Kaffee, Schreibtisch, Zimmersafe
@@ -112,9 +148,11 @@ Gartenblick
 
 ## Deluxe-Zimmer mit Gartenblick
 
-Am Rand der üppigen Küstenlandschaft des Rumassala gelegen, mit Blick ins tropische Grün und auf das benachbarte Schutzgebiet. Die eigene Veranda mit Balkon ist ein ruhiger Ort, um den Vögeln zu lauschen und die Meeresbrise zu genießen.
+Inmitten der üppigen Küstenlandschaft von Rumassala, mit Blick auf tropisches Grün und das benachbarte Schutzgebiet. Die private Veranda mit Balkon ist ein ruhiger Ort, um Vögeln zu lauschen und die Meeresbrise zu genießen. Bei der Buchung gibt es zwei Varianten: das Deluxe Double or Twin Room with Garden View mit Doppelbett oder zwei Einzelbetten und das Deluxe Double Room with Garden View mit Doppelbett.
 
 - Gartenblick, eigene Veranda und Balkon
+- Doppelbett oder zwei Einzelbetten, oder nur Doppelbett
+- Bis zu 3 Gäste (der dritte im Zustellbett)
 - Eigenes Bad mit Regendusche
 - Klimaanlage, Smart-TV mit Kabelprogrammen
 - Minikühlschrank, Tee & Kaffee, Schreibtisch, Zimmersafe
@@ -128,21 +166,22 @@ Am Rand der üppigen Küstenlandschaft des Rumassala gelegen, mit Blick ins trop
 
 ![Sessel an den Glastüren zum eigenen Garten](https://agnushotels.com/images/rooms/deluxe-garden-access-1-1600.webp)
 
-![Einzelbetten im Deluxe-Zimmer mit Gartenzugang](https://agnushotels.com/images/rooms/deluxe-garden-access-2-1600.webp)
+![Zwei Einzelbetten im Deluxe-Zimmer mit Gartenzugang](https://agnushotels.com/images/rooms/deluxe-garden-access-2-1600.webp)
 
 ![Deluxe-Zimmer mit Gartenzugang und Blick in den Garten](https://agnushotels.com/images/rooms/deluxe-garden-access-3-1600.webp)
 
 ![Private Terrasse vor dem Deluxe-Zimmer mit Gartenzugang](https://agnushotels.com/images/rooms/deluxe-garden-access-4-1600.webp)
 
-![Loungesessel und Betten im Deluxe-Zimmer mit Gartenzugang](https://agnushotels.com/images/rooms/deluxe-garden-access-5-1600.webp)
+![Sessel und Betten im Deluxe-Zimmer mit Gartenzugang](https://agnushotels.com/images/rooms/deluxe-garden-access-5-1600.webp)
 
 Eigener Garten
 
-## Deluxe-Zimmer mit Gartenzugang
+## Deluxe-Zimmer mit Gartenzugang (Erdgeschoss)
 
 Diese Zimmer im Erdgeschoss öffnen sich direkt auf einen privaten Garten, der den Gästen dieser Kategorie vorbehalten ist. Machen Sie es sich in Ihrem eigenen Außenbereich bequem, entspannen Sie auf den Sonnenliegen und genießen Sie einen friedlichen Gartenrückzugsort auf dem Rumassala.
 
 - Direkter Zugang zu einem privaten Garten mit Sonnenliegen
+- Bis zu 3 Gäste (der dritte im Zustellbett)
 - Eigenes Bad mit Regendusche
 - Klimaanlage, Smart-TV mit Kabelprogrammen
 - Minikühlschrank, Tee & Kaffee, Schreibtisch, Zimmersafe
@@ -156,13 +195,14 @@ Diese Zimmer im Erdgeschoss öffnen sich direkt auf einen privaten Garten, der d
 
 ## Zimmer vergleichen
 
-| Zimmer | Aussicht | Außenbereich | Kabelloses Laden |
-|---|---|---|---|
-| [Panorama-Doppelzimmer mit Blick auf die Bucht von Galle](https://agnushotels.com/de/rooms/#panoramic-double) | Blick auf die Bucht von Galle | Eigene Veranda & Balkon | Ja |
-| [Deluxe-Zweibettzimmer mit Meerblick](https://agnushotels.com/de/rooms/#deluxe-twin) | Meerblick | Eigene Veranda & Balkon | Nein |
-| [Deluxe-Zimmer mit teilweisem Meerblick](https://agnushotels.com/de/rooms/#deluxe-oceanview) | Teilweiser Meerblick | Eigene Veranda & Balkon | Ja |
-| [Deluxe-Zimmer mit Gartenblick](https://agnushotels.com/de/rooms/#deluxe-garden-view) | Gartenblick | Eigene Veranda & Balkon | Ja |
-| [Deluxe-Zimmer mit Gartenzugang](https://agnushotels.com/de/rooms/#deluxe-garden-access) | Eigener Garten | Privater Garten mit Sonnenliegen | Ja |
+| Zimmer | Aussicht | Betten | Gäste | Außenbereich | Kabelloses Laden |
+|---|---|---|---|---|---|
+| [Panorama-Deluxe-Doppelzimmer mit Meerblick](https://agnushotels.com/de/rooms/#panoramic-double) | Blick auf die Bucht von Galle | Doppelbett | 2 | Eigene Veranda & Balkon | Ja |
+| [Deluxe-Doppel- oder Zweibettzimmer mit Meerblick](https://agnushotels.com/de/rooms/#deluxe-twin) | Meerblick | Doppelbett oder zwei Einzelbetten | 3 | Eigene Veranda & Balkon | Nein |
+| [Deluxe-Doppelzimmer mit Meerblick](https://agnushotels.com/de/rooms/#deluxe-ocean-double) | Meerblick | Doppelbett | 3 | Eigene Veranda & Balkon | Nein |
+| [Deluxe-Doppelzimmer mit teilweisem Meerblick](https://agnushotels.com/de/rooms/#deluxe-oceanview) | Teilweiser Meerblick | Doppelbett | 2 | Eigene Veranda & Balkon | Ja |
+| [Deluxe-Zimmer mit Gartenblick](https://agnushotels.com/de/rooms/#deluxe-garden-view) | Gartenblick | Doppelbett oder zwei Einzelbetten, oder nur Doppelbett | 3 | Eigene Veranda & Balkon | Ja |
+| [Deluxe-Zimmer mit Gartenzugang (Erdgeschoss)](https://agnushotels.com/de/rooms/#deluxe-garden-access) | Eigener Garten | Auf Anfrage | 3 | Privater Garten mit Sonnenliegen | Ja |
 
 ## Stornierungsbedingungen
 
@@ -196,11 +236,11 @@ Bis 5 Jahre: Übernachtung kostenlos im Zimmer der Eltern; ein Zustellbett wird 
 
 ### Welche Zimmerkategorien gibt es?
 
-Fünf: Panorama-Doppelzimmer mit Blick auf die Bucht von Galle, Deluxe-Zweibettzimmer mit Meerblick, Deluxe-Zimmer mit teilweisem Meerblick, Deluxe-Zimmer mit Gartenblick und Deluxe-Zimmer mit Gartenzugang.
+Sieben, mit denselben (englischen) Namen wie in unserer Buchungsmaschine: Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ### Haben alle Zimmer vollen Meerblick?
 
-Nein. Das Panorama-Doppelzimmer und das Deluxe-Zweibettzimmer haben einen freien Blick aufs Meer. Auch vom Deluxe-Zimmer mit teilweisem Meerblick sieht man das Meer, einige Hindernisse verdecken die Sicht jedoch teilweise. Die Zimmer mit Gartenblick schauen auf die tropische Landschaft, und die Zimmer mit Gartenzugang öffnen sich auf einen privaten Garten.
+Nein. Das Panorama-Deluxe-Doppelzimmer sowie die Deluxe-Doppel- oder Zweibettzimmer und Deluxe-Doppelzimmer mit Meerblick haben freien Meerblick. Auch das Deluxe-Doppelzimmer mit teilweisem Meerblick blickt aufs Meer, die Sicht ist aber teilweise verdeckt. Zimmer mit Gartenblick schauen auf die tropische Landschaft, Zimmer mit Gartenzugang öffnen sich zu einem privaten Garten.
 
 ### Gibt es ein Buffet?
 

@@ -28,15 +28,15 @@ Galle Fort is about 10 minutes by tuk-tuk, depending on traffic, so it is easy t
 
 ### What room categories are available?
 
-Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Ocean View Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room.
+Seven, with the same names as in our booking engine: Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ### Do all rooms have a full ocean view?
 
-No. The Panoramic Double and Deluxe Twin rooms have unrestricted ocean views. The Deluxe Ocean View room still looks out to the ocean, though some obstacles partly block the view. Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden.
+No. The Panoramic Deluxe Double Room and the Deluxe Double or Twin and Deluxe Double rooms with Ocean View have unrestricted ocean views. The Deluxe Double Room with Partial Sea View still looks out to the ocean, though some obstacles partly block the view. Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden.
 
 ### Do rooms have private outdoor space?
 
-Yes. The Panoramic Double, Deluxe Twin, Deluxe Ocean View and Deluxe Garden View rooms have a private verandah and balcony. Deluxe Garden Access rooms open directly onto a private garden.
+Yes. All the sea-view and garden-view rooms have a private verandah and balcony. The ground-floor Deluxe Rooms with Garden Access open directly onto a private garden.
 
 ### Is there a swimming pool?
 
@@ -104,7 +104,11 @@ Yes. Our rates include all government taxes (VAT, SSCL and TDL) and the 10% serv
 
 ### Can a third person stay in our room?
 
-In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Double Room with Galle Bay View and the Deluxe Ocean View Room with Partial Sea View can’t take a third guest.
+In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Deluxe Double Room with Sea View and the Deluxe Double Room with Partial Sea View take two guests at most, so they can’t take a third.
+
+### Can we have twin beds?
+
+Yes, in the Deluxe Double or Twin rooms, with Ocean View or with Garden View. They can be set up with a double bed or twin beds; tell us which you’d like when you book. Rooms with just “Double” in the name have a double bed.
 
 ### How can I pay?
 

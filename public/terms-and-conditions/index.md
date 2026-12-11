@@ -106,7 +106,7 @@ Child meal rates are collected directly at the property.
 
 An extra bed, for a child or a third adult, is charged per night, and the supplement includes the guest’s meals for the booked meal plan. Please request it when you book.
 
-The Panoramic Double Room with Galle Bay View and the Deluxe Ocean View Room with Partial Sea View cannot take an extra bed or a third guest.
+The Panoramic Deluxe Double Room with Sea View and the Deluxe Double Room with Partial Sea View cannot take an extra bed or a third guest.
 
 Cribs can be requested before arrival, subject to availability.
 

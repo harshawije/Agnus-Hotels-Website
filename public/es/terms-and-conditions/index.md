@@ -108,7 +108,7 @@ Las tarifas de comidas para niños se cobran directamente en el establecimiento.
 
 Una cama supletoria, para un niño o un tercer adulto, se cobra por noche, y el suplemento incluye las comidas del huésped según el régimen reservado. Solicítela al hacer la reserva.
 
-La Habitación Doble Panorámica con vista a la bahía de Galle y la Habitación Deluxe Vista al Océano con vista parcial al mar no admiten cama supletoria ni un tercer huésped.
+La Habitación Doble Deluxe Panorámica con vista al mar y la Habitación Doble Deluxe con vista parcial al mar no admiten cama supletoria ni un tercer huésped.
 
 Pueden solicitarse cunas antes de la llegada, sujetas a disponibilidad.
 

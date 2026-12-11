@@ -12,7 +12,7 @@ Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free tuk
 
 ![Aerial view of Agnus Unawatuna on the Rumassala hillside at sunset, overlooking Galle Bay](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15 rooms** Five categories, each with a verandah, balcony or private garden
+**15 rooms** Seven room types, each with a verandah, balcony or private garden
 
 **Rooftop pool** Infinity pool and Bonavista Lounge over Galle Bay
 
@@ -106,43 +106,51 @@ Rooms
 
 Every room has air conditioning, a rainfall shower and its own verandah, balcony or garden.
 
-![Panoramic Double Room with floor-to-ceiling windows over Galle Bay](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![Panoramic Deluxe Double Room with floor-to-ceiling windows over Galle Bay](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
 01 · Galle Bay view
 
-### [Panoramic Double Room with Galle Bay View](https://agnushotels.com/rooms/#panoramic-double)
+### [Panoramic Deluxe Double Room with Sea View](https://agnushotels.com/rooms/#panoramic-double)
 
 Wake to sweeping views across Galle Bay, the Indian Ocean and the historic Galle skyline.
 
-![Deluxe Twin Room with an ocean view through full-height windows](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
+![Ocean-view room with a double bed and full-height windows to the sea](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
 02 · Ocean view
 
-### [Deluxe Twin Room with Ocean View](https://agnushotels.com/rooms/#deluxe-twin)
+### [Deluxe Double or Twin Room with Ocean View](https://agnushotels.com/rooms/#deluxe-twin)
 
-Uninterrupted Indian Ocean views from a private verandah and balcony in one of our most popular room categories.
+Uninterrupted Indian Ocean views from a private verandah and balcony.
 
-![Deluxe Ocean View Room with a king bed and ocean artwork](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+![Ocean-view room with a double bed and full-height windows to the sea](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-03 · Partial sea view
+03 · Ocean view
 
-### [Deluxe Ocean View Room with Partial Sea View](https://agnushotels.com/rooms/#deluxe-oceanview)
+### [Deluxe Double Room with Ocean View](https://agnushotels.com/rooms/#deluxe-ocean-double)
+
+The same uninterrupted Indian Ocean views and private verandah and balcony, with a double bed.
+
+![Deluxe Double Room with Partial Sea View, with a king bed and ocean artwork](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+
+04 · Partial sea view
+
+### [Deluxe Double Room with Partial Sea View](https://agnushotels.com/rooms/#deluxe-oceanview)
 
 Partial sea views framed by Rumassala’s tropical greenery give this room a calm, naturally sheltered feel.
 
 ![Deluxe Garden View Room with balcony doors open to the trees](https://agnushotels.com/images/rooms/deluxe-garden-view-1-1600.webp)
 
-04 · Garden view
+05 · Garden view
 
-### [Deluxe Garden View Room](https://agnushotels.com/rooms/#deluxe-garden-view)
+### [Deluxe Room with Garden View](https://agnushotels.com/rooms/#deluxe-garden-view)
 
 Set beside Rumassala’s lush coastal landscape, looking towards tropical greenery and the neighbouring reserve.
 
 ![Armchairs by the glass doors opening onto the private garden](https://agnushotels.com/images/rooms/deluxe-garden-access-1-1600.webp)
 
-05 · Private garden
+06 · Private garden
 
-### [Deluxe Garden Access Room](https://agnushotels.com/rooms/#deluxe-garden-access)
+### [Deluxe Room with Garden Access (Ground Floor)](https://agnushotels.com/rooms/#deluxe-garden-access)
 
 These ground-floor rooms open directly onto a private garden reserved for guests in this category.
 
@@ -237,7 +245,7 @@ Yes. We can arrange a private car to and from Bandaranaike International Airport
 
 ### What room categories are available?
 
-Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Ocean View Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room.
+Seven, with the same names as in our booking engine: Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ---
 

@@ -12,7 +12,7 @@ Booking.com 9,4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Navette 
 
 ![Vue aérienne d’Agnus Unawatuna sur la colline de Rumassala au coucher du soleil, face à la baie de Galle](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15 chambres** Cinq catégories, chacune avec véranda, balcon ou jardin privatif
+**15 chambres** Sept types de chambres, chacune avec véranda, balcon ou jardin privé
 
 **Piscine sur le toit** Piscine à débordement et Bonavista Lounge face à la baie de Galle
 
@@ -106,43 +106,51 @@ Chambres
 
 Chaque chambre dispose de la climatisation, d’une douche à effet pluie et de sa propre véranda, de son balcon ou de son jardin.
 
-![Chambre double panoramique avec baies vitrées du sol au plafond donnant sur la baie de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![Chambre double Deluxe panoramique avec baies vitrées sur la baie de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
 01 · Vue sur la baie de Galle
 
-### [Chambre double panoramique avec vue sur la baie de Galle](https://agnushotels.com/fr/rooms/#panoramic-double)
+### [Chambre double Deluxe panoramique avec vue sur la mer](https://agnushotels.com/fr/rooms/#panoramic-double)
 
 Réveillez-vous face à une vue imprenable sur la baie de Galle, l’océan Indien et la silhouette historique de Galle.
 
-![Chambre Deluxe lits jumeaux avec vue sur l’océan à travers de grandes baies vitrées](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
+![Chambre vue océan avec lit double et baies vitrées sur la mer](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
 02 · Vue sur l’océan
 
-### [Chambre Deluxe lits jumeaux avec vue sur l’océan](https://agnushotels.com/fr/rooms/#deluxe-twin)
+### [Chambre Deluxe double ou lits jumeaux avec vue sur l’océan](https://agnushotels.com/fr/rooms/#deluxe-twin)
 
-Une vue dégagée sur l’océan Indien depuis une véranda et un balcon privatifs, dans l’une de nos catégories de chambres les plus appréciées.
+Vue dégagée sur l’océan Indien depuis une véranda et un balcon privés.
 
-![Chambre Deluxe vue océan avec lit king size et œuvre d’art marine](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+![Chambre vue océan avec lit double et baies vitrées sur la mer](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-03 · Vue partielle sur la mer
+03 · Vue sur l’océan
 
-### [Chambre Deluxe vue océan avec vue partielle sur la mer](https://agnushotels.com/fr/rooms/#deluxe-oceanview)
+### [Chambre double Deluxe avec vue sur l’océan](https://agnushotels.com/fr/rooms/#deluxe-ocean-double)
+
+La même vue dégagée sur l’océan Indien, avec véranda et balcon privés, et un lit double.
+
+![Chambre double Deluxe avec vue partielle sur la mer, lit king size et tableau marin](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+
+04 · Vue partielle sur la mer
+
+### [Chambre double Deluxe avec vue partielle sur la mer](https://agnushotels.com/fr/rooms/#deluxe-oceanview)
 
 Une vue partielle sur la mer, encadrée par la végétation tropicale de Rumassala, donne à cette chambre une atmosphère calme et naturellement abritée.
 
 ![Chambre Deluxe vue jardin, portes du balcon ouvertes sur les arbres](https://agnushotels.com/images/rooms/deluxe-garden-view-1-1600.webp)
 
-04 · Vue sur le jardin
+05 · Vue sur le jardin
 
-### [Chambre Deluxe vue jardin](https://agnushotels.com/fr/rooms/#deluxe-garden-view)
+### [Chambre Deluxe avec vue sur le jardin](https://agnushotels.com/fr/rooms/#deluxe-garden-view)
 
 Nichée dans le paysage côtier luxuriant de Rumassala, avec vue sur la végétation tropicale et la réserve voisine.
 
 ![Fauteuils près des portes vitrées ouvrant sur le jardin privatif](https://agnushotels.com/images/rooms/deluxe-garden-access-1-1600.webp)
 
-05 · Jardin privatif
+06 · Jardin privé
 
-### [Chambre Deluxe avec accès au jardin](https://agnushotels.com/fr/rooms/#deluxe-garden-access)
+### [Chambre Deluxe avec accès au jardin (rez-de-chaussée)](https://agnushotels.com/fr/rooms/#deluxe-garden-access)
 
 Ces chambres en rez-de-jardin ouvrent directement sur un jardin privatif réservé aux hôtes de cette catégorie.
 
@@ -237,7 +245,7 @@ Oui. Nous pouvons organiser une voiture privée depuis et vers l’aéroport int
 
 ### Quelles catégories de chambres proposez-vous ?
 
-Cinq : la Chambre double panoramique avec vue sur la baie de Galle, la Chambre Deluxe lits jumeaux avec vue sur l’océan, la Chambre Deluxe vue océan avec vue partielle sur la mer, la Chambre Deluxe vue jardin et la Chambre Deluxe avec accès au jardin.
+Sept, avec les mêmes noms (en anglais) que dans notre moteur de réservation : Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ---
 

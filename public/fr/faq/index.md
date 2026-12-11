@@ -28,15 +28,15 @@ Le fort de Galle est à environ 10 minutes en tuk-tuk selon la circulation : il 
 
 ### Quelles catégories de chambres proposez-vous ?
 
-Cinq : la Chambre double panoramique avec vue sur la baie de Galle, la Chambre Deluxe lits jumeaux avec vue sur l’océan, la Chambre Deluxe vue océan avec vue partielle sur la mer, la Chambre Deluxe vue jardin et la Chambre Deluxe avec accès au jardin.
+Sept, avec les mêmes noms (en anglais) que dans notre moteur de réservation : Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ### Toutes les chambres ont-elles une vue complète sur l’océan ?
 
-Non. Les chambres Double panoramique et Deluxe lits jumeaux offrent une vue dégagée sur l’océan. La chambre Deluxe vue océan donne elle aussi sur l’océan, même si quelques obstacles masquent en partie la vue. Les chambres Vue jardin font face au paysage tropical et les chambres Accès jardin ouvrent sur un jardin privatif.
+Non. La chambre double Deluxe panoramique et les chambres Deluxe double ou lits jumeaux et double Deluxe avec vue sur l’océan ont une vue dégagée sur l’océan. La chambre double Deluxe avec vue partielle sur la mer donne aussi sur l’océan, mais quelques obstacles masquent en partie la vue. Les chambres vue jardin font face au paysage tropical et les chambres avec accès au jardin ouvrent sur un jardin privé.
 
 ### Les chambres disposent-elles d’un espace extérieur privatif ?
 
-Oui. Les chambres Double panoramique, Deluxe lits jumeaux, Deluxe vue océan et Deluxe vue jardin disposent d’une véranda et d’un balcon privatifs. Les chambres Deluxe avec accès au jardin ouvrent directement sur un jardin privatif.
+Oui. Toutes les chambres avec vue sur la mer ou sur le jardin ont une véranda et un balcon privés. Les chambres Deluxe avec accès au jardin, au rez-de-chaussée, ouvrent directement sur un jardin privé.
 
 ### Y a-t-il une piscine ?
 
@@ -104,7 +104,11 @@ Oui. Nos tarifs incluent toutes les taxes gouvernementales (TVA, SSCL et TDL) ai
 
 ### Une troisième personne peut-elle séjourner dans notre chambre ?
 
-Dans la plupart des chambres, oui : un lit supplémentaire pour un enfant ou un troisième adulte est facturé par nuit et comprend ses repas selon votre formule. La Chambre double panoramique avec vue sur la baie de Galle et la Chambre Deluxe vue océan avec vue partielle sur la mer ne peuvent pas accueillir de troisième personne.
+Dans la plupart des chambres, oui : un lit d’appoint pour un enfant ou un troisième adulte est facturé par nuit et comprend ses repas selon votre formule. La chambre double Deluxe panoramique avec vue sur la mer et la chambre double Deluxe avec vue partielle sur la mer accueillent deux personnes au maximum et ne peuvent donc pas recevoir une troisième.
+
+### Peut-on avoir des lits jumeaux ?
+
+Oui, dans les chambres Deluxe double ou lits jumeaux, avec vue sur l’océan ou sur le jardin. Elles peuvent être aménagées avec un lit double ou des lits jumeaux ; indiquez votre préférence lors de la réservation. Les chambres dont le nom indique seulement « Double » ont un lit double.
 
 ### Comment puis-je payer ?
 

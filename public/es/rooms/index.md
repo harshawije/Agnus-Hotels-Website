@@ -2,9 +2,9 @@
 
 # Habitaciones con vista al océano y al jardín en Unawatuna
 
-Quince habitaciones en cinco categorías en la ladera de Rumassala. Todas tienen aire acondicionado, ducha efecto lluvia y su propia veranda, balcón o jardín.
+Quince habitaciones de siete tipos en la ladera de Rumassala. Todas tienen aire acondicionado, ducha de lluvia y su propia terraza, balcón o jardín.
 
-![Habitación Doble Panorámica de Agnus Unawatuna con ventanales de suelo a techo sobre la bahía de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![Habitación Doble Deluxe Panorámica de Agnus Unawatuna con ventanales de suelo a techo sobre la bahía de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
 ## Consultar disponibilidad en tiempo real
 
@@ -14,23 +14,25 @@ Elija sus fechas para ver las tarifas en tiempo real de todas las habitaciones e
 
 [Consultar disponibilidad](https://hotels.cloudbeds.com/es/reservation/nVLZPO)
 
-![Habitación Doble Panorámica con ventanales de suelo a techo sobre la bahía de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![Habitación Doble Deluxe Panorámica con ventanales de suelo a techo sobre la bahía de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
-![Asientos en el balcón con vistas al océano desde la Habitación Doble Panorámica](https://agnushotels.com/images/rooms/panoramic-double-2-1600.webp)
+![Asientos en el balcón de la Habitación Doble Deluxe Panorámica frente al océano](https://agnushotels.com/images/rooms/panoramic-double-2-1600.webp)
 
-![Zona de estar junto a las ventanas en esquina de la Habitación Doble Panorámica](https://agnushotels.com/images/rooms/panoramic-double-3-1600.webp)
+![Zona de estar junto a las ventanas de esquina de la Habitación Doble Deluxe Panorámica](https://agnushotels.com/images/rooms/panoramic-double-3-1600.webp)
 
-![La bahía de Galle al anochecer desde el balcón de la Habitación Doble Panorámica](https://agnushotels.com/images/rooms/panoramic-double-4-1600.webp)
+![La bahía de Galle al atardecer desde el balcón de la Habitación Doble Deluxe Panorámica](https://agnushotels.com/images/rooms/panoramic-double-4-1600.webp)
 
-![Ducha efecto lluvia en el baño de la Habitación Doble Panorámica](https://agnushotels.com/images/rooms/panoramic-double-5-1600.webp)
+![Ducha de lluvia en el baño de la Habitación Doble Deluxe Panorámica](https://agnushotels.com/images/rooms/panoramic-double-5-1600.webp)
 
 Vista a la bahía de Galle
 
-## Habitación Doble Panorámica con vista a la bahía de Galle
+## Habitación Doble Deluxe Panorámica con vista al mar
 
 Despierte con amplias vistas de la bahía de Galle, el océano Índico y el histórico perfil de Galle. Con su veranda y balcón privados, esta singular habitación doble ofrece la perspectiva más amplia de Agnus Unawatuna.
 
 - Vista panorámica, veranda y balcón privados
+- Cama doble
+- Hasta 2 huéspedes
 - Baño privado con ducha efecto lluvia
 - Aire acondicionado, Smart TV con canales por cable
 - Minirrefrigerador, té y café, escritorio, caja fuerte en la habitación
@@ -42,51 +44,85 @@ Despierte con amplias vistas de la bahía de Galle, el océano Índico y el hist
 
 [Preguntar por esta habitación](https://wa.me/94775200029)
 
-![Habitación Deluxe con dos camas y vista al océano a través de ventanales de altura completa](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
+![Habitación con vista al océano, cama doble y ventanales al mar](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-![Habitación Deluxe con dos camas, escritorio y el mar al fondo](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
+![Habitación con vista al océano, escritorio, cama doble y el mar al fondo](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
 
 ![Sillas en el balcón con vistas al océano al atardecer](https://agnushotels.com/images/rooms/deluxe-twin-3-1600.webp)
 
-![Habitación Deluxe con dos camas, televisor de pared y vista al mar](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
+![Habitación con vista al océano y televisor de pared](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
 
 ![Baño con ducha efecto lluvia de mosaico azul](https://agnushotels.com/images/rooms/deluxe-twin-5-1600.webp)
 
 Vista al océano
 
-## Habitación Deluxe con dos camas y vista al océano
+## Habitación Deluxe Doble o con dos camas con vista al océano
 
-Vistas despejadas del océano Índico desde una veranda y un balcón privados, en una de nuestras categorías de habitación más solicitadas. Su distribución es ideal para amigos, familiares o compañeros de viaje que buscan comodidad y unas vistas costeras memorables.
+Vistas despejadas al océano Índico desde una terraza y balcón privados. Estas habitaciones pueden prepararse con una cama doble o dos camas, por lo que sirven tanto a parejas como a amigos o familias que viajan juntos. Díganos qué prefiere al reservar.
 
 - Vista al océano, veranda y balcón privados
+- Cama doble o dos camas
+- Hasta 3 huéspedes (el tercero en cama supletoria)
 - Baño privado con ducha efecto lluvia
 - Aire acondicionado, Smart TV con canales por cable
 - Minirrefrigerador, té y café, escritorio, caja fuerte en la habitación
 - Secador de pelo, plancha y cuna bajo petición
 
-**Ideal para:** amigos, familias o compañeros de viaje
+**Ideal para:** parejas, amigos o familias que viajan juntos
 
 [Consultar fechas y reservar](https://agnushotels.com/es/rooms/#book)
 
 [Preguntar por esta habitación](https://wa.me/94775200029)
 
-![Habitación Deluxe Vista al Océano con cama king y obras de arte de temática marina](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+![Habitación con vista al océano, cama doble y ventanales al mar](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-![Habitación Deluxe Vista al Océano con armario de madera y lámparas de noche](https://agnushotels.com/images/rooms/deluxe-oceanview-2-1600.webp)
+![Habitación con vista al océano, escritorio, cama doble y el mar al fondo](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
 
-![Cama y armario en la Habitación Deluxe Vista al Océano](https://agnushotels.com/images/rooms/deluxe-oceanview-3-1600.webp)
+![Sillas en el balcón con vistas al océano al atardecer](https://agnushotels.com/images/rooms/deluxe-twin-3-1600.webp)
 
-![Habitación Deluxe Vista al Océano con escritorio y televisor](https://agnushotels.com/images/rooms/deluxe-oceanview-4-1600.webp)
+![Habitación con vista al océano y televisor de pared](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
 
-![Habitación Deluxe Vista al Océano con la luz de la tarde](https://agnushotels.com/images/rooms/deluxe-oceanview-5-1600.webp)
+![Baño con ducha efecto lluvia de mosaico azul](https://agnushotels.com/images/rooms/deluxe-twin-5-1600.webp)
+
+Vista al océano
+
+## Habitación Doble Deluxe con vista al océano
+
+Las mismas vistas despejadas al océano Índico y terraza y balcón privados, con cama doble. Una habitación cómoda y luminosa para parejas, con el mar delante desde la mañana hasta la puesta de sol.
+
+- Vista al océano, veranda y balcón privados
+- Cama doble
+- Hasta 3 huéspedes (el tercero en cama supletoria)
+- Baño privado con ducha efecto lluvia
+- Aire acondicionado, Smart TV con canales por cable
+- Minirrefrigerador, té y café, escritorio, caja fuerte en la habitación
+- Secador de pelo, plancha y cuna bajo petición
+
+**Ideal para:** parejas que quieren vistas despejadas al océano
+
+[Consultar fechas y reservar](https://agnushotels.com/es/rooms/#book)
+
+[Preguntar por esta habitación](https://wa.me/94775200029)
+
+![Habitación Doble Deluxe con vista parcial al mar, cama king y cuadro marino](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+
+![Habitación Doble Deluxe con vista parcial al mar, armario de madera y lámparas de noche](https://agnushotels.com/images/rooms/deluxe-oceanview-2-1600.webp)
+
+![Cama y armario en la Habitación Doble Deluxe con vista parcial al mar](https://agnushotels.com/images/rooms/deluxe-oceanview-3-1600.webp)
+
+![Habitación Doble Deluxe con vista parcial al mar, escritorio y televisor](https://agnushotels.com/images/rooms/deluxe-oceanview-4-1600.webp)
+
+![Habitación Doble Deluxe con vista parcial al mar con luz de tarde](https://agnushotels.com/images/rooms/deluxe-oceanview-5-1600.webp)
 
 Vista parcial al mar
 
-## Habitación Deluxe Vista al Océano con vista parcial al mar
+## Habitación Doble Deluxe con vista parcial al mar
 
 Las vistas parciales al mar, enmarcadas por la vegetación tropical de Rumassala, dan a esta habitación un ambiente sereno y naturalmente resguardado. Salga a la veranda y al balcón privados para disfrutar del aire fresco de la costa y vislumbrar el océano entre el paisaje.
 
 - Vista parcial al mar, veranda y balcón privados
+- Cama doble
+- Hasta 2 huéspedes
 - Baño privado con ducha efecto lluvia
 - Aire acondicionado, Smart TV con canales por cable
 - Minirrefrigerador, té y café, escritorio, caja fuerte en la habitación
@@ -110,11 +146,13 @@ Las vistas parciales al mar, enmarcadas por la vegetación tropical de Rumassala
 
 Vista al jardín
 
-## Habitación Deluxe Vista al Jardín
+## Habitación Deluxe con vista al jardín
 
-Situada junto al exuberante paisaje costero de Rumassala, con vistas a la vegetación tropical y a la reserva vecina. La veranda y el balcón privados son un lugar tranquilo para escuchar a los pájaros y disfrutar de la brisa del océano.
+Junto al exuberante paisaje costero de Rumassala, con vistas a la vegetación tropical y a la reserva vecina. La terraza y el balcón privados son un lugar tranquilo para escuchar a los pájaros y disfrutar de la brisa del mar. Al reservar hay dos versiones: la Deluxe Double or Twin Room with Garden View, con cama doble o dos camas, y la Deluxe Double Room with Garden View, con cama doble.
 
 - Vista al jardín, veranda y balcón privados
+- Cama doble o dos camas, o solo cama doble
+- Hasta 3 huéspedes (el tercero en cama supletoria)
 - Baño privado con ducha efecto lluvia
 - Aire acondicionado, Smart TV con canales por cable
 - Minirrefrigerador, té y café, escritorio, caja fuerte en la habitación
@@ -128,21 +166,22 @@ Situada junto al exuberante paisaje costero de Rumassala, con vistas a la vegeta
 
 ![Sillones junto a las puertas de cristal que se abren al jardín privado](https://agnushotels.com/images/rooms/deluxe-garden-access-1-1600.webp)
 
-![Camas individuales en la Habitación Deluxe Acceso al Jardín](https://agnushotels.com/images/rooms/deluxe-garden-access-2-1600.webp)
+![Dos camas en la Habitación Deluxe con acceso al jardín](https://agnushotels.com/images/rooms/deluxe-garden-access-2-1600.webp)
 
-![Habitación Deluxe Acceso al Jardín con vistas al jardín](https://agnushotels.com/images/rooms/deluxe-garden-access-3-1600.webp)
+![Habitación Deluxe con acceso al jardín, con vista al jardín](https://agnushotels.com/images/rooms/deluxe-garden-access-3-1600.webp)
 
-![Terraza privada frente a la Habitación Deluxe Acceso al Jardín](https://agnushotels.com/images/rooms/deluxe-garden-access-4-1600.webp)
+![Terraza privada frente a la Habitación Deluxe con acceso al jardín](https://agnushotels.com/images/rooms/deluxe-garden-access-4-1600.webp)
 
-![Sillones y camas en la Habitación Deluxe Acceso al Jardín](https://agnushotels.com/images/rooms/deluxe-garden-access-5-1600.webp)
+![Sillones y camas en la Habitación Deluxe con acceso al jardín](https://agnushotels.com/images/rooms/deluxe-garden-access-5-1600.webp)
 
 Jardín privado
 
-## Habitación Deluxe Acceso al Jardín
+## Habitación Deluxe con acceso al jardín (planta baja)
 
 Estas habitaciones en planta baja se abren directamente a un jardín privado reservado para los huéspedes de esta categoría. Instálese en su propio espacio al aire libre, relájese en las tumbonas y disfrute de un apacible refugio ajardinado en Rumassala.
 
 - Acceso directo a un jardín privado con tumbonas
+- Hasta 3 huéspedes (el tercero en cama supletoria)
 - Baño privado con ducha efecto lluvia
 - Aire acondicionado, Smart TV con canales por cable
 - Minirrefrigerador, té y café, escritorio, caja fuerte en la habitación
@@ -156,13 +195,14 @@ Estas habitaciones en planta baja se abren directamente a un jardín privado res
 
 ## Comparar habitaciones
 
-| Habitación | Vista | Espacio exterior | Carga inalámbrica |
-|---|---|---|---|
-| [Habitación Doble Panorámica con vista a la bahía de Galle](https://agnushotels.com/es/rooms/#panoramic-double) | Vista a la bahía de Galle | Veranda y balcón privados | Sí |
-| [Habitación Deluxe con dos camas y vista al océano](https://agnushotels.com/es/rooms/#deluxe-twin) | Vista al océano | Veranda y balcón privados | No |
-| [Habitación Deluxe Vista al Océano con vista parcial al mar](https://agnushotels.com/es/rooms/#deluxe-oceanview) | Vista parcial al mar | Veranda y balcón privados | Sí |
-| [Habitación Deluxe Vista al Jardín](https://agnushotels.com/es/rooms/#deluxe-garden-view) | Vista al jardín | Veranda y balcón privados | Sí |
-| [Habitación Deluxe Acceso al Jardín](https://agnushotels.com/es/rooms/#deluxe-garden-access) | Jardín privado | Jardín privado con tumbonas | Sí |
+| Habitación | Vista | Camas | Huéspedes | Espacio exterior | Carga inalámbrica |
+|---|---|---|---|---|---|
+| [Habitación Doble Deluxe Panorámica con vista al mar](https://agnushotels.com/es/rooms/#panoramic-double) | Vista a la bahía de Galle | Cama doble | 2 | Veranda y balcón privados | Sí |
+| [Habitación Deluxe Doble o con dos camas con vista al océano](https://agnushotels.com/es/rooms/#deluxe-twin) | Vista al océano | Cama doble o dos camas | 3 | Veranda y balcón privados | No |
+| [Habitación Doble Deluxe con vista al océano](https://agnushotels.com/es/rooms/#deluxe-ocean-double) | Vista al océano | Cama doble | 3 | Veranda y balcón privados | No |
+| [Habitación Doble Deluxe con vista parcial al mar](https://agnushotels.com/es/rooms/#deluxe-oceanview) | Vista parcial al mar | Cama doble | 2 | Veranda y balcón privados | Sí |
+| [Habitación Deluxe con vista al jardín](https://agnushotels.com/es/rooms/#deluxe-garden-view) | Vista al jardín | Cama doble o dos camas, o solo cama doble | 3 | Veranda y balcón privados | Sí |
+| [Habitación Deluxe con acceso al jardín (planta baja)](https://agnushotels.com/es/rooms/#deluxe-garden-access) | Jardín privado | Consúltenos | 3 | Jardín privado con tumbonas | Sí |
 
 ## Política de cancelación
 
@@ -196,11 +236,11 @@ Hasta 5 años: se alojan gratis en la habitación de sus padres; la cama supleto
 
 ### ¿Qué categorías de habitación hay disponibles?
 
-Cinco: Habitación Doble Panorámica con vista a la bahía de Galle, Habitación Deluxe con dos camas y vista al océano, Habitación Deluxe Vista al Océano con vista parcial al mar, Habitación Deluxe Vista al Jardín y Habitación Deluxe Acceso al Jardín.
+Siete, con los mismos nombres (en inglés) que en nuestro motor de reservas: Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ### ¿Todas las habitaciones tienen vista completa al océano?
 
-No. Las habitaciones Doble Panorámica y Deluxe con dos camas tienen vistas al océano sin obstáculos. La habitación Deluxe Vista al Océano también mira al océano, aunque algunos obstáculos bloquean parcialmente la vista. Las habitaciones Vista al Jardín dan al paisaje tropical y las habitaciones Acceso al Jardín se abren a un jardín privado.
+No. La Habitación Doble Deluxe Panorámica y las habitaciones Deluxe Doble o con dos camas y Doble Deluxe con vista al océano tienen vistas despejadas al océano. La Habitación Doble Deluxe con vista parcial al mar también mira al océano, aunque algunos obstáculos tapan parte de la vista. Las habitaciones con vista al jardín dan al paisaje tropical y las de acceso al jardín se abren a un jardín privado.
 
 ### ¿Sirven bufé?
 
