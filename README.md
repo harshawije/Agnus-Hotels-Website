@@ -20,6 +20,15 @@ Every page is also published at `/fr/`, `/de/`, `/es/`, `/ru/` and `/zh/` (for e
 - The booking buttons and widget open Cloudbeds in the same language. Cloudbeds' Chinese booking page uses Traditional characters.
 - Each page tells Google about its other language versions (`hreflang`), and all languages are listed in `sitemap.xml`. The English addresses are unchanged.
 
+## Versions for AI assistants (Markdown and llms.txt)
+
+AI assistants and other tools read plain text more reliably than web pages, so the site also publishes:
+
+- A Markdown copy of every public page in every language, at the page's address plus `index.md` (for example `/rooms/index.md` and `/fr/rooms/index.md`). Each HTML page points to its copy with `<link rel="alternate" type="text/markdown">`.
+- `/llms.txt`, a short guide to the hotel with a link to each page's Markdown copy (format from llmstxt.org), and `/llms-full.txt`, all the English pages in one file.
+
+`build.py` makes the Markdown from each finished page in the same build, so it always says exactly what the page says; there is nothing to update by hand. The header menu, scripts and decoration are left out; photo descriptions, links, the footer contact details and the Cloudbeds booking link are kept. `public/_headers` serves them as `text/markdown` and `text/plain`.
+
 ## Publish on Cloudflare Pages (free)
 
 The Cloudflare Pages project is connected to this repository:
