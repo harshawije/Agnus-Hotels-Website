@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# A plain-text guide to this site for AI assistants: https://agnushotels.com/llms.txt
 Sitemap: https://agnushotels.com/sitemap.xml

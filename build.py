@@ -292,7 +292,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{canonical}">
-{hreflang_links(path)}
+{hreflang_links(path)}{md_link(path)}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agnus Unawatuna">
 <meta property="og:title" content="{e(title)}">
@@ -337,7 +337,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
       <a href="tel:{PHONE_MOBILE[1]}">M {PHONE_MOBILE[0]}</a>
       <a href="{WA}">WhatsApp</a>
     </div>
-    <div class="foot__col">
+    <div class="foot__col foot__col--explore">
       <p class="eyebrow">Explore</p>
       {flinks}
     </div>
@@ -352,6 +352,11 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 </body>
 </html>
 """
+
+
+def md_link(path):
+    """Points AI assistants and other tools to the Markdown copy of a page (made by build_markdown)."""
+    return f'\n<link rel="alternate" type="text/markdown" href="{path}index.md">' if path in PUBLIC_PAGES else ""
 
 
 def write(path, content):
@@ -1201,14 +1206,18 @@ def build_404():
     (OUT / "404.html").write_text(html_, encoding="utf-8")
 
 
+# The public pages: listed in the sitemap, and each also published as Markdown (see "Markdown copies" below).
+PUBLIC_PAGES = ["/", "/rooms/", "/book-your-stay/", "/restaurant/", "/lounge/", "/things-to-do/", "/beaches-near-agnus-unawatuna/",
+                "/gallery/", "/our-story/", "/sustainability/", "/events/", "/faq/", "/contact/", "/terms-and-conditions/"]
+
+
 def build_meta():
-    paths = ["/", "/rooms/", "/book-your-stay/", "/restaurant/", "/lounge/", "/things-to-do/", "/beaches-near-agnus-unawatuna/",
-             "/gallery/", "/our-story/", "/sustainability/", "/events/", "/faq/", "/contact/", "/terms-and-conditions/"]
+    paths = PUBLIC_PAGES
     # English pages first, then the same pages in each other language (/fr/rooms/ …).
     urls = "".join(f"<url><loc>{SITE}{lang_url(p, lang)}</loc><lastmod>{TODAY}</lastmod></url>"
                    for lang in ["en", *LANGS] for p in paths)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\n# A plain-text guide to this site for AI assistants: {SITE}/llms.txt\nSitemap: {SITE}/sitemap.xml\n")
     # Old Squarespace addresses -> new pages (Cloudflare Pages and Netlify read this file).
     (OUT / "_redirects").write_text("""/home  /  301
 /wifi  /internet/  301
@@ -1228,6 +1237,12 @@ def build_meta():
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
 """)
 
 
@@ -1430,6 +1445,7 @@ def localize(src, lang, path, T, missing):
     out = re.sub(r"<[a-zA-Z][^>]*>", lambda m: m.group(0) if "hreflang=" in m.group(0) else
                  re.sub(r'(href|action)="([^"]*)"', lambda a: f'{a.group(1)}="{page_url(a.group(2))}"', m.group(0)), out)
     out = out.replace('<html lang="en-GB">', f'<html lang="{code}">', 1)
+    out = out.replace(f'type="text/markdown" href="{path}', f'type="text/markdown" href="/{lang}{path}', 1)
     out = re.sub(r'(property="og:url" content=")([^"]*)"', lambda m: f'{m.group(1)}{page_url(m.group(2))}"', out, count=1)
     out = out.replace(BOOK, BOOK.replace("/en/", f"/{cloudbeds}/")).replace(WIDGET, f"{WIDGET}&amp;lang={cloudbeds}")
     out = re.sub(r'<details class="lang".*?</details>', lambda m: lang_switch(path, lang), out, count=1, flags=re.S)
@@ -1448,10 +1464,229 @@ def build_languages():
         for path, src in PAGES.items():
             target = OUT / lang / "404.html" if path == "/404.html" else OUT / lang / path.strip("/") / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(localize(src, lang, path, T, missing), encoding="utf-8")
+            out = localize(src, lang, path, T, missing)
+            target.write_text(out, encoding="utf-8")
+            if path in PUBLIC_PAGES:
+                (target.parent / "index.md").write_text(to_markdown(out, lang_url(path, lang)), encoding="utf-8")
         if missing:
             print(f"{lang}: {len(missing)} texts not translated yet (shown in English). "
                   f"Run python3 build.py --update-translations, then fill in the empty ones in content/i18n/{lang}.json")
+
+
+# ---------------------------------------------------------------- Markdown copies for AI assistants
+# Every public page is also published as plain Markdown at <page>/index.md (for example /rooms/index.md and
+# /fr/rooms/index.md), plus /llms.txt (a short guide to the site) and /llms-full.txt (all English pages in one file).
+# The Markdown is made from each finished page in the same build, so it always says exactly what the page says:
+# the header menu, scripts and decoration are left out; photo descriptions are kept.
+_MD_SKIP = {"script", "style", "svg", "iframe", "button", "input", "label", "select", "nav", "template", "head", "header"}
+_MD_BLOCK = {"section", "div", "article", "figure", "details", "ul", "ol", "dl", "table", "form", "address", "noscript",
+             "main", "footer", "body", "html", "blockquote", "thead", "tbody", "tr"}
+
+
+def _attr(tag, name):
+    m = re.search(rf'\s{name}="([^"]*)"', tag)
+    return html.unescape(m.group(1)) if m else None
+
+
+def _md_url(u, path):
+    if u.startswith("#"):
+        return SITE + path + u
+    return SITE + u if u.startswith("/") else u
+
+
+def _md_inline(n, path):
+    """Text of a heading, paragraph, list item … with links and bold kept."""
+    parts = []
+    for k in n.kids:
+        if isinstance(k, str):
+            parts.append("" if k.startswith("<") else re.sub(r"\s+", " ", html.unescape(k)))
+            continue
+        if k.tag in _MD_SKIP or k.tag == "img" or _attr(k.open, "hidden") is not None:
+            continue
+        inner = _md_inline(k, path)
+        if k.tag == "br":
+            parts.append("\n")
+        elif k.tag == "a" and inner.strip():
+            parts.append(f"[{inner.strip()}]({_md_url(_attr(k.open, 'href') or '', path)})")
+        elif k.tag in ("strong", "b") and inner.strip():
+            parts.append(f"**{inner.strip()}**")
+            parts.append(" ")  # the page shows these on their own line or with a gap
+        elif k.tag in ("i", "em") and inner.strip():
+            parts.append(f"*{inner.strip()}*")
+        else:
+            parts.append(inner)
+    out = "".join(parts)
+    out = re.sub(r"\*\* ([.,;:!?)])", r"**\1", out)
+    return re.sub(r"[ \t]*\n[ \t]*", "\n", re.sub(r"[ \t]+", " ", out))
+
+
+def _md_blocks(n, path, out, list_mark=None):
+    kids = n.kids
+    if n.tag == "section" and "hero" in (_attr(n.open, "class") or ""):  # the hero photo after its heading
+        kids = [k for k in kids if isinstance(k, str) or k.tag != "img"] + [k for k in kids if not isinstance(k, str) and k.tag == "img"]
+    run = []
+    def flush():
+        t = "".join(run).strip()
+        run.clear()
+        if t:
+            out.append(t)
+    for i, k in enumerate(kids):
+        if isinstance(k, str):
+            if not k.startswith("<"):
+                run.append(re.sub(r"\s+", " ", html.unescape(k)))
+            continue
+        cls = _attr(k.open, "class") or ""
+        if (k.tag in _MD_SKIP or _attr(k.open, "hidden") is not None or _attr(k.open, "aria-hidden") == "true"
+                or any(c in cls.split() for c in ("crumbs", "foot__col--explore", "gallery-nav", "scroller__btns"))):
+            continue
+        if k.tag == "img":
+            flush()
+            alt = _attr(k.open, "alt")
+            src = _attr(k.open, "src") or ""
+            if alt and not src.endswith("logo-white.png"):
+                out.append(f"![{alt}]({_md_url(src, path)})")
+            continue
+        if k.tag in ("h1", "h2", "h3", "h4"):
+            flush()
+            out.append("#" * int(k.tag[1]) + " " + _md_inline(k, path).strip())
+        elif k.tag == "summary":
+            flush()
+            out.append("### " + _md_inline(k, path).strip())
+        elif k.tag in ("p", "dd", "figcaption"):
+            flush()
+            t = _md_inline(k, path).strip().replace("\n", "  \n")
+            if t:
+                out.append(t)
+            _md_imgs(k, path, out)
+        elif k.tag == "dt":
+            flush()
+            out.append(f"**{_md_inline(k, path).strip()}**")
+        elif k.tag == "li":
+            flush()
+            mark = list_mark or "-"
+            out.append(f"{mark} " + _md_inline(k, path).strip().replace("\n", " "))
+        elif k.tag == "address":
+            flush()
+            out.append(_md_inline(k, path).strip().replace("\n", "  \n"))
+        elif k.tag == "table":
+            flush()
+            rows = [[_md_inline(c, path).strip().replace("|", "\\|") for c in r.kids if not isinstance(c, str) and c.tag in ("th", "td")]
+                    for r in _md_find(k, "tr")]
+            if rows:
+                out.append("\n".join(["| " + " | ".join(rows[0]) + " |", "|" + "---|" * len(rows[0])]
+                                     + ["| " + " | ".join(r) + " |" for r in rows[1:]]))
+        elif k.tag == "form":
+            flush()
+            action, label = _attr(k.open, "action"), " ".join(_md_inline(b, path).strip() for b in _md_find(k, "button"))
+            if action and label:
+                out.append(f"[{label}]({_md_url(action, path)})")
+        elif k.tag == "a":  # a link standing on its own (a button or an arrow link)
+            flush()
+            t = _md_inline(k, path).strip()
+            if t:
+                out.append(f"[{t}]({_md_url(_attr(k.open, 'href') or '', path)})")
+            _md_imgs(k, path, out)
+        elif k.tag in _MD_BLOCK:
+            flush()
+            if k.tag == "noscript":  # what the page shows when JavaScript is off (the booking link)
+                _md_blocks(_tree("".join(map(_ser, k.kids))), path, out)
+            else:
+                _md_blocks(k, path, out, "1." if k.tag == "ol" else ("-" if k.tag == "ul" else list_mark))
+        else:
+            run.append(_md_inline(_wrap(k), path))
+    flush()
+
+
+def _wrap(k):
+    w = _Node(None)
+    w.kids = [k]
+    return w
+
+
+def _md_find(n, tag):
+    for k in n.kids:
+        if not isinstance(k, str):
+            if k.tag == tag:
+                yield k
+            yield from _md_find(k, tag)
+
+
+def _md_imgs(n, path, out):
+    for im in _md_find(n, "img"):
+        alt = _attr(im.open, "alt")
+        if alt:
+            out.append(f"![{alt}]({_md_url(_attr(im.open, 'src') or '', path)})")
+
+
+def to_markdown(src, path):
+    """Markdown copy of one finished page: its main content, then the contact details from the footer."""
+    root = _tree(src)
+    main = next(_md_find(root, "main"))
+    foot = next(_md_find(root, "footer"))
+    out = []
+    _md_blocks(main, path, out)
+    out.append("---")
+    _md_blocks(foot, path, out)
+    canonical = re.search(r'<link rel="canonical" href="([^"]*)"', src)
+    lang = re.search(r'<html lang="([^"]*)"', src).group(1)
+    url = SITE + path
+    head = f"<!-- {url} (language: {lang}). Markdown copy of this page on agnushotels.com. -->"
+    text = out[0]
+    for prev, b in zip(out, out[1:]):  # list items one per line, other blocks a blank line apart
+        is_item = lambda t: re.match(r"(-|1\.) ", t)
+        text += ("\n" if is_item(prev) and is_item(b) else "\n\n") + b
+    return head + "\n\n" + text + "\n"
+
+
+def _meta_description(src):
+    return html.unescape(re.search(r'<meta name="description" content="([^"]*)"', src).group(1))
+
+
+def _title(src):
+    return html.unescape(re.search(r"<title>(.*?)</title>", src).group(1))
+
+
+def build_markdown():
+    """English Markdown copies, /llms.txt and /llms-full.txt (the other languages are done in build_languages)."""
+    md = {}
+    for path in PUBLIC_PAGES:
+        md[path] = to_markdown(PAGES[path], path)
+        (OUT / path.strip("/") / "index.md").write_text(md[path], encoding="utf-8")
+    home = PAGES["/"]
+    pages = "\n".join(f"- [{_title(PAGES[p]).split(' | ')[0]}]({SITE}{p}index.md): {_meta_description(PAGES[p])}"
+                      for p in PUBLIC_PAGES)
+    langs = "\n".join(f"- [{name}]({SITE}/{k}/index.md)" for k, (code, name, _) in LANGS.items())
+    room_names = "; ".join(r["name"] for r in ROOMS)
+    llms = f"""# Agnus Unawatuna
+
+> {_meta_description(home)}
+
+Agnus Unawatuna is a 15-room boutique hotel on Rumassala, between Unawatuna and Galle in southern Sri Lanka, run by Agnus Hotels (Private) Limited. Rooms: {room_names}. The Main Restaurant is on the second floor (entrance level); Bonavista Lounge and the infinity pool are on the rooftop. Jungle Beach is about a 10-minute walk, with a free tuk-tuk shuttle. Address: {", ".join(ADDRESS_LINES)}. Reservations: {EMAIL}, {PHONE_HOTEL[0]}, mobile and WhatsApp {PHONE_MOBILE[0]}.
+
+Each page below is a Markdown copy of the page on {SITE.split("//")[1]}, with the same content.
+
+## Pages
+
+{pages}
+
+## Other languages
+
+The same pages are published in these languages (add the page's address after the language, e.g. {SITE}/fr/rooms/index.md):
+
+{langs}
+
+## Booking
+
+- [Book direct on Cloudbeds]({BOOK}): live rates and availability for every room
+- [Book your stay]({SITE}/book-your-stay/index.md): booking options, WhatsApp and email
+
+## Optional
+
+- [Everything in one file]({SITE}/llms-full.txt): all the English pages above, joined
+"""
+    (OUT / "llms.txt").write_text(llms, encoding="utf-8")
+    full = "\n\n".join(md[p] for p in PUBLIC_PAGES)
+    (OUT / "llms-full.txt").write_text(f"# Agnus Unawatuna: all pages\n\n> {_meta_description(home)}\n\n{full}", encoding="utf-8")
 
 
 def update_translations():
@@ -1477,4 +1712,5 @@ if __name__ == "__main__":
     if "--update-translations" in sys.argv:
         update_translations()
     build_languages()
+    build_markdown()
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)
