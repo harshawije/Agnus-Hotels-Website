@@ -1,6 +1,12 @@
 /* Agnus Unawatuna — website styles
    Brand: Agnus Brand & Document Style Guide v1.0 (Ink, Terracotta, Cloud; Poppins + Inter).
-   Design B "Sunset Rooftop": dark Ink pages, photography first, Terracotta accent. */
+   Design B "Sunset Rooftop": dark Ink pages, photography first, Terracotta accent.
+
+   This file is hand-written: build.py does not create it. Pages load it as site.css?v=…,
+   and running `python3 build.py` after any change here updates that ?v= number so
+   visitors get the new version at once. */
+
+/* Brand colours, fonts and spacing. Change a colour here and it changes everywhere. */
 :root{
   --ink:#1B1F27;--ink-2:#232833;--ink-3:#2C3240;
   --white:#FFFFFF;--cloud:#D5D6D8;--mute:#AEB1B6;--line:rgba(255,255,255,.14);
@@ -10,6 +16,8 @@
   --display:Poppins,'Helvetica Neue',Arial,sans-serif;
   --text:Inter,-apple-system,'Segoe UI',Arial,sans-serif;
 }
+
+/* Base: page background, text, links, headings */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--white);font:16px/1.6 var(--text);overflow-x:clip}
@@ -21,8 +29,10 @@ h1{font-size:clamp(38px,6vw,84px);line-height:1}
 h2{font-size:clamp(28px,3.4vw,46px);line-height:1.08}
 h3{font-size:clamp(20px,2vw,24px);line-height:1.2}
 p{margin:0}
+/* "Skip to content" link for keyboard and screen-reader users (hidden until focused) */
 .skip{position:absolute;left:-999px;top:8px;background:var(--white);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
+/* Shared text styles: small orange label above headings, intro paragraphs, page width, page bands */
 .eyebrow{font:700 13px/1.4 var(--text);letter-spacing:.25em;text-transform:uppercase;color:var(--terra-text)}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--cloud);max-width:640px}
 .wrap{max-width:var(--max);margin:0 auto}
@@ -32,6 +42,7 @@ p{margin:0}
 .band__head > div{display:grid;gap:12px;max-width:760px}
 .rule{width:64px;height:2px;background:var(--terra);border:0;margin:0}
 .muted{color:var(--mute)}
+/* Buttons: .btn is the orange button, .btn--ghost the outlined one */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;background:var(--terra);color:var(--terra-ink)!important;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:16px;font-family:var(--text)}
 .btn:hover{background:#CF7848}
 .btn--ghost{background:transparent;border:1px solid rgba(255,255,255,.45);color:var(--white)!important;font-weight:600}
@@ -83,6 +94,7 @@ p{margin:0}
 .hero__in{padding:0 var(--pad) clamp(36px,5vw,64px);display:grid;gap:20px;max-width:1600px;width:100%;margin:0 auto}
 .hero__in .lead{color:var(--cloud)}
 @media (max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(27,31,39,.3) 0%,rgba(27,31,39,.55) 30%,rgba(27,31,39,.95) 100%)}.hero__in .eyebrow{color:var(--terra-text);text-shadow:0 1px 8px rgba(0,0,0,.6)}}
+/* "Home / Page" breadcrumb and the room-type pills under the rooms hero */
 .crumbs{font-size:14px;color:var(--cloud)}.crumbs a{color:var(--cloud)}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pill{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:var(--white);text-decoration:none;font-size:14px}
@@ -203,6 +215,7 @@ details p{margin-top:12px;color:var(--cloud)}
 .sticky .btn{min-height:44px}
 @media(max-width:600px){.sticky span{display:none}.sticky > div{width:100%}.sticky .btn{flex:1}}
 
+/* Accessibility and printing */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.nav,.sticky,.quickbook{display:none}body{background:#fff;color:#000}}
 
@@ -225,10 +238,12 @@ details p{margin-top:12px;color:var(--cloud)}
 
 /* Guest Wi-Fi page */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Guest Wi-Fi page: shorter hero, two-column grid and grey panels */
 .wifi-hero{min-height:min(48vh,420px)}
 .wifi__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
 .panel{background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:clamp(20px,3vw,32px);display:grid;gap:14px}
 .panel h2{font-size:clamp(22px,2.2vw,28px)}
+/* Live weather panel (filled in by site.js) */
 .weather__now{display:flex;align-items:center;gap:18px}
 .weather__icon{font-size:56px;line-height:1}
 .weather__temp{font:600 clamp(44px,5vw,64px)/1 var(--text);margin:0;color:var(--white)}
@@ -238,6 +253,7 @@ details p{margin-top:12px;color:var(--cloud)}
 .weather__facts dd{margin:4px 0 0;font-weight:600;color:var(--white)}
 .weather__days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .weather__days li{display:grid;grid-template-columns:48px 32px 1fr auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+/* Ride-app cards (PickMe, Uber) and App Store / Google Play buttons */
 .apps{display:grid;gap:14px}
 .app-card{display:flex;gap:16px;align-items:flex-start;padding:16px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1)}
 .app-card__icon{flex:none;width:64px;height:64px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -250,9 +266,11 @@ details p{margin-top:12px;color:var(--cloud)}
 .store-btn small{display:block;font-size:10px;font-weight:500;letter-spacing:.02em;opacity:.85}
 .store-btn:hover,.store-btn:focus-visible{border-color:#fff;transform:translateY(-1px)}
 .store-btn.is-other{opacity:.7}
+/* Emergency numbers list */
 .sos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sos a{display:flex;gap:14px;align-items:baseline;min-height:44px;padding:8px 0;color:var(--white);text-decoration:none;border-top:1px solid rgba(255,255,255,.08)}
 .sos strong{font:700 24px var(--text);color:var(--terra-text);min-width:64px}
+/* Menu buttons (Restaurant & bar, In-room dining) on Food & Drinks and the Wi-Fi page */
 .menus-band{padding-block:28px 0}
 .menu-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
 .menu-link{display:flex;align-items:center;gap:16px;min-height:84px;padding:16px 20px;border-radius:var(--radius);background:var(--terra);color:var(--terra-ink);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s}

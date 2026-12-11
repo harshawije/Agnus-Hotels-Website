@@ -28,12 +28,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4d38c98753">
+<link rel="stylesheet" href="/assets/site.css?v=f358342314">
 
 
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
+<!-- Header: logo and main menu (menu links come from NAV in build.py) -->
 <header class="nav">
   <div class="nav__in">
     <a class="logo" href="/de/" aria-label="Agnus Unawatuna – Startseite"><img src="/images/logo-white.png" alt="Agnus-Logo" width="42" height="52"><span translate="no">AGNUS UNAWATUNA</span></a>
@@ -42,12 +43,15 @@
   </div>
 </header>
 <main id="main">
+<!-- Page content -->
+<!-- Hero -->
 <section class="hero hero--page wifi-hero">
   <img src="/images/gallery/18-1600.webp" srcset="/images/gallery/18-800.webp 800w, /images/gallery/18-1600.webp 1600w" sizes="100vw" width="1600" height="1068" alt="Infinity-Pool auf dem Dach des Agnus Unawatuna" loading="eager" fetchpriority="high" decoding="async">
   <div class="hero__in"><p class="eyebrow">Gäste-WLAN</p><h1>Willkommen im Agnus Unawatuna</h1>
   <p class="lead">Sie sind verbunden. Speisekarten, das heutige Wetter und Fahrdienste – alles an einem Ort.</p></div>
 </section>
 
+<!-- Menu buttons -->
 <section class="band band--tight menus-band" aria-labelledby="menus-h">
   <div class="wrap">
     <h2 id="menus-h" class="sr-only">Speisekarten</h2>
@@ -59,6 +63,7 @@
   </div>
 </section>
 
+<!-- Weather, ride apps and contact -->
 <section class="band wifi" aria-labelledby="wx-h">
   <div class="wrap wifi__grid">
     <article class="panel weather" data-weather data-wx-words="{&quot;Clear sky&quot;: &quot;Klarer Himmel&quot;, &quot;Mainly clear&quot;: &quot;Überwiegend klar&quot;, &quot;Partly cloudy&quot;: &quot;Teilweise bewölkt&quot;, &quot;Overcast&quot;: &quot;Bedeckt&quot;, &quot;Fog&quot;: &quot;Nebel&quot;, &quot;Light drizzle&quot;: &quot;Leichter Nieselregen&quot;, &quot;Drizzle&quot;: &quot;Nieselregen&quot;, &quot;Heavy drizzle&quot;: &quot;Starker Nieselregen&quot;, &quot;Light rain&quot;: &quot;Leichter Regen&quot;, &quot;Rain&quot;: &quot;Regen&quot;, &quot;Heavy rain&quot;: &quot;Starker Regen&quot;, &quot;Light showers&quot;: &quot;Leichte Schauer&quot;, &quot;Showers&quot;: &quot;Schauer&quot;, &quot;Heavy showers&quot;: &quot;Starke Schauer&quot;, &quot;Thunderstorms&quot;: &quot;Gewitter&quot;, &quot;Mixed weather&quot;: &quot;Wechselhaft&quot;, &quot;today&quot;: &quot;heute&quot;, &quot;rain&quot;: &quot;Regen&quot;, &quot;The forecast isn’t available right now. Please ask reception.&quot;: &quot;Die Vorhersage ist derzeit nicht verfügbar. Bitte fragen Sie an der Rezeption.&quot;}" aria-live="polite">
@@ -113,6 +118,7 @@
   </div>
 </section>
 
+<!-- Free tuk-tuk beach shuttle -->
 <section class="band band--alt" aria-labelledby="shuttle-h">
   <div class="wrap shuttle">
     <div class="shuttle__head">
@@ -132,6 +138,7 @@
     <p class="muted shuttle__note"><strong>Flughafentransfers</strong> sind nicht Teil des kostenlosen Shuttles, aber wir organisieren gegen Aufpreis gern einen Privatwagen vom und zum Flughafen. Senden Sie uns Ihre Flugdaten für ein Angebot.</p>
   </div>
 </section>
+<!-- During your stay -->
 <section class="band" aria-labelledby="stay-h">
   <div class="wrap">
     <h2 id="stay-h" style="margin-bottom:24px">Während Ihres Aufenthalts</h2>
@@ -144,6 +151,7 @@
   </div>
 </section>
 
+<!-- Emergency numbers and reviews -->
 <section class="band" aria-labelledby="sos-h">
   <div class="wrap wifi__grid">
     <article class="panel">
@@ -165,6 +173,7 @@
   </div>
 </section>
 </main>
+<!-- Footer: address, contact details, links and company details -->
 <footer class="foot">
   <div class="foot__in">
     <div class="foot__brand">
@@ -186,10 +195,11 @@
     <p class="foot__legal" translate="no">© 2026 Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · <a href="https://www.instagram.com/agnus.una/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/agnus.unawatuna/" rel="noopener">Facebook</a> · <a href="https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html" rel="noopener">Tripadvisor</a> · <a href="https://www.youtube.com/@agnus.unawatuna" rel="noopener">YouTube</a></p>
   </div>
 </footer>
+<!-- Booking bar fixed to the bottom of the screen -->
 <div class="sticky" role="region" aria-label="Schnellbuchung">
   <span>Direkt beim Agnus-Team buchen</span>
   <div><a class="btn btn--ghost" href="https://wa.me/94775200029">WhatsApp</a><a class="btn" href="/de/book-your-stay/">Jetzt buchen</a></div>
 </div>
-<script src="/assets/site.js?v=2bf05313ca" defer></script>
+<script src="/assets/site.js?v=de2c2e67af" defer></script>
 </body>
 </html>

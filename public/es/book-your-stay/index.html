@@ -28,12 +28,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4d38c98753">
+<link rel="stylesheet" href="/assets/site.css?v=f358342314">
 <link rel="preload" as="image" href="/images/gallery/21-1600.webp" imagesrcset="/images/gallery/21-800.webp 800w, /images/gallery/21-1600.webp 1600w" imagesizes="100vw">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://agnushotels.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Reserve su estancia", "item": "https://agnushotels.com/es/book-your-stay/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
+<!-- Header: logo and main menu (menu links come from NAV in build.py) -->
 <header class="nav">
   <div class="nav__in">
     <a class="logo" href="/es/" aria-label="Inicio de Agnus Unawatuna"><img src="/images/logo-white.png" alt="Logotipo de Agnus" width="42" height="52"><span translate="no">AGNUS UNAWATUNA</span></a>
@@ -42,11 +43,14 @@
   </div>
 </header>
 <main id="main">
+<!-- Page content -->
+<!-- Hero: main photo and page heading -->
 <section class="hero hero--page">
   <img src="/images/gallery/21-1600.webp" srcset="/images/gallery/21-800.webp 800w, /images/gallery/21-1600.webp 1600w" sizes="100vw" width="1600" height="1068" alt="Piscina infinita y palmera bajo un cielo azul" loading="eager" fetchpriority="high" decoding="async">
   <div class="hero__in"><p class="crumbs"><a href="/es/">Inicio</a> / Reserve su estancia</p><h1>Reserve directamente</h1><p class="lead">Disponibilidad y tarifas en tiempo real, con el equipo de Agnus a su disposición para todo lo que necesite.</p></div>
 </section>
-<section class="band" id="book" aria-labelledby="book-h"><div class="book">
+<section class="band" id="book" aria-labelledby="book-h"><!-- Booking panel: Cloudbeds live availability widget -->
+<div class="book">
   <div class="book__copy">
     <h2 id="book-h">Consultar disponibilidad</h2>
     <p class="lead">Elija sus fechas para ver las tarifas en tiempo real de todas las habitaciones en nuestro motor de reservas seguro.</p>
@@ -58,6 +62,7 @@
     <noscript><a class="btn" href="https://hotels.cloudbeds.com/es/reservation/nVLZPO">Consultar disponibilidad</a></noscript>
   </div>
 </div></section>
+<!-- Cancellation policy (POLICY in build.py) -->
 <section class="band band--alt policy" aria-labelledby="pol-h"><div class="wrap split" style="align-items:flex-start">
   <div class="stack"><h2 id="pol-h">Política de cancelación</h2><p class="muted">Condiciones completas en la página de <a href="/es/terms-and-conditions/">Términos y condiciones</a>.</p></div><dl>
   <dt>Impuestos</dt><dd>Nuestras tarifas incluyen todos los impuestos (IVA, SSCL y TDL) y el cargo por servicio del 10%.</dd>
@@ -68,6 +73,7 @@
   <dt>Niños</dt><dd>Hasta 5 años: se alojan gratis en la habitación de sus padres; la cama supletoria tiene cargo. Las comidas son gratuitas si se comparten con los padres, y se cobran si se piden por separado. De 6 a 11 años (hasta dos niños que compartan la habitación de sus padres): 50% de las tarifas de comidas, en las camas existentes.</dd>
 </dl>
 </div></section>
+<!-- Awards: Tripadvisor and Booking.com badges -->
 <section class="band awards" aria-labelledby="awards-h">
   <div class="wrap">
     <div class="band__head"><div><p class="eyebrow">Valorado por los huéspedes</p><h2 id="awards-h">Premiados, año tras año</h2>
@@ -85,10 +91,12 @@
     </div>
   </div>
 </section>
+<!-- Why book direct -->
 <section class="band band--alt"><div class="wrap stack" style="max-width:760px"><h2>¿Por qué reservar directamente?</h2>
 <ul class="dash"><li>Hable con el equipo de Agnus sobre la elección de habitación, traslados y peticiones</li><li>Motor de reservas seguro con tarifas en tiempo real</li><li>Las tarifas incluyen todos los impuestos y el cargo por servicio</li><li>Pago con tarjeta o transferencia bancaria</li></ul>
 <p class="muted">También puede encontrarnos en los principales sitios web de viajes.</p></div></section>
 </main>
+<!-- Footer: address, contact details, links and company details -->
 <footer class="foot">
   <div class="foot__in">
     <div class="foot__brand">
@@ -110,10 +118,11 @@
     <p class="foot__legal" translate="no">© 2026 Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · <a href="https://www.instagram.com/agnus.una/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/agnus.unawatuna/" rel="noopener">Facebook</a> · <a href="https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html" rel="noopener">Tripadvisor</a> · <a href="https://www.youtube.com/@agnus.unawatuna" rel="noopener">YouTube</a></p>
   </div>
 </footer>
+<!-- Booking bar fixed to the bottom of the screen -->
 <div class="sticky" role="region" aria-label="Reserva rápida">
   <span>Reserve directamente con el equipo de Agnus</span>
   <div><a class="btn btn--ghost" href="https://wa.me/94775200029">WhatsApp</a><a class="btn" href="/es/book-your-stay/">Reservar ahora</a></div>
 </div>
-<script src="/assets/site.js?v=2bf05313ca" defer></script>
+<script src="/assets/site.js?v=de2c2e67af" defer></script>
 </body>
 </html>

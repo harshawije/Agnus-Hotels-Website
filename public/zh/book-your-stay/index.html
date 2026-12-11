@@ -28,12 +28,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4d38c98753">
+<link rel="stylesheet" href="/assets/site.css?v=f358342314">
 <link rel="preload" as="image" href="/images/gallery/21-1600.webp" imagesrcset="/images/gallery/21-800.webp 800w, /images/gallery/21-1600.webp 1600w" imagesizes="100vw">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://agnushotels.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "预订住宿", "item": "https://agnushotels.com/zh/book-your-stay/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
+<!-- Header: logo and main menu (menu links come from NAV in build.py) -->
 <header class="nav">
   <div class="nav__in">
     <a class="logo" href="/zh/" aria-label="Agnus Unawatuna 首页"><img src="/images/logo-white.png" alt="Agnus 标志" width="42" height="52"><span translate="no">AGNUS UNAWATUNA</span></a>
@@ -42,11 +43,14 @@
   </div>
 </header>
 <main id="main">
+<!-- Page content -->
+<!-- Hero: main photo and page heading -->
 <section class="hero hero--page">
   <img src="/images/gallery/21-1600.webp" srcset="/images/gallery/21-800.webp 800w, /images/gallery/21-1600.webp 1600w" sizes="100vw" width="1600" height="1068" alt="蓝天下的无边泳池与棕榈树" loading="eager" fetchpriority="high" decoding="async">
   <div class="hero__in"><p class="crumbs"><a href="/zh/">首页</a> / 预订住宿</p><h1>官网直订</h1><p class="lead">实时空房与房价，Agnus 团队随时为您提供所需帮助。</p></div>
 </section>
-<section class="band" id="book" aria-labelledby="book-h"><div class="book">
+<section class="band" id="book" aria-labelledby="book-h"><!-- Booking panel: Cloudbeds live availability widget -->
+<div class="book">
   <div class="book__copy">
     <h2 id="book-h">查询空房</h2>
     <p class="lead">选择日期，即可在我们安全的预订系统中查看所有客房的实时房价。</p>
@@ -58,6 +62,7 @@
     <noscript><a class="btn" href="https://hotels.cloudbeds.com/zh/reservation/nVLZPO">查询空房</a></noscript>
   </div>
 </div></section>
+<!-- Cancellation policy (POLICY in build.py) -->
 <section class="band band--alt policy" aria-labelledby="pol-h"><div class="wrap split" style="align-items:flex-start">
   <div class="stack"><h2 id="pol-h">取消政策</h2><p class="muted">完整条款请参见<a href="/zh/terms-and-conditions/">条款与条件</a>页面。</p></div><dl>
   <dt>税费</dt><dd>我们的房价已包含所有税费（VAT、SSCL 和 TDL）及10%的服务费。</dd>
@@ -68,6 +73,7 @@
   <dt>儿童</dt><dd>5岁及以下：与父母同住免费，加床需收费；与父母分享餐食免费，单独点餐需收费。6至11岁（最多两名儿童与父母同住，使用现有床铺）：餐费按50%收取。</dd>
 </dl>
 </div></section>
+<!-- Awards: Tripadvisor and Booking.com badges -->
 <section class="band awards" aria-labelledby="awards-h">
   <div class="wrap">
     <div class="band__head"><div><p class="eyebrow">宾客好评</p><h2 id="awards-h">年年获奖，口碑之选</h2>
@@ -85,10 +91,12 @@
     </div>
   </div>
 </section>
+<!-- Why book direct -->
 <section class="band band--alt"><div class="wrap stack" style="max-width:760px"><h2>为何官网直订？</h2>
 <ul class="dash"><li>与 Agnus 团队直接沟通房型选择、接送和特殊要求</li><li>安全的预订系统，实时房价</li><li>房价已含所有税费和服务费</li><li>可刷卡或银行转账付款</li></ul>
 <p class="muted">您也可以在各大旅游网站上找到我们。</p></div></section>
 </main>
+<!-- Footer: address, contact details, links and company details -->
 <footer class="foot">
   <div class="foot__in">
     <div class="foot__brand">
@@ -110,10 +118,11 @@
     <p class="foot__legal" translate="no">© 2026 Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · <a href="https://www.instagram.com/agnus.una/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/agnus.unawatuna/" rel="noopener">Facebook</a> · <a href="https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html" rel="noopener">Tripadvisor</a> · <a href="https://www.youtube.com/@agnus.unawatuna" rel="noopener">YouTube</a></p>
   </div>
 </footer>
+<!-- Booking bar fixed to the bottom of the screen -->
 <div class="sticky" role="region" aria-label="快速预订">
   <span>直接向 Agnus 团队预订</span>
   <div><a class="btn btn--ghost" href="https://wa.me/94775200029">WhatsApp</a><a class="btn" href="/zh/book-your-stay/">立即预订</a></div>
 </div>
-<script src="/assets/site.js?v=2bf05313ca" defer></script>
+<script src="/assets/site.js?v=de2c2e67af" defer></script>
 </body>
 </html>

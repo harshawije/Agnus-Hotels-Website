@@ -28,12 +28,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4d38c98753">
+<link rel="stylesheet" href="/assets/site.css?v=f358342314">
 <link rel="preload" as="image" href="/images/gallery/21-1600.webp" imagesrcset="/images/gallery/21-800.webp 800w, /images/gallery/21-1600.webp 1600w" imagesizes="100vw">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://agnushotels.com/"}, {"@type": "ListItem", "position": 2, "name": "Book your stay", "item": "https://agnushotels.com/book-your-stay/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<!-- Header: logo and main menu (menu links come from NAV in build.py) -->
 <header class="nav">
   <div class="nav__in">
     <a class="logo" href="/" aria-label="Agnus Unawatuna home"><img src="/images/logo-white.png" alt="Agnus logo" width="42" height="52"><span translate="no">AGNUS UNAWATUNA</span></a>
@@ -42,11 +43,14 @@
   </div>
 </header>
 <main id="main">
+<!-- Page content -->
+<!-- Hero: main photo and page heading -->
 <section class="hero hero--page">
   <img src="/images/gallery/21-1600.webp" srcset="/images/gallery/21-800.webp 800w, /images/gallery/21-1600.webp 1600w" sizes="100vw" width="1600" height="1068" alt="Infinity pool and palm tree under a blue sky" loading="eager" fetchpriority="high" decoding="async">
   <div class="hero__in"><p class="crumbs"><a href="/">Home</a> / Book your stay</p><h1>Book direct</h1><p class="lead">Live availability and rates, with the Agnus team on hand for anything you need.</p></div>
 </section>
-<section class="band" id="book" aria-labelledby="book-h"><div class="book">
+<section class="band" id="book" aria-labelledby="book-h"><!-- Booking panel: Cloudbeds live availability widget -->
+<div class="book">
   <div class="book__copy">
     <h2 id="book-h">Check availability</h2>
     <p class="lead">Pick your dates to see live rates for every room in our secure booking engine.</p>
@@ -58,6 +62,7 @@
     <noscript><a class="btn" href="https://hotels.cloudbeds.com/en/reservation/nVLZPO">Check availability</a></noscript>
   </div>
 </div></section>
+<!-- Cancellation policy (POLICY in build.py) -->
 <section class="band band--alt policy" aria-labelledby="pol-h"><div class="wrap split" style="align-items:flex-start">
   <div class="stack"><h2 id="pol-h">Cancellation policy</h2><p class="muted">Full terms on the <a href="/terms-and-conditions/">Terms &amp; conditions</a> page.</p></div><dl>
   <dt>Taxes</dt><dd>Our rates include all taxes (VAT, SSCL and TDL) and the 10% service charge.</dd>
@@ -68,6 +73,7 @@
   <dt>Children</dt><dd>5 and under: stay free in their parents’ room; an extra bed is charged. Meals are free when shared with parents, and charged if ordered separately. Ages 6–11 (up to two children sharing their parents’ room): 50% of meal rates, on existing bedding.</dd>
 </dl>
 </div></section>
+<!-- Awards: Tripadvisor and Booking.com badges -->
 <section class="band awards" aria-labelledby="awards-h">
   <div class="wrap">
     <div class="band__head"><div><p class="eyebrow">Guest-rated</p><h2 id="awards-h">Award-winning, year after year</h2>
@@ -85,10 +91,12 @@
     </div>
   </div>
 </section>
+<!-- Why book direct -->
 <section class="band band--alt"><div class="wrap stack" style="max-width:760px"><h2>Why book direct?</h2>
 <ul class="dash"><li>Talk to the Agnus team about room choice, transfers and requests</li><li>Secure booking engine with live rates</li><li>Rates include all taxes and service charge</li><li>Pay by card or bank transfer</li></ul>
 <p class="muted">You can also find us on the major travel websites.</p></div></section>
 </main>
+<!-- Footer: address, contact details, links and company details -->
 <footer class="foot">
   <div class="foot__in">
     <div class="foot__brand">
@@ -110,10 +118,11 @@
     <p class="foot__legal" translate="no">© 2026 Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · <a href="https://www.instagram.com/agnus.una/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/agnus.unawatuna/" rel="noopener">Facebook</a> · <a href="https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html" rel="noopener">Tripadvisor</a> · <a href="https://www.youtube.com/@agnus.unawatuna" rel="noopener">YouTube</a></p>
   </div>
 </footer>
+<!-- Booking bar fixed to the bottom of the screen -->
 <div class="sticky" role="region" aria-label="Quick booking">
   <span>Book direct with the Agnus team</span>
   <div><a class="btn btn--ghost" href="https://wa.me/94775200029">WhatsApp</a><a class="btn" href="/book-your-stay/">Book now</a></div>
 </div>
-<script src="/assets/site.js?v=2bf05313ca" defer></script>
+<script src="/assets/site.js?v=de2c2e67af" defer></script>
 </body>
 </html>
