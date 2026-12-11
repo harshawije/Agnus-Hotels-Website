@@ -24,6 +24,10 @@ WHERE TO CHANGE THINGS (search this file for the name in capitals or the functio
   Beach shuttle ................ shuttle_section()
   Ride apps on the Wi-Fi page .. APPS
   Terms & conditions ........... content/terms.json
+  Translations (fr de es ru zh)  content/i18n/<language>.json; after changing English text run
+                                 python3 build.py --update-translations (see "other languages" below)
+  Instagram feed (Gallery) ..... INSTAGRAM_FEED (managed at behold.so)
+  YouTube videos ............... VIDEOS
   Text of one page ............. that page's build_...() function, e.g. build_home(), build_restaurant()
   Page title / Google snippet .. the last lines of that page's build_...() function
   Colours and layout ........... public/assets/site.css (hand-written)
@@ -35,6 +39,8 @@ import hashlib
 import html
 import json
 import os
+import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -83,11 +89,26 @@ PHONE_HOTEL = ("+94 91 222 8822", "+94912228822")
 PHONE_MOBILE = ("+94 77 520 0029", "+94775200029")
 EMAIL = "reservations@agnushotels.com"
 ADDRESS_LINES = ["Bonavista Road, Rumassala", "Unawatuna 80600, Sri Lanka"]
+# Behold.so feed of the hotel's latest Instagram posts, shown on the Gallery page.
+# Managed at behold.so (signed in with the agnus.una Instagram account).
+INSTAGRAM_FEED = "https://feeds.behold.so/tOwbcXL4cawLsm29TAfz"
+
 # Social links in the footer. The Tripadvisor link is also used by the awards section.
 SOCIAL = {
     "Instagram": "https://www.instagram.com/agnus.una/",
     "Facebook": "https://www.facebook.com/agnus.unawatuna/",
     "Tripadvisor": "https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html",
+    "YouTube": "https://www.youtube.com/@agnus.unawatuna",
+}
+
+# The hotel's YouTube videos, shown with video() below. "id" is the part after watch?v= in the YouTube address.
+VIDEOS = {
+    "tour": {"id": "d7ovp9CUCbA", "title": "Agnus Unawatuna", "date": "2024-10-26",
+             "label": "Play the video tour of Agnus Unawatuna",
+             "caption": "A short tour of the hotel: the garden view rooms, the gardens, the pool and the shared spaces."},
+    "rooftop": {"id": "-qepbtK2GEA", "title": "Agnus Unawatuna - Rooftop", "date": "2024-10-26",
+                "label": "Play the video of the rooftop at Agnus Unawatuna",
+                "caption": "The rooftop at Agnus Unawatuna: Bonavista Lounge and the infinity pool above Galle Bay."},
 }
 
 # Main menu at the top of every page: (address, label). The "Book direct" button is added in page().
@@ -136,6 +157,33 @@ def img(name, alt, sizes="100vw", eager=False, cls="", style=""):
     return "<img " + " ".join(attrs) + ">"
 
 
+def video(key):
+    """A YouTube video that loads only when the visitor presses play (site.js swaps in the player).
+    Until then it is just the poster picture, so the page stays fast. Without JavaScript it opens YouTube."""
+    v = VIDEOS[key]
+    vid, watch = v["id"], f"https://www.youtube.com/watch?v={v['id']}"
+    return f"""<figure class="video">
+  <a class="video__poster" href="{watch}" data-yt="{vid}" aria-label="{e(v['label'])}" target="_blank" rel="noopener">
+    <img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/{vid}/hqdefault.jpg 480w, https://i.ytimg.com/vi/{vid}/maxresdefault.jpg 1280w" sizes="(max-width:1000px) 100vw, 1000px" width="1280" height="720" alt="" loading="lazy" decoding="async">
+    <span class="video__btn" aria-hidden="true"></span>
+  </a>
+  <figcaption>{e(v['caption'])} <a href="{watch}" rel="noopener" target="_blank">Watch on YouTube</a></figcaption>
+</figure>"""
+
+
+def video_ld(key):
+    """Search-engine details for a video (schema.org VideoObject)."""
+    v = VIDEOS[key]
+    return {
+        "@context": "https://schema.org", "@type": "VideoObject",
+        "name": v["title"], "description": v["caption"],
+        "thumbnailUrl": [f"https://i.ytimg.com/vi/{v['id']}/maxresdefault.jpg"],
+        "uploadDate": v["date"],
+        "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
+        "contentUrl": f"https://www.youtube.com/watch?v={v['id']}",
+    }
+
+
 def jsonld(obj):
     """Data for Google (JSON-LD) in a <script> tag. Not visible on the page."""
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
@@ -150,7 +198,7 @@ def hotel_ld():
         "@id": SITE + "/#hotel",
         "name": "Agnus Unawatuna",
         "url": SITE + "/",
-        "description": "Boutique 10-room sea-view hotel on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
+        "description": "Boutique 15-room sea-view hotel on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
         "telephone": PHONE_HOTEL[1],
         "email": EMAIL,
         "image": [SITE + "/images/hero/aerial-sunset-1600.webp", SITE + "/images/gallery/18-1600.webp"],
@@ -163,7 +211,7 @@ def hotel_ld():
             "postalCode": "80600",
             "addressCountry": "LK",
         },
-        "numberOfRooms": 10,
+        "numberOfRooms": 15,
         "checkinTime": "14:00",
         "checkoutTime": "12:00",
         "petsAllowed": False,
@@ -219,7 +267,7 @@ def widget_panel(title="Check live availability", text=""):
     <p class="lead">{text or "Pick your dates to see live rates for every room in our secure booking engine."}</p>
     <p class="muted">Prefer to talk? <a href="{WA}">WhatsApp {PHONE_MOBILE[0]}</a> or <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
-  <div class="book__widget">
+  <div class="book__widget" data-label="Check availability">
     <!-- Cloudbeds booking widget: it draws the form exactly where this script tag sits. -->
     <script src="{WIDGET}"></script>
     <noscript><a class="btn" href="{BOOK}">Check availability</a></noscript>
@@ -300,6 +348,7 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{canonical}">
+{hreflang_links(path)}{md_link(path)}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agnus Unawatuna">
 <meta property="og:title" content="{e(title)}">
@@ -323,9 +372,9 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 <!-- Header: logo and main menu (menu links come from NAV in build.py) -->
 <header class="nav">
   <div class="nav__in">
-    <a class="logo" href="/" aria-label="Agnus Unawatuna home"><img src="/images/logo-white.png" alt="Agnus logo" width="42" height="52"><span>AGNUS UNAWATUNA</span></a>
+    <a class="logo" href="/" aria-label="Agnus Unawatuna home"><img src="/images/logo-white.png" alt="Agnus logo" width="42" height="52"><span translate="no">AGNUS UNAWATUNA</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav class="nav__links" id="menu" aria-label="Main">{nav}<a class="btn" href="/book-your-stay/">Book direct</a></nav>
+    <nav class="nav__links" id="menu" aria-label="Main">{nav}<a class="btn" href="/book-your-stay/">Book direct</a>{lang_switch(path)}</nav>
   </div>
 </header>
 <main id="main">
@@ -347,11 +396,11 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
       <a href="tel:{PHONE_MOBILE[1]}">M {PHONE_MOBILE[0]}</a>
       <a href="{WA}">WhatsApp</a>
     </div>
-    <div class="foot__col">
+    <div class="foot__col foot__col--explore">
       <p class="eyebrow">Explore</p>
       {flinks}
     </div>
-    <p class="foot__legal">© {date.today().year} Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · {social}</p>
+    <p class="foot__legal" translate="no">© {date.today().year} Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · {social}</p>
   </div>
 </footer>
 <!-- Booking bar fixed to the bottom of the screen -->
@@ -365,8 +414,14 @@ def page(path, title, description, body, *, hero_img=None, ld=(), og_image=None)
 """
 
 
+def md_link(path):
+    """Points AI assistants and other tools to the Markdown copy of a page (made by build_markdown)."""
+    return f'\n<link rel="alternate" type="text/markdown" href="{path}index.md">' if path in PUBLIC_PAGES else ""
+
+
 def write(path, content):
     """Save a page into public/ ("/rooms/" becomes public/rooms/index.html)."""
+    PAGES[path] = content
     target = OUT / path.strip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
@@ -424,16 +479,16 @@ ROOMS = [
                "Balcony chairs overlooking the ocean at sunset",
                "Deluxe Twin Room with wall-mounted TV and sea view",
                "Bathroom with blue mosaic rainfall shower"]),
-    dict(id="deluxe-oceanview", short="Deluxe Oceanview", name="Deluxe Oceanview Room with Partial Sea View",
+    dict(id="deluxe-oceanview", short="Deluxe Ocean View", name="Deluxe Ocean View Room with Partial Sea View",
          view="Partial sea view", outdoor="Private verandah & balcony", wireless=True,
          space="Partial sea view, private verandah and balcony",
          best="a calm balance of sea and greenery",
          text="Partial sea views framed by Rumassala’s tropical greenery give this room a calm, naturally sheltered feel. Step onto the private verandah and balcony for fresh coastal air and glimpses of the ocean through the landscape.",
-         alts=["Deluxe Oceanview Room with a king bed and ocean artwork",
-               "Deluxe Oceanview Room with timber wardrobe and bedside lights",
-               "Bed and wardrobe in the Deluxe Oceanview Room",
-               "Deluxe Oceanview Room with desk and TV",
-               "Deluxe Oceanview Room in evening light"]),
+         alts=["Deluxe Ocean View Room with a king bed and ocean artwork",
+               "Deluxe Ocean View Room with timber wardrobe and bedside lights",
+               "Bed and wardrobe in the Deluxe Ocean View Room",
+               "Deluxe Ocean View Room with desk and TV",
+               "Deluxe Ocean View Room in evening light"]),
     dict(id="deluxe-garden-view", short="Garden View", name="Deluxe Garden View Room",
          view="Garden view", outdoor="Private verandah & balcony", wireless=True,
          space="Garden view, private verandah and balcony",
@@ -463,16 +518,16 @@ ROOMS = [
 # FAQS[...] in build_home() and build_rooms() still point at the right ones.
 # Policy answers here (cancellation, children, taxes) must match POLICY below and content/terms.json.
 FAQS = [
-    ("What kind of hotel is Agnus Unawatuna?", "An intimate 10-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
+    ("What kind of hotel is Agnus Unawatuna?", "An intimate 15-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
     ("Is Agnus Unawatuna a beachfront hotel?", "No. Agnus is a hillside sea-view hotel, not a beachfront property. Its elevated Rumassala setting gives panoramic ocean views while keeping you close to the beaches around Unawatuna."),
     ("How far are the beaches, and is there a shuttle?", "The nearest beach, Jungle Beach, is about a 10-minute walk. Our free tuk-tuk shuttle takes you to Jungle Beach and picks you up again, and gives you a free one-way drop-off at Unawatuna Beach."),
     ("Do you offer airport transfers?", "Yes. We can arrange a private car to and from Bandaranaike International Airport (Colombo) and other arrival points. Airport transfers are not included in the room rate and are charged separately; send us your flight details for a quote."),
     ("How close is Agnus to Galle Fort?", "Galle Fort is about 10 minutes by tuk-tuk, depending on traffic, so it is easy to explore its streets, museums, shops and restaurants and come back to a quieter hillside."),
-    ("What room categories are available?", "Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Oceanview Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room."),
-    ("Do all rooms have a full ocean view?", "No. The Panoramic Double and Deluxe Twin have the strongest sea views. Deluxe Oceanview rooms have partial sea views framed by greenery, Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
-    ("Do rooms have private outdoor space?", "Yes. The Panoramic Double, Deluxe Twin, Deluxe Oceanview and Deluxe Garden View rooms have a private verandah and balcony. Deluxe Garden Access rooms open directly onto a private garden."),
+    ("What room categories are available?", "Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Ocean View Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room."),
+    ("Do all rooms have a full ocean view?", "No. The Panoramic Double and Deluxe Twin rooms have unrestricted ocean views. The Deluxe Ocean View room still looks out to the ocean, though some obstacles partly block the view. Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
+    ("Do rooms have private outdoor space?", "Yes. The Panoramic Double, Deluxe Twin, Deluxe Ocean View and Deluxe Garden View rooms have a private verandah and balcony. Deluxe Garden Access rooms open directly onto a private garden."),
     ("Is there a swimming pool?", "Yes. A rooftop infinity pool overlooks Galle Bay, the Indian Ocean and the distant Galle skyline. It is one of the best places in the hotel to watch the sunset."),
-    ("Does the hotel have a restaurant and bar?", "Yes. The second-floor Main Restaurant serves made-to-order breakfast and Sri Lankan and international dishes. Bonavista Lounge, beside the rooftop pool, serves drinks and light dishes."),
+    ("Does the hotel have a restaurant and bar?", "Yes. The Main Restaurant, on the second floor at entrance level, serves made-to-order breakfast and Sri Lankan and international dishes. Bonavista Lounge, beside the rooftop pool, serves drinks and light dishes."),
     ("Do you serve a buffet?", "No, and that’s by choice. Every meal at Agnus is cooked to order, so your food comes to the table fresh, hot and just the way you like it, rather than sitting under a heat lamp. Choose what you fancy from our à la carte menu, and tell us how you’d like it: less spice, no onion, eggs your way."),
     ("What is breakfast like?", "Breakfast is made to order and served in the Main Restaurant, looking out over Galle Bay. Choose from the menu and we’ll cook it for you. For a traditional Sri Lankan breakfast, please let us know the day before, as it takes extra preparation."),
     ("Can you cater for allergies and dietary needs?", "Yes. Because everything is cooked to order, our kitchen can often adapt dishes, including vegetarian options. Please tell us about allergies and dietary needs before you arrive, so we can plan ahead."),
@@ -487,7 +542,7 @@ FAQS = [
     ("Can I bring my pet?", "We’re sorry, but pets can’t stay at the hotel."),
     ("What is the cancellation policy?", "For standard bookings, cancel 14 or more days before arrival for a full refund, less any bank charges. With less than 14 days’ notice, or if you don’t arrive, the full amount is charged. Early Bird offers, and all stays from 23 December to 10 January, are non-refundable."),
     ("Are taxes included in your rates?", "Yes. Our rates include all government taxes (VAT, SSCL and TDL) and the 10% service charge, so the price you see when you book is the price you pay for your room and meal plan."),
-    ("Can a third person stay in our room?", "In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Double Room with Galle Bay View and the Deluxe Oceanview Room with Partial Sea View can’t take a third guest."),
+    ("Can a third person stay in our room?", "In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Double Room with Galle Bay View and the Deluxe Ocean View Room with Partial Sea View can’t take a third guest."),
     ("How can I pay?", "You can pay by card or bank transfer. Book online and pay securely through our booking engine, or contact us to arrange a bank transfer."),
     ("Is Agnus an eco-friendly hotel?", "We work at it. About 40% of our power comes from our own solar panels, rooms have glass and ceramic water bottles instead of plastic, all wastewater is processed and reused in the garden, and our beach shuttle includes an electric tuk-tuk."),
     ("How can I book directly?", f"Use Book your stay on this site for live availability and rates, or contact {EMAIL} or {PHONE_MOBILE[0]}. Booking direct makes it easy to discuss room preferences, transfers and special requests with us."),
@@ -551,14 +606,14 @@ def build_home():
     )
     body = f"""{hero("hero/aerial-sunset", "Aerial view of Agnus Unawatuna on the Rumassala hillside at sunset, overlooking Galle Bay",
                      "Sea-view boutique hotel in Unawatuna",
-                     "Above the coast. Close to everything. Ten rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
+                     "Above the coast. Close to everything. Fifteen rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
                      eyebrow="Boutique Hotel · Rumassala · Galle Bay",
                      extra=quickbook() + '<p class="note">Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free tuk-tuk beach shuttle</p>')}
 
 <!-- Key facts -->
 <section class="band" aria-label="At a glance">
   <div class="wrap facts">
-    <p><strong>10 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
+    <p><strong>15 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
     <p><strong>Rooftop pool</strong><span>Infinity pool and Bonavista Lounge over Galle Bay</span></p>
     <p><strong>10-minute walk</strong><span>To Jungle Beach, or take our free tuk-tuk there and back</span></p>
     <p><strong>2 km from Galle</strong><span>Galle Fort is about 10 minutes by tuk-tuk</span></p>
@@ -580,6 +635,8 @@ def build_home():
     </div>
     {img("gallery/18", "Rooftop infinity pool deck with sun loungers and umbrellas above the sea", sizes="(max-width:900px) 100vw, 50vw")}
   </div>
+  <!-- Video tour (YouTube): see VIDEOS -->
+  <div class="wrap" style="margin-top:clamp(40px,6vw,72px)">{video("tour")}</div>
 </section>
 
 {shuttle_section()}
@@ -607,7 +664,7 @@ def build_home():
     <div class="band__head"><div><p class="eyebrow">A day at Agnus</p><h2 id="day-h">Breakfast to rooftop sunset</h2></div></div>
     <div class="grid">
       <article class="card">{img("dining/food-08", "Breakfast table on the restaurant balcony with the sea behind", sizes="(max-width:700px) 100vw, 33vw")}
-        <p class="card__num">Morning</p><h3>Breakfast, made to order</h3><p>In the second-floor Main Restaurant, looking out to Galle Bay. Ask for a Sri Lankan breakfast the day before.</p>
+        <p class="card__num">Morning</p><h3>Breakfast, made to order</h3><p>In the Main Restaurant on the second floor (entrance level), looking out to Galle Bay. Ask for a Sri Lankan breakfast the day before.</p>
         <a class="link-arrow" href="/restaurant/">Food &amp; drinks</a></article>
       <article class="card">{img("explore/jungle-beach", "Jungle Beach cove below Rumassala from above", sizes="(max-width:700px) 100vw, 33vw")}
         <p class="card__num">Midday</p><h3>Jungle Beach</h3><p>Ten minutes on foot, or take our free tuk-tuk there and back.</p>
@@ -673,8 +730,8 @@ def build_home():
 </section>
 """
     write("/", page("/", "Agnus Unawatuna | Boutique Sea-View Hotel in Unawatuna, Galle",
-                    "A 10-room boutique hotel on Rumassala, Unawatuna, with a rooftop infinity pool, Galle Bay views and a free Jungle Beach shuttle. 2 km from Galle. Book direct.",
-                    body, hero_img="hero/aerial-sunset", ld=[hotel_ld(), faq_ld(FAQS[1:4] + FAQS[5:6])]))
+                    "A 15-room boutique hotel on Rumassala, Unawatuna, with a rooftop infinity pool, Galle Bay views and a free Jungle Beach shuttle. 2 km from Galle. Book direct.",
+                    body, hero_img="hero/aerial-sunset", ld=[hotel_ld(), faq_ld(FAQS[1:4] + FAQS[5:6]), video_ld("tour")]))
 
 
 def build_rooms():
@@ -710,7 +767,7 @@ def build_rooms():
     room_faqs = [FAQS[5], FAQS[6], FAQS[10], ("Is breakfast included?", "Breakfast is made to order. What each rate includes is shown in the booking engine when you choose your room.")]
     body = f"""{hero("rooms/panoramic-double-1", "Panoramic Double Room at Agnus Unawatuna with floor-to-ceiling windows over Galle Bay",
                      "Ocean &amp; garden view rooms in Unawatuna",
-                     "Ten rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
+                     "Fifteen rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
                      crumb="Rooms", extra=f'<nav class="pills" aria-label="Room types">{pills}</nav>')}
 <section class="band band--alt" id="book" aria-labelledby="book-h">{widget_panel()}</section>
 <!-- Rooms list: one block per room, from ROOMS in build.py -->
@@ -744,7 +801,7 @@ def build_rooms():
         ],
     }
     write("/rooms/", page("/rooms/", "Ocean & Garden View Rooms in Unawatuna | Agnus Unawatuna",
-                          "Five room types at Agnus Unawatuna, a 10-room boutique hotel on Rumassala: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
+                          "Five room types at Agnus Unawatuna, a 15-room boutique hotel on Rumassala: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
                           body, hero_img="rooms/panoramic-double-1",
                           ld=[rooms_ld, faq_ld(room_faqs), crumbs_ld("/rooms/", "Rooms")]))
 
@@ -756,7 +813,7 @@ def build_restaurant():
              ("food-10", "Full breakfast with eggs and sausages"), ("food-08", "Sri Lankan breakfast spread on the balcony")]
     grid = "".join(f'<figure class="card" style="margin:0">{img("dining/" + n, a, sizes="(max-width:700px) 100vw, 33vw")}<figcaption class="muted">{e(a)}</figcaption></figure>' for n, a in foods)
     body = f"""{hero("gallery/22", "Dining table on the restaurant balcony at sunset above the bay",
-                     "Restaurant with Galle Bay views", "Sri Lankan flavours, fresh local seafood and international favourites on the second floor, with the bay below.", crumb="Food & Drinks")}
+                     "Restaurant with Galle Bay views", "Sri Lankan flavours, fresh local seafood and international favourites on the second floor, at entrance level, with the bay below.", crumb="Food & Drinks")}
 <!-- Main Restaurant -->
 <section class="band" aria-labelledby="main-h">
   <div class="wrap split">
@@ -764,7 +821,7 @@ def build_restaurant():
       <p class="eyebrow">Main Restaurant</p>
       <h2 id="main-h">Dining with views across Galle Bay</h2>
       <hr class="rule">
-      <p class="lead">An open, relaxed setting on the second floor for breakfast and other meals, looking towards Galle Bay and the coastline. The menu brings together Sri Lankan flavours and familiar international choices.</p>
+      <p class="lead">An open, relaxed setting on the second floor, at entrance level, for breakfast and other meals, looking towards Galle Bay and the coastline. The menu brings together Sri Lankan flavours and familiar international choices.</p>
       <p class="muted">Breakfast is made to order, not a buffet. Please request a Sri Lankan breakfast in advance, as it takes extra preparation. Menus change with the season and local supply; tell us about allergies or dietary needs before you visit.</p>
       <ul class="dash"><li>Made-to-order breakfast</li><li>Sri Lankan and international choices</li><li>Sea and city views from the restaurant level</li><li>Dietary requests considered with advance notice</li><li>Produce from local growers</li></ul>
     </div>
@@ -836,7 +893,7 @@ def build_lounge():
 <section class="band"><div class="wrap stack" style="max-width:760px">
   <h2>Celebrations on the rooftop</h2>
   <p class="lead">Birthdays, proposals, anniversaries and small gatherings. Arrangements depend on availability, weather and the occasion, so please contact us in advance.</p>
-  <div class="btns"><a class="btn" href="/events/">Events &amp; celebrations</a><a class="btn btn--ghost" href="mailto:{EMAIL}">Email us</a></div>
+  <div class="btns"><a class="btn" href="/events/">Events &amp; celebrations</a><a class="btn btn--ghost" href="mailto:{EMAIL}">Email us</a><a class="btn btn--ghost" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">Rooftop events on Instagram</a></div>
 </div></section>"""
     write("/lounge/", page("/lounge/", "Bonavista Rooftop Lounge & Sunset Bar | Agnus Unawatuna",
                            "Cocktails, tapas and panoramic sunset views over Galle Bay and Galle Fort at Bonavista Lounge, the rooftop bar beside the infinity pool at Agnus Unawatuna.",
@@ -924,7 +981,14 @@ def build_gallery():
     body = f"""{hero("gallery/01", "Agnus Unawatuna lit up at dusk among the palms", "Gallery", "The hotel, the rooftop and the view across Galle Bay.", crumb="Gallery")}
 <!-- Photo gallery -->
 <section class="band"><div class="wrap"><div class="masonry">{figs}</div>
-<p class="note" style="margin-top:20px">Photos courtesy of Harsha Wijewardene.</p></div></section>"""
+<p class="note" style="margin-top:20px">Photos courtesy of Harsha Wijewardene.</p>
+<!-- Instagram and YouTube: more photos, videos and rooftop events -->
+<div class="btns" style="margin-top:28px"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">More photos on Instagram @agnus.una</a><a class="btn btn--ghost" href="{SOCIAL['YouTube']}" rel="noopener" target="_blank">Our videos on YouTube</a></div></div></section>
+<!-- Latest Instagram posts, loaded by site.js from the Behold feed (INSTAGRAM_FEED). Hidden if the feed can't load. -->
+<section class="band band--alt" data-insta="{INSTAGRAM_FEED}" hidden><div class="wrap">
+  <div class="band__head"><div><p class="eyebrow" translate="no">@agnus.una</p><h2>Latest from Instagram</h2></div></div>
+  <div class="insta"></div>
+</div></section>"""
     write("/gallery/", page("/gallery/", "Photo Gallery | Agnus Unawatuna, Rumassala",
                             "Photos of Agnus Unawatuna: the rooftop infinity pool, Bonavista Lounge, rooms, restaurant and views across Galle Bay.",
                             body, hero_img="gallery/01", ld=[crumbs_ld("/gallery/", "Gallery")]))
@@ -938,7 +1002,7 @@ def build_story():
 <section class="band"><div class="wrap split">
   <div class="stack"><p class="eyebrow">Established 2018</p><h2>Designed by an architect who grew up here</h2><hr class="rule">
     <p class="lead">Agnus Unawatuna is designed, owned and run by Sri Lankan architect D. H. Wijewardene, whose family has lived on Rumassala for three generations.</p>
-    <p class="muted">The hotel has 10 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
+    <p class="muted">The hotel has 15 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
   {img("gallery/06", "Agnus Unawatuna façade with hanging plants and timber", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
 <!-- The hill -->
@@ -1055,13 +1119,20 @@ def build_events():
   <article class="card">{img("gallery/14", "Lounge with sea views for meetings and gatherings", sizes="(max-width:700px) 100vw, 33vw")}
     <p class="card__num">Up to 50 guests</p><h3>Private events &amp; meetings</h3><p>Workshops, meetings and private dinners. Book the whole hotel for your group and we take care of the rest.</p></article>
   <article class="card">{img("gallery/19", "Pool deck for group retreats", sizes="(max-width:700px) 100vw, 33vw")}
-    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 10 rooms, the rooftop and the restaurant to yourselves.</p></article>
+    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 15 rooms, the rooftop and the restaurant to yourselves.</p></article>
 </div>
 <div class="btns" style="margin-top:36px"><a class="btn" href="mailto:{EMAIL}?subject=Event%20enquiry">Enquire by email</a><a class="btn btn--ghost" href="{WA}">WhatsApp us</a></div>
-</section>"""
+</section>
+<!-- Rooftop events: points guests to Instagram for what's on -->
+<section class="band band--alt"><div class="wrap stack" style="max-width:820px">
+  <p class="eyebrow">On the rooftop</p><h2>Rooftop events at Bonavista Lounge</h2>
+  <p class="lead">We host events on our rooftop, at Bonavista Lounge beside the infinity pool. Follow us on Instagram for upcoming events and more details.</p>
+  {video("rooftop")}
+  <div class="btns"><a class="btn" href="{SOCIAL['Instagram']}" rel="noopener" target="_blank">Follow @agnus.una on Instagram</a><a class="btn btn--ghost" href="{SOCIAL['YouTube']}" rel="noopener" target="_blank">Our videos on YouTube</a></div>
+</div></section>"""
     write("/events/", page("/events/", "Events, Weddings & Private Dining | Agnus Unawatuna",
                            "Small weddings, celebrations, meetings and group retreats for up to 50 guests at Agnus Unawatuna and its rooftop Bonavista Lounge.",
-                           body, hero_img="gallery/22", ld=[crumbs_ld("/events/", "Events")]))
+                           body, hero_img="gallery/22", ld=[crumbs_ld("/events/", "Events"), video_ld("rooftop")]))
 
 
 def build_faq():
@@ -1235,7 +1306,7 @@ def build_wifi():
   <div class="wrap">
     <h2 id="stay-h" style="margin-bottom:24px">During your stay</h2>
     <div class="grid">
-      <div class="sage"><h3>Breakfast</h3><p>Made to order in the second-floor Main Restaurant. For a Sri Lankan breakfast, please let us know the day before.</p></div>
+      <div class="sage"><h3>Breakfast</h3><p>Made to order in the Main Restaurant on the second floor (entrance level). For a Sri Lankan breakfast, please let us know the day before.</p></div>
       <div class="sage"><h3>Bonavista Lounge</h3><p>Rooftop drinks and light dishes beside the infinity pool. Best at sunset.</p></div>
       <div class="sage"><h3>Tours &amp; transfers</h3><p>Whale watching, Galle Fort and safaris, plus private airport transfers (charged separately). We’re happy to arrange them.</p></div>
     </div>
@@ -1274,17 +1345,25 @@ def build_404():
                      "The address may have changed when we moved to our new website.", crumb="Not found",
                      extra='<div class="btns"><a class="btn" href="/">Home</a><a class="btn btn--ghost" href="/rooms/">Rooms</a></div>')}"""
     html_ = page("/404.html", "Page not found | Agnus Unawatuna", "This page could not be found.", body, hero_img="lounge/3")
-    (OUT / "404.html").write_text(html_.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"'), encoding="utf-8")
+    html_ = html_.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"')
+    PAGES["/404.html"] = html_
+    (OUT / "404.html").write_text(html_, encoding="utf-8")
+
+
+# The public pages: listed in the sitemap, and each also published as Markdown (see "Markdown copies" below).
+PUBLIC_PAGES = ["/", "/rooms/", "/book-your-stay/", "/restaurant/", "/lounge/", "/things-to-do/", "/beaches-near-agnus-unawatuna/",
+                "/gallery/", "/our-story/", "/sustainability/", "/events/", "/faq/", "/contact/", "/terms-and-conditions/"]
 
 
 def build_meta():
     """sitemap.xml and robots.txt for Google, plus Cloudflare's _redirects (old Squarespace addresses)
     and _headers (caching and security rules)."""
-    paths = ["/", "/rooms/", "/book-your-stay/", "/restaurant/", "/lounge/", "/things-to-do/", "/beaches-near-agnus-unawatuna/",
-             "/gallery/", "/our-story/", "/sustainability/", "/events/", "/faq/", "/contact/", "/terms-and-conditions/"]
-    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in paths)
+    paths = PUBLIC_PAGES
+    # English pages first, then the same pages in each other language (/fr/rooms/ …).
+    urls = "".join(f"<url><loc>{SITE}{lang_url(p, lang)}</loc><lastmod>{TODAY}</lastmod></url>"
+                   for lang in ["en", *LANGS] for p in paths)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\n# A plain-text guide to this site for AI assistants: {SITE}/llms.txt\nSitemap: {SITE}/sitemap.xml\n")
     # Old Squarespace addresses -> new pages (Cloudflare Pages and Netlify read this file).
     (OUT / "_redirects").write_text("""/home  /  301
 /wifi  /internet/  301
@@ -1304,14 +1383,482 @@ def build_meta():
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
 """)
 
 
+# ---------------------------------------------------------------- other languages
+# Every page is also published in French, German, Spanish, Russian and Simplified Chinese, under /fr/, /de/, /es/,
+# /ru/ and /zh/. Those pages are not written by hand: after the English pages are built, each one is
+# copied and its English text swapped for the translation in content/i18n/<language>.json.
+# Those files map each English text to its translation. Text that has no translation yet stays in
+# English, and the build says how many are missing.
+# After changing English text, run  python3 build.py --update-translations  to add the new texts
+# (empty, to be translated) to every language file and drop the ones no longer used.
+LANGS = {  # folder: (language code for browsers and Google, name in its own language, Cloudbeds language)
+    "fr": ("fr", "Français", "fr"),
+    "de": ("de", "Deutsch", "de"),
+    "es": ("es", "Español", "es"),
+    "ru": ("ru", "Русский", "ru"),
+    "zh": ("zh-Hans", "简体中文", "zh"),
+}
+I18N_DIR = ROOT / "content" / "i18n"
+PAGES = {}  # English page address -> HTML, filled in by write() and build_404()
+TERMS_NOTICE = "This is a translation. If it differs from the English version, the English version prevails."
+# Words the live weather panel on the Wi-Fi page shows (from site.js); translated through the same files.
+WX_WORDS = ["Clear sky", "Mainly clear", "Partly cloudy", "Overcast", "Fog", "Light drizzle", "Drizzle", "Heavy drizzle",
+            "Light rain", "Rain", "Heavy rain", "Light showers", "Showers", "Heavy showers", "Thunderstorms",
+            "Mixed weather", "today", "rain", "The forecast isn’t available right now. Please ask reception."]
+
+
+def lang_url(path, lang):
+    """Address of a page in a language: ("/rooms/", "fr") -> "/fr/rooms/". English has no prefix."""
+    return path if lang == "en" else f"/{lang}{path}"
+
+
+def hreflang_links(path):
+    """<link rel="alternate" hreflang> tags telling Google about the same page in the other languages."""
+    if path == "/404.html":
+        return ""
+    alts = [("en", "en")] + [(code, k) for k, (code, _, _) in LANGS.items()] + [("x-default", "en")]
+    return "\n".join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{lang_url(path, k)}">' for code, k in alts)
+
+
+def lang_switch(path, current="en"):
+    """Language menu in the header. Each choice opens the same page in that language."""
+    target = "/" if path == "/404.html" else path
+    items = [("en", "en", "English")] + [(k, code, name) for k, (code, name, _) in LANGS.items()]
+    lis = "".join(
+        f'<li><a href="{lang_url(target, k)}" hreflang="{code}" lang="{code}"{" aria-current=true" if k == current else ""}>{name}</a></li>'
+        for k, code, name in items)
+    label = {"zh": "中文"}.get(current, current.upper())
+    word = {"fr": "Langue", "de": "Sprache", "es": "Idioma", "ru": "Язык", "zh": "语言"}.get(current, "Language")
+    return (f'<details class="lang" translate="no"><summary aria-label="{word}: {dict((k, n) for k, _, n in items)[current]}">'
+            f'{label}</summary><ul>{lis}</ul></details>')
+
+
+# The translation step reads the finished English HTML. A "text" is the content of the smallest block that
+# holds words (a heading, paragraph, list item, question, button …), kept with any links or bold text inside
+# it, plus photo descriptions and other labels (alt, aria-label, title) and the Google title and description.
+_TOK = re.compile(r'<!--.*?-->|<script\b[^>]*>.*?</script>|<[^>]+>|[^<]+', re.S)
+_VOID = {"img", "input", "br", "meta", "link", "hr", "source", "wbr"}
+_UNITS = {"title", "h1", "h2", "h3", "h4", "p", "li", "dt", "dd", "summary", "figcaption", "th", "td", "button"}
+
+
+class _Node:
+    def __init__(self, tag, open_=""):
+        self.tag, self.open, self.kids, self.close = tag, open_, [], ""
+
+
+def _tree(src):
+    root, stack = _Node(None), []
+    stack.append(root)
+    for m in _TOK.finditer(src):
+        t = m.group(0)
+        if t.startswith("</"):
+            name = t[2:-1].strip().lower()
+            for i in range(len(stack) - 1, 0, -1):
+                if stack[i].tag == name:
+                    stack[i].close = t
+                    del stack[i:]
+                    break
+            else:
+                stack[-1].kids.append(t)
+        elif t.startswith("<") and not t.startswith(("<!", "<script")):
+            name = re.match(r"<([a-zA-Z][\w-]*)", t).group(1).lower()
+            n = _Node(name, t)
+            stack[-1].kids.append(n)
+            if name not in _VOID and not t.endswith("/>"):
+                stack.append(n)
+        else:
+            stack[-1].kids.append(t)
+    return root
+
+
+def _ser(n):
+    return n if isinstance(n, str) else n.open + "".join(map(_ser, n.kids)) + n.close
+
+
+def _has_unit(n):
+    return any(not isinstance(k, str) and (k.tag in _UNITS or _has_unit(k)) for k in n.kids)
+
+
+def _norm(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _translatable(key):
+    plain = re.sub(r"<[^>]+>", "", key)
+    return bool(re.search(r"[^\W\d_]", plain)) and not re.fullmatch(r"\s*([\w.+-]+@[\w.-]+|https?://\S+)\s*", plain)
+
+
+def _keep_ws(s, tr):
+    lead, core, trail = re.match(r"(\s*)(.*?)(\s*)$", s, re.S).groups()
+    return lead + tr(core) + trail
+
+
+def _attrs(tag, tr):
+    attr = lambda v: tr(v).replace('"', "&quot;")
+    if tag.startswith("<meta"):
+        if re.search(r'name="description"|property="og:(title|description)"', tag):
+            return re.sub(r'content="([^"]*)"', lambda m: f'content="{attr(m.group(1))}"', tag)
+        return tag
+    return re.sub(r'(\s)(alt|aria-label|title|data-label|placeholder)="([^"]*)"',
+                  lambda m: f'{m.group(1)}{m.group(2)}="{attr(m.group(3))}"', tag)
+
+
+def _ld(tok, tr, url):
+    data = json.loads(re.match(r"<script[^>]*>(.*)</script>$", tok, re.S).group(1))
+    def go(x, key=None):
+        if isinstance(x, dict):
+            return {k: go(v, k) for k, v in x.items()}
+        if isinstance(x, list):
+            return [go(v, key) for v in x]
+        if isinstance(x, str) and key in ("name", "description", "text", "award"):
+            return html.unescape(re.sub(r"<[^>]+>", "", tr(e(x))))
+        if isinstance(x, str) and key in ("url", "item"):
+            return url(x)
+        return x
+    return jsonld(go(data))
+
+
+def _walk(n, tr, url):
+    out = []
+    for k in n.kids:
+        if isinstance(k, str):
+            if k.startswith("<script") and "application/ld+json" in k:
+                out.append(_ld(k, tr, url))
+            elif k.startswith("<") or not k.strip():
+                out.append(k)
+            else:
+                out.append(_keep_ws(k, tr))
+            continue
+        open_ = _attrs(k.open, tr)
+        if 'translate="no"' in k.open or k.tag == "address":
+            out.append(open_ + "".join(map(_ser, k.kids)) + k.close)
+        elif k.tag in _UNITS and not _has_unit(k) and "".join(map(_ser, k.kids)).strip():
+            inner = _keep_ws("".join(map(_ser, k.kids)), tr)
+            inner = re.sub(r"<[a-zA-Z][^>]*>", lambda m: _attrs(m.group(0), tr), inner)
+            out.append(open_ + inner + k.close)
+        else:
+            out.append(open_ + _walk(k, tr, url) + k.close)
+    return "".join(out)
+
+
+def i18n_catalog():
+    """Every English text on the site that needs a translation, in page order."""
+    keys = {}
+    def record(s):
+        k = _norm(s)
+        if _translatable(k):
+            keys.setdefault(k, None)
+        return s
+    for src in PAGES.values():
+        _walk(_tree(src), record, lambda u: u)
+    for k in WX_WORDS + [TERMS_NOTICE]:
+        keys.setdefault(k, None)
+    return list(keys)
+
+
+def load_translations(lang):
+    f = I18N_DIR / f"{lang}.json"
+    data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return {_norm(k): v for k, v in data.items() if not k.startswith("@")}
+
+
+def localize(src, lang, path, T, missing):
+    """Turn one finished English page into the same page in another language."""
+    code, _, cloudbeds = LANGS[lang]
+    def tr(s):
+        k = _norm(s)
+        if not _translatable(k):
+            return s
+        if not T.get(k):
+            missing.add(k)
+            return s
+        return T[k]
+    def page_url(u):  # point links at the same language
+        for prefix in ("", SITE):
+            if u.startswith(prefix + "/") and u[len(prefix):].split("#")[0] in PAGES:
+                return prefix + lang_url(u[len(prefix):], lang)
+        return u
+    out = _walk(_tree(src), tr, page_url)
+    out = re.sub(r"<[a-zA-Z][^>]*>", lambda m: m.group(0) if "hreflang=" in m.group(0) else
+                 re.sub(r'(href|action)="([^"]*)"', lambda a: f'{a.group(1)}="{page_url(a.group(2))}"', m.group(0)), out)
+    out = out.replace('<html lang="en-GB">', f'<html lang="{code}">', 1)
+    out = out.replace(f'type="text/markdown" href="{path}', f'type="text/markdown" href="/{lang}{path}', 1)
+    out = re.sub(r'(property="og:url" content=")([^"]*)"', lambda m: f'{m.group(1)}{page_url(m.group(2))}"', out, count=1)
+    out = out.replace(BOOK, BOOK.replace("/en/", f"/{cloudbeds}/")).replace(WIDGET, f"{WIDGET}&amp;lang={cloudbeds}")
+    out = re.sub(r'<details class="lang".*?</details>', lambda m: lang_switch(path, lang), out, count=1, flags=re.S)
+    if path == "/terms-and-conditions/":
+        out = out.replace("</h1>", f'</h1><p class="lead">{tr(TERMS_NOTICE)}</p>', 1)
+    if path == "/internet/":
+        words = {w: T[w] for w in WX_WORDS if T.get(w)}
+        out = out.replace("data-weather ", f'data-weather data-wx-words="{e(json.dumps(words, ensure_ascii=False))}" ', 1)
+    return out
+
+
+def build_languages():
+    """Write the French, German, Russian and Chinese copies of every page."""
+    for lang in LANGS:
+        T, missing = load_translations(lang), set()
+        for path, src in PAGES.items():
+            target = OUT / lang / "404.html" if path == "/404.html" else OUT / lang / path.strip("/") / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            out = localize(src, lang, path, T, missing)
+            target.write_text(out, encoding="utf-8")
+            if path in PUBLIC_PAGES:
+                (target.parent / "index.md").write_text(to_markdown(out, lang_url(path, lang)), encoding="utf-8")
+        if missing:
+            print(f"{lang}: {len(missing)} texts not translated yet (shown in English). "
+                  f"Run python3 build.py --update-translations, then fill in the empty ones in content/i18n/{lang}.json")
+
+
+# ---------------------------------------------------------------- Markdown copies for AI assistants
+# Every public page is also published as plain Markdown at <page>/index.md (for example /rooms/index.md and
+# /fr/rooms/index.md), plus /llms.txt (a short guide to the site) and /llms-full.txt (all English pages in one file).
+# The Markdown is made from each finished page in the same build, so it always says exactly what the page says:
+# the header menu, scripts and decoration are left out; photo descriptions are kept.
+_MD_SKIP = {"script", "style", "svg", "iframe", "button", "input", "label", "select", "nav", "template", "head", "header"}
+_MD_BLOCK = {"section", "div", "article", "figure", "details", "ul", "ol", "dl", "table", "form", "address", "noscript",
+             "main", "footer", "body", "html", "blockquote", "thead", "tbody", "tr"}
+
+
+def _attr(tag, name):
+    m = re.search(rf'\s{name}="([^"]*)"', tag)
+    return html.unescape(m.group(1)) if m else None
+
+
+def _md_url(u, path):
+    if u.startswith("#"):
+        return SITE + path + u
+    return SITE + u if u.startswith("/") else u
+
+
+def _md_inline(n, path):
+    """Text of a heading, paragraph, list item … with links and bold kept."""
+    parts = []
+    for k in n.kids:
+        if isinstance(k, str):
+            parts.append("" if k.startswith("<") else re.sub(r"\s+", " ", html.unescape(k)))
+            continue
+        if k.tag in _MD_SKIP or k.tag == "img" or _attr(k.open, "hidden") is not None:
+            continue
+        inner = _md_inline(k, path)
+        if k.tag == "br":
+            parts.append("\n")
+        elif k.tag == "a" and inner.strip():
+            parts.append(f"[{inner.strip()}]({_md_url(_attr(k.open, 'href') or '', path)})")
+        elif k.tag in ("strong", "b") and inner.strip():
+            parts.append(f"**{inner.strip()}**")
+            parts.append(" ")  # the page shows these on their own line or with a gap
+        elif k.tag in ("i", "em") and inner.strip():
+            parts.append(f"*{inner.strip()}*")
+        else:
+            parts.append(inner)
+    out = "".join(parts)
+    out = re.sub(r"\*\* ([.,;:!?)])", r"**\1", out)
+    return re.sub(r"[ \t]*\n[ \t]*", "\n", re.sub(r"[ \t]+", " ", out))
+
+
+def _md_blocks(n, path, out, list_mark=None):
+    kids = n.kids
+    if n.tag == "section" and "hero" in (_attr(n.open, "class") or ""):  # the hero photo after its heading
+        kids = [k for k in kids if isinstance(k, str) or k.tag != "img"] + [k for k in kids if not isinstance(k, str) and k.tag == "img"]
+    run = []
+    def flush():
+        t = "".join(run).strip()
+        run.clear()
+        if t:
+            out.append(t)
+    for i, k in enumerate(kids):
+        if isinstance(k, str):
+            if not k.startswith("<"):
+                run.append(re.sub(r"\s+", " ", html.unescape(k)))
+            continue
+        cls = _attr(k.open, "class") or ""
+        if (k.tag in _MD_SKIP or _attr(k.open, "hidden") is not None or _attr(k.open, "aria-hidden") == "true"
+                or any(c in cls.split() for c in ("crumbs", "foot__col--explore", "gallery-nav", "scroller__btns"))):
+            continue
+        if k.tag == "img":
+            flush()
+            alt = _attr(k.open, "alt")
+            src = _attr(k.open, "src") or ""
+            if alt and not src.endswith("logo-white.png"):
+                out.append(f"![{alt}]({_md_url(src, path)})")
+            continue
+        if k.tag in ("h1", "h2", "h3", "h4"):
+            flush()
+            out.append("#" * int(k.tag[1]) + " " + _md_inline(k, path).strip())
+        elif k.tag == "summary":
+            flush()
+            out.append("### " + _md_inline(k, path).strip())
+        elif k.tag in ("p", "dd", "figcaption"):
+            flush()
+            t = _md_inline(k, path).strip().replace("\n", "  \n")
+            if t:
+                out.append(t)
+            _md_imgs(k, path, out)
+        elif k.tag == "dt":
+            flush()
+            out.append(f"**{_md_inline(k, path).strip()}**")
+        elif k.tag == "li":
+            flush()
+            mark = list_mark or "-"
+            out.append(f"{mark} " + _md_inline(k, path).strip().replace("\n", " "))
+        elif k.tag == "address":
+            flush()
+            out.append(_md_inline(k, path).strip().replace("\n", "  \n"))
+        elif k.tag == "table":
+            flush()
+            rows = [[_md_inline(c, path).strip().replace("|", "\\|") for c in r.kids if not isinstance(c, str) and c.tag in ("th", "td")]
+                    for r in _md_find(k, "tr")]
+            if rows:
+                out.append("\n".join(["| " + " | ".join(rows[0]) + " |", "|" + "---|" * len(rows[0])]
+                                     + ["| " + " | ".join(r) + " |" for r in rows[1:]]))
+        elif k.tag == "form":
+            flush()
+            action, label = _attr(k.open, "action"), " ".join(_md_inline(b, path).strip() for b in _md_find(k, "button"))
+            if action and label:
+                out.append(f"[{label}]({_md_url(action, path)})")
+        elif k.tag == "a":  # a link standing on its own (a button or an arrow link)
+            flush()
+            t = _md_inline(k, path).strip()
+            if t:
+                out.append(f"[{t}]({_md_url(_attr(k.open, 'href') or '', path)})")
+            _md_imgs(k, path, out)
+        elif k.tag in _MD_BLOCK:
+            flush()
+            if k.tag == "noscript":  # what the page shows when JavaScript is off (the booking link)
+                _md_blocks(_tree("".join(map(_ser, k.kids))), path, out)
+            else:
+                _md_blocks(k, path, out, "1." if k.tag == "ol" else ("-" if k.tag == "ul" else list_mark))
+        else:
+            run.append(_md_inline(_wrap(k), path))
+    flush()
+
+
+def _wrap(k):
+    w = _Node(None)
+    w.kids = [k]
+    return w
+
+
+def _md_find(n, tag):
+    for k in n.kids:
+        if not isinstance(k, str):
+            if k.tag == tag:
+                yield k
+            yield from _md_find(k, tag)
+
+
+def _md_imgs(n, path, out):
+    for im in _md_find(n, "img"):
+        alt = _attr(im.open, "alt")
+        if alt:
+            out.append(f"![{alt}]({_md_url(_attr(im.open, 'src') or '', path)})")
+
+
+def to_markdown(src, path):
+    """Markdown copy of one finished page: its main content, then the contact details from the footer."""
+    root = _tree(src)
+    main = next(_md_find(root, "main"))
+    foot = next(_md_find(root, "footer"))
+    out = []
+    _md_blocks(main, path, out)
+    out.append("---")
+    _md_blocks(foot, path, out)
+    canonical = re.search(r'<link rel="canonical" href="([^"]*)"', src)
+    lang = re.search(r'<html lang="([^"]*)"', src).group(1)
+    url = SITE + path
+    head = f"<!-- {url} (language: {lang}). Markdown copy of this page on agnushotels.com. -->"
+    text = out[0]
+    for prev, b in zip(out, out[1:]):  # list items one per line, other blocks a blank line apart
+        is_item = lambda t: re.match(r"(-|1\.) ", t)
+        text += ("\n" if is_item(prev) and is_item(b) else "\n\n") + b
+    return head + "\n\n" + text + "\n"
+
+
+def _meta_description(src):
+    return html.unescape(re.search(r'<meta name="description" content="([^"]*)"', src).group(1))
+
+
+def _title(src):
+    return html.unescape(re.search(r"<title>(.*?)</title>", src).group(1))
+
+
+def build_markdown():
+    """English Markdown copies, /llms.txt and /llms-full.txt (the other languages are done in build_languages)."""
+    md = {}
+    for path in PUBLIC_PAGES:
+        md[path] = to_markdown(PAGES[path], path)
+        (OUT / path.strip("/") / "index.md").write_text(md[path], encoding="utf-8")
+    home = PAGES["/"]
+    pages = "\n".join(f"- [{_title(PAGES[p]).split(' | ')[0]}]({SITE}{p}index.md): {_meta_description(PAGES[p])}"
+                      for p in PUBLIC_PAGES)
+    langs = "\n".join(f"- [{name}]({SITE}/{k}/index.md)" for k, (code, name, _) in LANGS.items())
+    room_names = "; ".join(r["name"] for r in ROOMS)
+    llms = f"""# Agnus Unawatuna
+
+> {_meta_description(home)}
+
+Agnus Unawatuna is a 15-room boutique hotel on Rumassala, between Unawatuna and Galle in southern Sri Lanka, run by Agnus Hotels (Private) Limited. Rooms: {room_names}. The Main Restaurant is on the second floor (entrance level); Bonavista Lounge and the infinity pool are on the rooftop. Jungle Beach is about a 10-minute walk, with a free tuk-tuk shuttle. Address: {", ".join(ADDRESS_LINES)}. Reservations: {EMAIL}, {PHONE_HOTEL[0]}, mobile and WhatsApp {PHONE_MOBILE[0]}.
+
+Each page below is a Markdown copy of the page on {SITE.split("//")[1]}, with the same content.
+
+## Pages
+
+{pages}
+
+## Other languages
+
+The same pages are published in these languages (add the page's address after the language, e.g. {SITE}/fr/rooms/index.md):
+
+{langs}
+
+## Booking
+
+- [Book direct on Cloudbeds]({BOOK}): live rates and availability for every room
+- [Book your stay]({SITE}/book-your-stay/index.md): booking options, WhatsApp and email
+
+## Optional
+
+- [Everything in one file]({SITE}/llms-full.txt): all the English pages above, joined
+"""
+    (OUT / "llms.txt").write_text(llms, encoding="utf-8")
+    full = "\n\n".join(md[p] for p in PUBLIC_PAGES)
+    (OUT / "llms-full.txt").write_text(f"# Agnus Unawatuna: all pages\n\n> {_meta_description(home)}\n\n{full}", encoding="utf-8")
+
+
+def update_translations():
+    """Add new English texts (empty) to every language file and drop texts the site no longer uses."""
+    keys = i18n_catalog()
+    I18N_DIR.mkdir(parents=True, exist_ok=True)
+    for lang in LANGS:
+        f = I18N_DIR / f"{lang}.json"
+        old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        old_n = {_norm(k): v for k, v in old.items()}
+        new = {k: v for k, v in old.items() if k.startswith("@")}
+        new.update({k: old_n.get(k, "") for k in keys})
+        unused = [k for k in old_n if not k.startswith("@") and k not in new]
+        f.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{lang}: {sum(1 for k in keys if not new[k])} to translate, {len(unused)} unused removed")
+
+
 # Builds every page in turn. To add a page: write a build_...() function, add it to this list,
-# add its address to build_meta() for the sitemap and, if it should be in the menu, to NAV or FOOTER_LINKS.
+# add its address to PUBLIC_PAGES (sitemap and Markdown copies) and, if it should be in the menu, to NAV or FOOTER_LINKS.
 if __name__ == "__main__":
     for fn in [build_home, build_rooms, build_restaurant, build_lounge, build_things, build_beaches, build_gallery,
                build_story, build_sustainability, build_events, build_faq, build_contact, build_book, build_terms,
                build_wifi, build_404, build_meta]:
         fn()
+    if "--update-translations" in sys.argv:
+        update_translations()
+    build_languages()
+    build_markdown()
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)
