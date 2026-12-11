@@ -28,7 +28,7 @@ Estancias con el hotel completo
 
 ### Retiros de grupo
 
-Escapadas de equipo y retiros con las 15 habitaciones, la azotea y el restaurante solo para ustedes.
+Escapadas de equipo y retiros con las 14 habitaciones para huéspedes, la azotea y el restaurante solo para ustedes.
 
 [Consulte por correo electrónico](mailto:reservations@agnushotels.com?subject=Event%20enquiry)
 

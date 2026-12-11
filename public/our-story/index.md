@@ -12,7 +12,7 @@ Established 2018
 
 Agnus Unawatuna is designed, owned and run by Sri Lankan architect D. H. Wijewardene, whose family has lived on Rumassala for three generations.
 
-The hotel has 15 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.
+The hotel has 15 rooms, 14 of them guest rooms to book, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.
 
 ![Agnus Unawatuna façade with hanging plants and timber](https://agnushotels.com/images/gallery/06-1600.webp)
 

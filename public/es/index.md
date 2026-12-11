@@ -4,7 +4,7 @@ Hotel boutique · Rumassala · Bahía de Galle
 
 # Hotel boutique con vistas al mar en Unawatuna
 
-Sobre la costa. Cerca de todo. Quince habitaciones en Rumassala, a 2 km de Galle, con una piscina infinita en la azotea frente a la puesta de sol sobre la bahía de Galle.
+Sobre la costa. Cerca de todo. Catorce habitaciones para huéspedes en Rumassala, a 2 km de Galle, con una piscina infinita en la azotea frente a la puesta de sol sobre la bahía de Galle.
 
 [Consultar disponibilidad](https://hotels.cloudbeds.com/es/reservation/nVLZPO)
 
@@ -12,7 +12,7 @@ Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Traslado
 
 ![Vista aérea de Agnus Unawatuna en la ladera de Rumassala al atardecer, con vistas a la bahía de Galle](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15 habitaciones** Cinco categorías, cada una con veranda, balcón o jardín privado
+**15 habitaciones** 14 habitaciones para reservar, de siete tipos, cada una con terraza, balcón o jardín privado
 
 **Piscina en la azotea** Piscina infinita y Bonavista Lounge sobre la bahía de Galle
 
@@ -106,43 +106,51 @@ Habitaciones
 
 Todas las habitaciones tienen aire acondicionado, ducha efecto lluvia y su propia veranda, balcón o jardín.
 
-![Habitación Doble Panorámica con ventanales de suelo a techo sobre la bahía de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![Habitación Doble Deluxe Panorámica con ventanales de suelo a techo sobre la bahía de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
 01 · Vista a la bahía de Galle
 
-### [Habitación Doble Panorámica con vista a la bahía de Galle](https://agnushotels.com/es/rooms/#panoramic-double)
+### [Habitación Doble Deluxe Panorámica con vista al mar](https://agnushotels.com/es/rooms/#panoramic-double)
 
 Despierte con amplias vistas de la bahía de Galle, el océano Índico y el histórico perfil de Galle.
 
-![Habitación Deluxe con dos camas y vista al océano a través de ventanales de altura completa](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
+![Habitación con vista al océano, cama doble y ventanales al mar](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
 02 · Vista al océano
 
-### [Habitación Deluxe con dos camas y vista al océano](https://agnushotels.com/es/rooms/#deluxe-twin)
+### [Habitación Deluxe Doble o con dos camas con vista al océano](https://agnushotels.com/es/rooms/#deluxe-twin)
 
-Vistas despejadas del océano Índico desde una veranda y un balcón privados, en una de nuestras categorías de habitación más solicitadas.
+Vistas despejadas al océano Índico desde una terraza y balcón privados.
 
-![Habitación Deluxe Vista al Océano con cama king y obras de arte de temática marina](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+![Habitación con vista al océano, cama doble y ventanales al mar](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-03 · Vista parcial al mar
+03 · Vista al océano
 
-### [Habitación Deluxe Vista al Océano con vista parcial al mar](https://agnushotels.com/es/rooms/#deluxe-oceanview)
+### [Habitación Doble Deluxe con vista al océano](https://agnushotels.com/es/rooms/#deluxe-ocean-double)
+
+Las mismas vistas despejadas al océano Índico y terraza y balcón privados, con cama doble.
+
+![Habitación Doble Deluxe con vista parcial al mar, cama king y cuadro marino](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+
+04 · Vista parcial al mar
+
+### [Habitación Doble Deluxe con vista parcial al mar](https://agnushotels.com/es/rooms/#deluxe-oceanview)
 
 Las vistas parciales al mar, enmarcadas por la vegetación tropical de Rumassala, dan a esta habitación un ambiente sereno y naturalmente resguardado.
 
 ![Habitación Deluxe Vista al Jardín con las puertas del balcón abiertas hacia los árboles](https://agnushotels.com/images/rooms/deluxe-garden-view-1-1600.webp)
 
-04 · Vista al jardín
+05 · Vista al jardín
 
-### [Habitación Deluxe Vista al Jardín](https://agnushotels.com/es/rooms/#deluxe-garden-view)
+### [Habitación Deluxe con vista al jardín](https://agnushotels.com/es/rooms/#deluxe-garden-view)
 
 Situada junto al exuberante paisaje costero de Rumassala, con vistas a la vegetación tropical y a la reserva vecina.
 
 ![Sillones junto a las puertas de cristal que se abren al jardín privado](https://agnushotels.com/images/rooms/deluxe-garden-access-1-1600.webp)
 
-05 · Jardín privado
+06 · Jardín privado
 
-### [Habitación Deluxe Acceso al Jardín](https://agnushotels.com/es/rooms/#deluxe-garden-access)
+### [Habitación Deluxe con acceso al jardín (planta baja)](https://agnushotels.com/es/rooms/#deluxe-garden-access)
 
 Estas habitaciones en planta baja se abren directamente a un jardín privado reservado para los huéspedes de esta categoría.
 
@@ -237,7 +245,7 @@ Sí. Podemos organizar un vehículo privado desde y hacia el Aeropuerto Internac
 
 ### ¿Qué categorías de habitación hay disponibles?
 
-Cinco: Habitación Doble Panorámica con vista a la bahía de Galle, Habitación Deluxe con dos camas y vista al océano, Habitación Deluxe Vista al Océano con vista parcial al mar, Habitación Deluxe Vista al Jardín y Habitación Deluxe Acceso al Jardín.
+Siete, con los mismos nombres (en inglés) que en nuestro motor de reservas: Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ---
 

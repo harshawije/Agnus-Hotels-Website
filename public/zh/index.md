@@ -4,7 +4,7 @@
 
 # 乌纳瓦图纳海景精品酒店
 
-高居海岸之上，出行四通八达。鲁马萨拉山上的十五间客房，距加勒2公里，屋顶无边泳池正对加勒湾日落。
+高居海岸之上，出行四通八达。鲁马萨拉山上的十四间客房，距加勒2公里，屋顶无边泳池正对加勒湾日落。
 
 [查询空房](https://hotels.cloudbeds.com/zh/reservation/nVLZPO)
 
@@ -12,7 +12,7 @@ Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · 免费�
 
 ![日落时分鸟瞰鲁马萨拉山坡上的 Agnus Unawatuna，俯瞰加勒湾](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15间客房** 五种房型，均配有露台、阳台或私人花园
+**15 间客房** 其中 14 间可供预订，共七种房型，每间都有露台、阳台或私人花园
 
 **屋顶泳池** 无边泳池和 Bonavista Lounge 俯瞰加勒湾
 
@@ -106,33 +106,41 @@ Agnus Unawatuna 坐落于乌纳瓦图纳与加勒之间的鲁马萨拉山。从�
 
 每间客房均配有空调、雨淋花洒，以及独立的露台、阳台或花园。
 
-![加勒湾全景双人间，落地窗外即是加勒湾](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![全景豪华海景大床房，落地窗面向加勒湾](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
 01 · 加勒湾景
 
-### [加勒湾全景双人间](https://agnushotels.com/zh/rooms/#panoramic-double)
+### [全景豪华海景大床房](https://agnushotels.com/zh/rooms/#panoramic-double)
 
 一觉醒来，加勒湾、印度洋与历史名城加勒的天际线尽收眼底。
 
-![豪华海景双床房，透过落地窗远眺大海](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
+![海景房，配双人床和面海落地窗](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
 02 · 海景
 
-### [豪华海景双床房](https://agnushotels.com/zh/rooms/#deluxe-twin)
+### [豪华海景大床/双床房](https://agnushotels.com/zh/rooms/#deluxe-twin)
 
-这是我们最受欢迎的房型之一，从私人露台和阳台可无遮挡地欣赏印度洋美景。
+从私人露台和阳台尽览印度洋，视野毫无遮挡。
 
-![豪华部分海景房，配有特大床和海洋主题艺术画](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+![海景房，配双人床和面海落地窗](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-03 · 部分海景
+03 · 海景
 
-### [豪华部分海景房](https://agnushotels.com/zh/rooms/#deluxe-oceanview)
+### [豪华海景大床房](https://agnushotels.com/zh/rooms/#deluxe-ocean-double)
+
+同样毫无遮挡的印度洋景观和私人露台与阳台，配一张双人床。
+
+![豪华部分海景大床房，配特大床和海洋主题画作](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+
+04 · 部分海景
+
+### [豪华部分海景大床房](https://agnushotels.com/zh/rooms/#deluxe-oceanview)
 
 鲁马萨拉的热带绿意框住一隅海景，让这间客房宁静惬意，自然隐蔽。
 
 ![豪华花园景观房，阳台门外绿树环绕](https://agnushotels.com/images/rooms/deluxe-garden-view-1-1600.webp)
 
-04 · 花园景观
+05 · 花园景观
 
 ### [豪华花园景观房](https://agnushotels.com/zh/rooms/#deluxe-garden-view)
 
@@ -140,9 +148,9 @@ Agnus Unawatuna 坐落于乌纳瓦图纳与加勒之间的鲁马萨拉山。从�
 
 ![玻璃门旁的扶手椅，门外即是私人花园](https://agnushotels.com/images/rooms/deluxe-garden-access-1-1600.webp)
 
-05 · 私人花园
+06 · 私人花园
 
-### [豪华花园直通房](https://agnushotels.com/zh/rooms/#deluxe-garden-access)
+### [豪华花园直通房（一楼）](https://agnushotels.com/zh/rooms/#deluxe-garden-access)
 
 这些位于底层的客房直通私人花园，花园仅供该房型住客使用。
 
@@ -237,7 +245,7 @@ Agnus 的一天
 
 ### 酒店有哪些房型？
 
-共五种：加勒湾全景双人间、豪华海景双床房、豪华部分海景房、豪华花园景观房和豪华花园直通房。
+七种，名称与我们预订系统中的（英文）名称相同：Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ---
 

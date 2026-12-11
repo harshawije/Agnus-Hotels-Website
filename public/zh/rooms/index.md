@@ -2,9 +2,9 @@
 
 # 乌纳瓦图纳海景房与花园景观房
 
-鲁马萨拉山坡上共有五种房型、十五间客房，每间均配有空调、雨淋花洒，以及独立的露台、阳台或花园。
+鲁马萨拉山坡上的十四间可预订客房，共七种房型。每间都配有空调、雨淋花洒，以及专属露台、阳台或花园。
 
-![Agnus Unawatuna 加勒湾全景双人间，落地窗外即是加勒湾](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![Agnus Unawatuna 的全景豪华海景大床房，落地窗面向加勒湾](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
 ## 查询实时空房
 
@@ -14,23 +14,25 @@
 
 [查询空房](https://hotels.cloudbeds.com/zh/reservation/nVLZPO)
 
-![加勒湾全景双人间，落地窗外即是加勒湾](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
+![全景豪华海景大床房，落地窗面向加勒湾](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 
-![加勒湾全景双人间的阳台座椅，面朝大海](https://agnushotels.com/images/rooms/panoramic-double-2-1600.webp)
+![全景豪华海景大床房的阳台座椅，面朝大海](https://agnushotels.com/images/rooms/panoramic-double-2-1600.webp)
 
-![加勒湾全景双人间转角窗边的休息区](https://agnushotels.com/images/rooms/panoramic-double-3-1600.webp)
+![全景豪华海景大床房转角窗边的休息区](https://agnushotels.com/images/rooms/panoramic-double-3-1600.webp)
 
-![从加勒湾全景双人间阳台眺望黄昏时分的加勒湾](https://agnushotels.com/images/rooms/panoramic-double-4-1600.webp)
+![从全景豪华海景大床房阳台望见的黄昏加勒湾](https://agnushotels.com/images/rooms/panoramic-double-4-1600.webp)
 
-![加勒湾全景双人间浴室的雨淋花洒](https://agnushotels.com/images/rooms/panoramic-double-5-1600.webp)
+![全景豪华海景大床房浴室的雨淋花洒](https://agnushotels.com/images/rooms/panoramic-double-5-1600.webp)
 
 加勒湾景
 
-## 加勒湾全景双人间
+## 全景豪华海景大床房
 
 一觉醒来，加勒湾、印度洋与历史名城加勒的天际线尽收眼底。这间别具一格的双人间配有私人露台和阳台，坐拥 Agnus Unawatuna 最开阔的视野。
 
 - 全景视野，私人露台和阳台
+- 双人床
+- 最多 2 位客人
 - 独立卫浴，配雨淋花洒
 - 空调，智能电视（含有线频道）
 - 迷你冰箱、茶和咖啡、书桌、客房保险箱
@@ -42,51 +44,85 @@
 
 [咨询此客房](https://wa.me/94775200029)
 
-![豪华海景双床房，透过落地窗远眺大海](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
+![海景房，配双人床和面海落地窗](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-![豪华海景双床房，书桌外便是大海](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
+![海景房，配书桌和双人床，窗外是大海](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
 
 ![日落时分俯瞰大海的阳台座椅](https://agnushotels.com/images/rooms/deluxe-twin-3-1600.webp)
 
-![豪华海景双床房，配壁挂电视，坐拥海景](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
+![海景房，配壁挂电视](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
 
 ![蓝色马赛克雨淋淋浴间](https://agnushotels.com/images/rooms/deluxe-twin-5-1600.webp)
 
 海景
 
-## 豪华海景双床房
+## 豪华海景大床/双床房
 
-这是我们最受欢迎的房型之一，从私人露台和阳台可无遮挡地欣赏印度洋美景。其布局适合希望兼得舒适与难忘海岸景致的朋友、家人或旅伴入住。
+从私人露台和阳台尽览印度洋，视野毫无遮挡。这类客房可布置为一张双人床或两张单人床，适合情侣，也适合结伴出行的朋友或家人。预订时请告诉我们您的选择。
 
 - 海景，私人露台和阳台
+- 一张双人床或两张单人床
+- 最多 3 位客人（第三位使用加床）
 - 独立卫浴，配雨淋花洒
 - 空调，智能电视（含有线频道）
 - 迷你冰箱、茶和咖啡、书桌、客房保险箱
 - 吹风机、熨斗和婴儿床可按需提供
 
-**适合：** 朋友、家人或旅伴
+**适合：** 情侣、结伴出行的朋友或家人
 
 [查询日期并预订](https://agnushotels.com/zh/rooms/#book)
 
 [咨询此客房](https://wa.me/94775200029)
 
-![豪华部分海景房，配有特大床和海洋主题艺术画](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+![海景房，配双人床和面海落地窗](https://agnushotels.com/images/rooms/deluxe-twin-1-1600.webp)
 
-![豪华部分海景房，配木质衣柜和床头灯](https://agnushotels.com/images/rooms/deluxe-oceanview-2-1600.webp)
+![海景房，配书桌和双人床，窗外是大海](https://agnushotels.com/images/rooms/deluxe-twin-2-1600.webp)
 
-![豪华部分海景房的床和衣柜](https://agnushotels.com/images/rooms/deluxe-oceanview-3-1600.webp)
+![日落时分俯瞰大海的阳台座椅](https://agnushotels.com/images/rooms/deluxe-twin-3-1600.webp)
 
-![豪华部分海景房，配书桌和电视](https://agnushotels.com/images/rooms/deluxe-oceanview-4-1600.webp)
+![海景房，配壁挂电视](https://agnushotels.com/images/rooms/deluxe-twin-4-1600.webp)
 
-![暮光中的豪华部分海景房](https://agnushotels.com/images/rooms/deluxe-oceanview-5-1600.webp)
+![蓝色马赛克雨淋淋浴间](https://agnushotels.com/images/rooms/deluxe-twin-5-1600.webp)
+
+海景
+
+## 豪华海景大床房
+
+同样毫无遮挡的印度洋景观和私人露台与阳台，配一张双人床。舒适明亮，适合情侣，从清晨到日落大海都在眼前。
+
+- 海景，私人露台和阳台
+- 双人床
+- 最多 3 位客人（第三位使用加床）
+- 独立卫浴，配雨淋花洒
+- 空调，智能电视（含有线频道）
+- 迷你冰箱、茶和咖啡、书桌、客房保险箱
+- 吹风机、熨斗和婴儿床可按需提供
+
+**适合：** 想要毫无遮挡海景的情侣
+
+[查询日期并预订](https://agnushotels.com/zh/rooms/#book)
+
+[咨询此客房](https://wa.me/94775200029)
+
+![豪华部分海景大床房，配特大床和海洋主题画作](https://agnushotels.com/images/rooms/deluxe-oceanview-1-1600.webp)
+
+![豪华部分海景大床房，配木质衣柜和床头灯](https://agnushotels.com/images/rooms/deluxe-oceanview-2-1600.webp)
+
+![豪华部分海景大床房的床和衣柜](https://agnushotels.com/images/rooms/deluxe-oceanview-3-1600.webp)
+
+![豪华部分海景大床房，配书桌和电视](https://agnushotels.com/images/rooms/deluxe-oceanview-4-1600.webp)
+
+![傍晚光线下的豪华部分海景大床房](https://agnushotels.com/images/rooms/deluxe-oceanview-5-1600.webp)
 
 部分海景
 
-## 豪华部分海景房
+## 豪华部分海景大床房
 
 鲁马萨拉的热带绿意框住一隅海景，让这间客房宁静惬意，自然隐蔽。步入私人露台和阳台，呼吸清新的海风，透过绿意眺望大海。
 
 - 部分海景，私人露台和阳台
+- 双人床
+- 最多 2 位客人
 - 独立卫浴，配雨淋花洒
 - 空调，智能电视（含有线频道）
 - 迷你冰箱、茶和咖啡、书桌、客房保险箱
@@ -112,9 +148,11 @@
 
 ## 豪华花园景观房
 
-毗邻鲁马萨拉郁郁葱葱的海岸风光，面向热带绿植与相邻的自然保护区。私人露台和阳台静谧怡人，可聆听鸟鸣、享受海风。
+坐落在鲁马萨拉繁茂的海岸景观旁，面向热带绿植和邻近的保护区。私人露台和阳台是聆听鸟鸣、享受海风的安静角落。预订时有两种选择：Deluxe Double or Twin Room with Garden View（一张双人床或两张单人床）和 Deluxe Double Room with Garden View（一张双人床）。
 
 - 花园景观，私人露台和阳台
+- 一张双人床或两张单人床，或仅双人床
+- 最多 3 位客人（第三位使用加床）
 - 独立卫浴，配雨淋花洒
 - 空调，智能电视（含有线频道）
 - 迷你冰箱、茶和咖啡、书桌、客房保险箱
@@ -130,19 +168,20 @@
 
 ![豪华花园直通房的两张单人床](https://agnushotels.com/images/rooms/deluxe-garden-access-2-1600.webp)
 
-![豪华花园直通房，面朝花园](https://agnushotels.com/images/rooms/deluxe-garden-access-3-1600.webp)
+![豪华花园直通房，面向花园](https://agnushotels.com/images/rooms/deluxe-garden-access-3-1600.webp)
 
-![豪华花园直通房外的私人平台](https://agnushotels.com/images/rooms/deluxe-garden-access-4-1600.webp)
+![豪华花园直通房外的私人露台](https://agnushotels.com/images/rooms/deluxe-garden-access-4-1600.webp)
 
-![豪华花园直通房的躺椅和床](https://agnushotels.com/images/rooms/deluxe-garden-access-5-1600.webp)
+![豪华花园直通房的休闲椅和床](https://agnushotels.com/images/rooms/deluxe-garden-access-5-1600.webp)
 
 私人花园
 
-## 豪华花园直通房
+## 豪华花园直通房（一楼）
 
 这些位于底层的客房直通私人花园，花园仅供该房型住客使用。在专属户外空间里躺上日光床放松身心，在鲁马萨拉享受宁静的花园时光。
 
 - 直通配有日光床的私人花园
+- 最多 3 位客人（第三位使用加床）
 - 独立卫浴，配雨淋花洒
 - 空调，智能电视（含有线频道）
 - 迷你冰箱、茶和咖啡、书桌、客房保险箱
@@ -156,13 +195,14 @@
 
 ## 客房对比
 
-| 客房 | 景观 | 户外空间 | 无线充电 |
-|---|---|---|---|
-| [加勒湾全景双人间](https://agnushotels.com/zh/rooms/#panoramic-double) | 加勒湾景 | 私人露台和阳台 | 有 |
-| [豪华海景双床房](https://agnushotels.com/zh/rooms/#deluxe-twin) | 海景 | 私人露台和阳台 | 无 |
-| [豪华部分海景房](https://agnushotels.com/zh/rooms/#deluxe-oceanview) | 部分海景 | 私人露台和阳台 | 有 |
-| [豪华花园景观房](https://agnushotels.com/zh/rooms/#deluxe-garden-view) | 花园景观 | 私人露台和阳台 | 有 |
-| [豪华花园直通房](https://agnushotels.com/zh/rooms/#deluxe-garden-access) | 私人花园 | 配日光床的私人花园 | 有 |
+| 客房 | 景观 | 床型 | 入住人数 | 户外空间 | 无线充电 |
+|---|---|---|---|---|---|
+| [全景豪华海景大床房](https://agnushotels.com/zh/rooms/#panoramic-double) | 加勒湾景 | 双人床 | 2 | 私人露台和阳台 | 有 |
+| [豪华海景大床/双床房](https://agnushotels.com/zh/rooms/#deluxe-twin) | 海景 | 一张双人床或两张单人床 | 3 | 私人露台和阳台 | 无 |
+| [豪华海景大床房](https://agnushotels.com/zh/rooms/#deluxe-ocean-double) | 海景 | 双人床 | 3 | 私人露台和阳台 | 无 |
+| [豪华部分海景大床房](https://agnushotels.com/zh/rooms/#deluxe-oceanview) | 部分海景 | 双人床 | 2 | 私人露台和阳台 | 有 |
+| [豪华花园景观房](https://agnushotels.com/zh/rooms/#deluxe-garden-view) | 花园景观 | 一张双人床或两张单人床，或仅双人床 | 3 | 私人露台和阳台 | 有 |
+| [豪华花园直通房（一楼）](https://agnushotels.com/zh/rooms/#deluxe-garden-access) | 私人花园 | 请咨询我们 | 3 | 配日光床的私人花园 | 有 |
 
 ## 取消政策
 
@@ -196,11 +236,11 @@
 
 ### 酒店有哪些房型？
 
-共五种：加勒湾全景双人间、豪华海景双床房、豪华部分海景房、豪华花园景观房和豪华花园直通房。
+七种，名称与我们预订系统中的（英文）名称相同：Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ### 所有客房都能看到完整海景吗？
 
-不是。全景双人间和豪华双床房享有一览无余的海景。豪华部分海景房同样可以看到大海，但视野会被部分遮挡。花园景观房面向热带景观，花园直通房则直通私人花园。
+不是。全景豪华海景大床房，以及豪华海景大床/双床房和豪华海景大床房，均可毫无遮挡地欣赏海景。豪华部分海景大床房也能看到大海，但部分视野被遮挡。花园景观房面向热带景观，花园直通房则直接通往私人花园。
 
 ### 酒店提供自助餐吗？
 

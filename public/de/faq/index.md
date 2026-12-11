@@ -8,7 +8,7 @@ Klare Antworten auf die häufigsten Fragen unserer Gäste. Alles andere fragen S
 
 ### Was für ein Hotel ist das Agnus Unawatuna?
 
-Ein persönliches Boutique-Hotel mit 15 Zimmern und Meerblick am Hang des Rumassala, 2 km von Galle. Es überblickt die Bucht von Galle und den Indischen Ozean, ist von tropischem Grün umgeben und bietet einfachen Zugang nach Unawatuna und Galle.
+Ein persönliches Boutique-Hotel mit 15 Zimmern und Meerblick am Hang des Rumassala, 2 km von Galle, davon 14 buchbare Gästezimmer. Es überblickt die Bucht von Galle und den Indischen Ozean, ist von tropischem Grün umgeben und bietet einfachen Zugang nach Unawatuna und Galle.
 
 ### Liegt das Agnus Unawatuna direkt am Strand?
 
@@ -28,15 +28,15 @@ Das Fort von Galle erreichen Sie je nach Verkehr in etwa 10 Minuten mit dem Tuk-
 
 ### Welche Zimmerkategorien gibt es?
 
-Fünf: Panorama-Doppelzimmer mit Blick auf die Bucht von Galle, Deluxe-Zweibettzimmer mit Meerblick, Deluxe-Zimmer mit teilweisem Meerblick, Deluxe-Zimmer mit Gartenblick und Deluxe-Zimmer mit Gartenzugang.
+Sieben, mit denselben (englischen) Namen wie in unserer Buchungsmaschine: Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor).
 
 ### Haben alle Zimmer vollen Meerblick?
 
-Nein. Das Panorama-Doppelzimmer und das Deluxe-Zweibettzimmer haben einen freien Blick aufs Meer. Auch vom Deluxe-Zimmer mit teilweisem Meerblick sieht man das Meer, einige Hindernisse verdecken die Sicht jedoch teilweise. Die Zimmer mit Gartenblick schauen auf die tropische Landschaft, und die Zimmer mit Gartenzugang öffnen sich auf einen privaten Garten.
+Nein. Das Panorama-Deluxe-Doppelzimmer sowie die Deluxe-Doppel- oder Zweibettzimmer und Deluxe-Doppelzimmer mit Meerblick haben freien Meerblick. Auch das Deluxe-Doppelzimmer mit teilweisem Meerblick blickt aufs Meer, die Sicht ist aber teilweise verdeckt. Zimmer mit Gartenblick schauen auf die tropische Landschaft, Zimmer mit Gartenzugang öffnen sich zu einem privaten Garten.
 
 ### Haben die Zimmer einen privaten Außenbereich?
 
-Ja. Das Panorama-Doppelzimmer, das Deluxe-Zweibettzimmer, das Deluxe-Zimmer mit teilweisem Meerblick und das Deluxe-Zimmer mit Gartenblick haben eine eigene Veranda mit Balkon. Die Deluxe-Zimmer mit Gartenzugang öffnen sich direkt auf einen privaten Garten.
+Ja. Alle Zimmer mit Meer- oder Gartenblick haben eine private Veranda mit Balkon. Die Deluxe-Zimmer mit Gartenzugang im Erdgeschoss öffnen sich direkt zu einem privaten Garten.
 
 ### Gibt es einen Pool?
 
@@ -104,7 +104,11 @@ Ja. Unsere Preise enthalten alle staatlichen Steuern (VAT, SSCL und TDL) sowie d
 
 ### Kann eine dritte Person in unserem Zimmer übernachten?
 
-In den meisten Zimmern ja: Ein Zustellbett für ein Kind oder einen dritten Erwachsenen wird pro Nacht berechnet und schließt die Mahlzeiten Ihrer Verpflegungsart ein. Im Panorama-Doppelzimmer mit Blick auf die Bucht von Galle und im Deluxe-Zimmer mit teilweisem Meerblick ist kein dritter Gast möglich.
+In den meisten Zimmern ja: Ein Zustellbett für ein Kind oder einen dritten Erwachsenen wird pro Nacht berechnet und schließt die Mahlzeiten Ihrer Verpflegung ein. Das Panorama-Deluxe-Doppelzimmer mit Meerblick und das Deluxe-Doppelzimmer mit teilweisem Meerblick sind für höchstens zwei Gäste, ein dritter ist dort nicht möglich.
+
+### Können wir zwei Einzelbetten bekommen?
+
+Ja, in den Deluxe-Doppel- oder Zweibettzimmern mit Meerblick oder mit Gartenblick. Sie haben wahlweise ein Doppelbett oder zwei Einzelbetten; sagen Sie uns bei der Buchung, was Sie möchten. Zimmer, die nur „Double“ im Namen tragen, haben ein Doppelbett.
 
 ### Wie kann ich bezahlen?
 

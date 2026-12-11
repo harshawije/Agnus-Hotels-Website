@@ -28,7 +28,7 @@ Privatisation de l’hôtel
 
 ### Retraites de groupe
 
-Séminaires et retraites avec les 15 chambres, le toit-terrasse et le restaurant rien que pour vous.
+Séminaires et retraites avec les 14 chambres d’hôtes, le toit-terrasse et le restaurant rien que pour vous.
 
 [Nous écrire](mailto:reservations@agnushotels.com?subject=Event%20enquiry)
 

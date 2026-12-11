@@ -28,7 +28,7 @@
 
 ### 团体度假
 
-团队出游和度假，全部15间客房、屋顶和餐厅均由您的团队专享。
+团队出游和度假，全部14间可预订客房、屋顶和餐厅均由您的团队专享。
 
 [发送电子邮件咨询](mailto:reservations@agnushotels.com?subject=Event%20enquiry)
 

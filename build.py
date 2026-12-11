@@ -198,7 +198,7 @@ def hotel_ld():
         "@id": SITE + "/#hotel",
         "name": "Agnus Unawatuna",
         "url": SITE + "/",
-        "description": "Boutique 15-room sea-view hotel on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
+        "description": "Boutique 15-room sea-view hotel, with 14 guest rooms to book, on Rumassala, Unawatuna, 2 km from Galle, with a rooftop infinity pool and Bonavista Lounge overlooking Galle Bay.",
         "telephone": PHONE_HOTEL[1],
         "email": EMAIL,
         "image": [SITE + "/images/hero/aerial-sunset-1600.webp", SITE + "/images/gallery/18-1600.webp"],
@@ -211,7 +211,7 @@ def hotel_ld():
             "postalCode": "80600",
             "addressCountry": "LK",
         },
-        "numberOfRooms": 15,
+        "numberOfRooms": 14,
         "checkinTime": "14:00",
         "checkoutTime": "12:00",
         "petsAllowed": False,
@@ -450,65 +450,86 @@ AMENITIES = [
     "Air conditioning, Smart TV with cable channels",
     "Mini fridge, tea & coffee, writing desk, in-room safe",
 ]
-# The five room categories, in the order they appear on the home and Rooms pages.
+# The room types, in the order they appear on the home and Rooms pages. Names match Cloudbeds, so guests
+# see the same name when they book.
 #   id       -> the page anchor (/rooms/#id) and the photo names images/rooms/<id>-1 … -5
+#   photos   -> (optional) use another room's photos, e.g. photos="deluxe-twin"
 #   short    -> label on the pill buttons at the top of the Rooms page
 #   name     -> full room name (headings, comparison table, Google data)
 #   view, outdoor, wireless -> comparison table; wireless=True also adds "Wireless charging"
+#   beds, guests -> bed set-up and the most guests, as set in Cloudbeds (bullet points, table, Google data)
+#   booking  -> (optional) the Cloudbeds names when one room here is two room types there
 #   space    -> first bullet point;  best -> the "Best for:" line
 #   text     -> room description (the home page shows only its first sentence)
 #   alts     -> descriptions of the five photos, for Google and screen readers
 ROOMS = [
-    dict(id="panoramic-double", short="Panoramic Double", name="Panoramic Double Room with Galle Bay View",
+    dict(id="panoramic-double", short="Panoramic Double", name="Panoramic Deluxe Double Room with Sea View",
          view="Galle Bay view", outdoor="Private verandah & balcony", wireless=True,
+         beds="Double bed", guests=2,
          space="Panoramic view, private verandah and balcony",
          best="couples who want the widest view in the hotel",
          text="Wake to sweeping views across Galle Bay, the Indian Ocean and the historic Galle skyline. With its private verandah and balcony, this distinctive double room has Agnus Unawatuna’s most expansive outlook.",
-         alts=["Panoramic Double Room with floor-to-ceiling windows over Galle Bay",
-               "Balcony seating looking out to the ocean from the Panoramic Double Room",
-               "Seating area by the corner windows of the Panoramic Double Room",
-               "Galle Bay at dusk from the Panoramic Double Room balcony",
-               "Rainfall shower in the Panoramic Double Room bathroom"]),
-    dict(id="deluxe-twin", short="Deluxe Twin", name="Deluxe Twin Room with Ocean View",
+         alts=["Panoramic Deluxe Double Room with floor-to-ceiling windows over Galle Bay",
+               "Balcony seating looking out to the ocean from the Panoramic Deluxe Double Room",
+               "Seating area by the corner windows of the Panoramic Deluxe Double Room",
+               "Galle Bay at dusk from the Panoramic Deluxe Double Room balcony",
+               "Rainfall shower in the Panoramic Deluxe Double Room bathroom"]),
+    dict(id="deluxe-twin", short="Double or Twin, Ocean View", name="Deluxe Double or Twin Room with Ocean View",
          view="Ocean view", outdoor="Private verandah & balcony", wireless=False,
+         beds="Double bed or twin beds", guests=3,
          space="Ocean view, private verandah and balcony",
-         best="friends, family or travel companions",
-         text="Uninterrupted Indian Ocean views from a private verandah and balcony in one of our most popular room categories. The layout suits friends, family members or travel companions who want comfort and a memorable coastal outlook.",
-         alts=["Deluxe Twin Room with an ocean view through full-height windows",
-               "Deluxe Twin Room with a desk and the sea beyond",
+         best="couples, friends or family travelling together",
+         text="Uninterrupted Indian Ocean views from a private verandah and balcony. These rooms can be set up with a double bed or twin beds, so they suit couples as well as friends or family travelling together. Tell us which you’d like when you book.",
+         alts=["Ocean-view room with a double bed and full-height windows to the sea",
+               "Ocean-view room with a desk, double bed and the sea beyond",
                "Balcony chairs overlooking the ocean at sunset",
-               "Deluxe Twin Room with wall-mounted TV and sea view",
+               "Ocean-view room with wall-mounted TV and sea view",
                "Bathroom with blue mosaic rainfall shower"]),
-    dict(id="deluxe-oceanview", short="Deluxe Ocean View", name="Deluxe Ocean View Room with Partial Sea View",
+    dict(id="deluxe-ocean-double", photos="deluxe-twin", short="Double, Ocean View", name="Deluxe Double Room with Ocean View",
+         view="Ocean view", outdoor="Private verandah & balcony", wireless=False,
+         beds="Double bed", guests=3,
+         space="Ocean view, private verandah and balcony",
+         best="couples who want an uninterrupted ocean view",
+         text="The same uninterrupted Indian Ocean views and private verandah and balcony, with a double bed. A comfortable, bright room for couples, with the sea in front of you from morning to sunset.",
+         alts=["Ocean-view room with a double bed and full-height windows to the sea",
+               "Ocean-view room with a desk, double bed and the sea beyond",
+               "Balcony chairs overlooking the ocean at sunset",
+               "Ocean-view room with wall-mounted TV and sea view",
+               "Bathroom with blue mosaic rainfall shower"]),
+    dict(id="deluxe-oceanview", short="Partial Sea View", name="Deluxe Double Room with Partial Sea View",
          view="Partial sea view", outdoor="Private verandah & balcony", wireless=True,
+         beds="Double bed", guests=2,
          space="Partial sea view, private verandah and balcony",
          best="a calm balance of sea and greenery",
          text="Partial sea views framed by Rumassala’s tropical greenery give this room a calm, naturally sheltered feel. Step onto the private verandah and balcony for fresh coastal air and glimpses of the ocean through the landscape.",
-         alts=["Deluxe Ocean View Room with a king bed and ocean artwork",
-               "Deluxe Ocean View Room with timber wardrobe and bedside lights",
-               "Bed and wardrobe in the Deluxe Ocean View Room",
-               "Deluxe Ocean View Room with desk and TV",
-               "Deluxe Ocean View Room in evening light"]),
-    dict(id="deluxe-garden-view", short="Garden View", name="Deluxe Garden View Room",
+         alts=["Deluxe Double Room with Partial Sea View, with a king bed and ocean artwork",
+               "Deluxe Double Room with Partial Sea View, with timber wardrobe and bedside lights",
+               "Bed and wardrobe in the Deluxe Double Room with Partial Sea View",
+               "Deluxe Double Room with Partial Sea View, with desk and TV",
+               "Deluxe Double Room with Partial Sea View in evening light"]),
+    dict(id="deluxe-garden-view", short="Garden View", name="Deluxe Room with Garden View",
          view="Garden view", outdoor="Private verandah & balcony", wireless=True,
+         beds="Double bed or twin beds, or double bed only", guests=3,
+         booking=["Deluxe Double or Twin Room with Garden View", "Deluxe Double Room with Garden View"],
          space="Garden view, private verandah and balcony",
          best="nature lovers who want a quieter room",
-         text="Set beside Rumassala’s lush coastal landscape, looking towards tropical greenery and the neighbouring reserve. The private verandah and balcony is a quiet place to listen for birds and enjoy the ocean breeze.",
+         text="Set beside Rumassala’s lush coastal landscape, looking towards tropical greenery and the neighbouring reserve. The private verandah and balcony is a quiet place to listen for birds and enjoy the ocean breeze. There are two versions when you book: the Deluxe Double or Twin Room with Garden View, set up with a double bed or twin beds, and the Deluxe Double Room with Garden View, with a double bed.",
          alts=["Deluxe Garden View Room with balcony doors open to the trees",
                "Balcony of the Deluxe Garden View Room with chairs and greenery",
                "Balcony overlooking the garden and trees",
                "Deluxe Garden View Room with bed, desk and balcony",
                "Bathroom with a walk-in rainfall shower"]),
-    dict(id="deluxe-garden-access", short="Garden Access", name="Deluxe Garden Access Room",
+    dict(id="deluxe-garden-access", short="Garden Access", name="Deluxe Room with Garden Access (Ground Floor)",
          view="Private garden", outdoor="Private garden with sun beds", wireless=True,
+         beds="", guests=3,
          space="Direct access to a private garden with sun beds",
          best="couples or solo travellers who like outdoor space",
          text="These ground-floor rooms open directly onto a private garden reserved for guests in this category. Settle into your own outdoor space, relax on the sun beds and enjoy a peaceful garden retreat on Rumassala.",
          alts=["Armchairs by the glass doors opening onto the private garden",
-               "Twin beds in the Deluxe Garden Access Room",
-               "Deluxe Garden Access Room looking out to the garden",
-               "Private terrace outside the Deluxe Garden Access Room",
-               "Lounge chairs and beds in the Deluxe Garden Access Room"]),
+               "Twin beds in the Deluxe Room with Garden Access",
+               "Deluxe Room with Garden Access looking out to the garden",
+               "Private terrace outside the Deluxe Room with Garden Access",
+               "Lounge chairs and beds in the Deluxe Room with Garden Access"]),
 ]
 
 # ---------------------------------------------------------------- FAQ
@@ -518,14 +539,14 @@ ROOMS = [
 # FAQS[...] in build_home() and build_rooms() still point at the right ones.
 # Policy answers here (cancellation, children, taxes) must match POLICY below and content/terms.json.
 FAQS = [
-    ("What kind of hotel is Agnus Unawatuna?", "An intimate 15-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
+    ("What kind of hotel is Agnus Unawatuna?", "An intimate 15-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle, with 14 guest rooms available to book. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle."),
     ("Is Agnus Unawatuna a beachfront hotel?", "No. Agnus is a hillside sea-view hotel, not a beachfront property. Its elevated Rumassala setting gives panoramic ocean views while keeping you close to the beaches around Unawatuna."),
     ("How far are the beaches, and is there a shuttle?", "The nearest beach, Jungle Beach, is about a 10-minute walk. Our free tuk-tuk shuttle takes you to Jungle Beach and picks you up again, and gives you a free one-way drop-off at Unawatuna Beach."),
     ("Do you offer airport transfers?", "Yes. We can arrange a private car to and from Bandaranaike International Airport (Colombo) and other arrival points. Airport transfers are not included in the room rate and are charged separately; send us your flight details for a quote."),
     ("How close is Agnus to Galle Fort?", "Galle Fort is about 10 minutes by tuk-tuk, depending on traffic, so it is easy to explore its streets, museums, shops and restaurants and come back to a quieter hillside."),
-    ("What room categories are available?", "Five: Panoramic Double Room with Galle Bay View, Deluxe Twin Room with Ocean View, Deluxe Ocean View Room with Partial Sea View, Deluxe Garden View Room and Deluxe Garden Access Room."),
-    ("Do all rooms have a full ocean view?", "No. The Panoramic Double and Deluxe Twin rooms have unrestricted ocean views. The Deluxe Ocean View room still looks out to the ocean, though some obstacles partly block the view. Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
-    ("Do rooms have private outdoor space?", "Yes. The Panoramic Double, Deluxe Twin, Deluxe Ocean View and Deluxe Garden View rooms have a private verandah and balcony. Deluxe Garden Access rooms open directly onto a private garden."),
+    ("What room categories are available?", "Seven, with the same names as in our booking engine: Panoramic Deluxe Double Room with Sea View, Deluxe Double or Twin Room with Ocean View, Deluxe Double Room with Ocean View, Deluxe Double Room with Partial Sea View, Deluxe Double or Twin Room with Garden View, Deluxe Double Room with Garden View and Deluxe Room with Garden Access (Ground Floor)."),
+    ("Do all rooms have a full ocean view?", "No. The Panoramic Deluxe Double Room and the Deluxe Double or Twin and Deluxe Double rooms with Ocean View have unrestricted ocean views. The Deluxe Double Room with Partial Sea View still looks out to the ocean, though some obstacles partly block the view. Garden View rooms face the tropical landscape and Garden Access rooms open onto a private garden."),
+    ("Do rooms have private outdoor space?", "Yes. All the sea-view and garden-view rooms have a private verandah and balcony. The ground-floor Deluxe Rooms with Garden Access open directly onto a private garden."),
     ("Is there a swimming pool?", "Yes. A rooftop infinity pool overlooks Galle Bay, the Indian Ocean and the distant Galle skyline. It is one of the best places in the hotel to watch the sunset."),
     ("Does the hotel have a restaurant and bar?", "Yes. The Main Restaurant, on the second floor at entrance level, serves made-to-order breakfast and Sri Lankan and international dishes. Bonavista Lounge, beside the rooftop pool, serves drinks and light dishes."),
     ("Do you serve a buffet?", "No, and that’s by choice. Every meal at Agnus is cooked to order, so your food comes to the table fresh, hot and just the way you like it, rather than sitting under a heat lamp. Choose what you fancy from our à la carte menu, and tell us how you’d like it: less spice, no onion, eggs your way."),
@@ -542,7 +563,8 @@ FAQS = [
     ("Can I bring my pet?", "We’re sorry, but pets can’t stay at the hotel."),
     ("What is the cancellation policy?", "For standard bookings, cancel 14 or more days before arrival for a full refund, less any bank charges. With less than 14 days’ notice, or if you don’t arrive, the full amount is charged. Early Bird offers, and all stays from 23 December to 10 January, are non-refundable."),
     ("Are taxes included in your rates?", "Yes. Our rates include all government taxes (VAT, SSCL and TDL) and the 10% service charge, so the price you see when you book is the price you pay for your room and meal plan."),
-    ("Can a third person stay in our room?", "In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Double Room with Galle Bay View and the Deluxe Ocean View Room with Partial Sea View can’t take a third guest."),
+    ("Can a third person stay in our room?", "In most rooms, yes: an extra bed for a child or a third adult is charged per night and includes their meals for your plan. The Panoramic Deluxe Double Room with Sea View and the Deluxe Double Room with Partial Sea View take two guests at most, so they can’t take a third."),
+    ("Can we have twin beds?", "Yes, in the Deluxe Double or Twin rooms, with Ocean View or with Garden View. They can be set up with a double bed or twin beds; tell us which you’d like when you book. Rooms with just “Double” in the name have a double bed."),
     ("How can I pay?", "You can pay by card or bank transfer. Book online and pay securely through our booking engine, or contact us to arrange a bank transfer."),
     ("Is Agnus an eco-friendly hotel?", "We work at it. About 40% of our power comes from our own solar panels, rooms have glass and ceramic water bottles instead of plastic, all wastewater is processed and reused in the garden, and our beach shuttle includes an electric tuk-tuk."),
     ("How can I book directly?", f"Use Book your stay on this site for live availability and rates, or contact {EMAIL} or {PHONE_MOBILE[0]}. Booking direct makes it easy to discuss room preferences, transfers and special requests with us."),
@@ -597,7 +619,7 @@ def build_home():
     """Home page (/). Text for each section is written below; rooms come from ROOMS and the questions from FAQS."""
     room_cards = "".join(
         f"""<article class="card">
-  <a href="/rooms/#{r['id']}">{img(f"rooms/{r['id']}-1", r['alts'][0], sizes="(max-width:600px) 84vw, 400px")}</a>
+  <a href="/rooms/#{r['id']}">{img(f"rooms/{r.get('photos', r['id'])}-1", r['alts'][0], sizes="(max-width:600px) 84vw, 400px")}</a>
   <p class="card__num">0{i + 1} · {e(r['view'])}</p>
   <h3><a href="/rooms/#{r['id']}" style="color:inherit;text-decoration:none">{e(r['name'])}</a></h3>
   <p>{e(r['text'].split('. ')[0])}.</p>
@@ -606,14 +628,14 @@ def build_home():
     )
     body = f"""{hero("hero/aerial-sunset", "Aerial view of Agnus Unawatuna on the Rumassala hillside at sunset, overlooking Galle Bay",
                      "Sea-view boutique hotel in Unawatuna",
-                     "Above the coast. Close to everything. Fifteen rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
+                     "Above the coast. Close to everything. Fourteen guest rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.",
                      eyebrow="Boutique Hotel · Rumassala · Galle Bay",
                      extra=quickbook() + '<p class="note">Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free tuk-tuk beach shuttle</p>')}
 
 <!-- Key facts -->
 <section class="band" aria-label="At a glance">
   <div class="wrap facts">
-    <p><strong>15 rooms</strong><span>Five categories, each with a verandah, balcony or private garden</span></p>
+    <p><strong>15 rooms</strong><span>14 guest rooms to book, in seven types, each with a verandah, balcony or private garden</span></p>
     <p><strong>Rooftop pool</strong><span>Infinity pool and Bonavista Lounge over Galle Bay</span></p>
     <p><strong>10-minute walk</strong><span>To Jungle Beach, or take our free tuk-tuk there and back</span></p>
     <p><strong>2 km from Galle</strong><span>Galle Fort is about 10 minutes by tuk-tuk</span></p>
@@ -740,11 +762,12 @@ def build_rooms():
     rooms_html = ""
     for r in ROOMS:
         slides = "".join(
-            img(f"rooms/{r['id']}-{k + 1}", r["alts"][k], sizes="(max-width:900px) 100vw, 60vw")
+            img(f"rooms/{r.get('photos', r['id'])}-{k + 1}", r["alts"][k], sizes="(max-width:900px) 100vw, 60vw")
             for k in range(5)
         )
         extra = "Wireless charging; hair dryer, iron and crib on request" if r["wireless"] else "Hair dryer, iron and crib on request"
-        lis = "".join(f"<li>{e(x)}</li>" for x in [r["space"], *AMENITIES, extra])
+        sleeps = "Up to 3 guests (the third on an extra bed)" if r["guests"] == 3 else f"Up to {r['guests']} guests"
+        lis = "".join(f"<li>{e(x)}</li>" for x in [r["space"], *([r["beds"]] if r["beds"] else []), sleeps, *AMENITIES, extra])
         rooms_html += f"""<!-- Room: {e(r['short'])} -->
 <article class="room" id="{r['id']}" aria-labelledby="{r['id']}-h">
   <div class="room__media" data-gallery>
@@ -761,13 +784,13 @@ def build_rooms():
   </div>
 </article>"""
     rows = "".join(
-        f'<tr><th scope="row"><a href="#{r["id"]}">{e(r["name"])}</a></th><td>{e(r["view"])}</td><td>{e(r["outdoor"])}</td><td>{"Yes" if r["wireless"] else "No"}</td></tr>'
+        f'<tr><th scope="row"><a href="#{r["id"]}">{e(r["name"])}</a></th><td>{e(r["view"])}</td><td>{e(r["beds"] or "Ask us")}</td><td>{r["guests"]}</td><td>{e(r["outdoor"])}</td><td>{"Yes" if r["wireless"] else "No"}</td></tr>'
         for r in ROOMS
     )
     room_faqs = [FAQS[5], FAQS[6], FAQS[10], ("Is breakfast included?", "Breakfast is made to order. What each rate includes is shown in the booking engine when you choose your room.")]
-    body = f"""{hero("rooms/panoramic-double-1", "Panoramic Double Room at Agnus Unawatuna with floor-to-ceiling windows over Galle Bay",
+    body = f"""{hero("rooms/panoramic-double-1", "Panoramic Deluxe Double Room at Agnus Unawatuna with floor-to-ceiling windows over Galle Bay",
                      "Ocean &amp; garden view rooms in Unawatuna",
-                     "Fifteen rooms in five categories on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
+                     "Fourteen guest rooms in seven types on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.",
                      crumb="Rooms", extra=f'<nav class="pills" aria-label="Room types">{pills}</nav>')}
 <section class="band band--alt" id="book" aria-labelledby="book-h">{widget_panel()}</section>
 <!-- Rooms list: one block per room, from ROOMS in build.py -->
@@ -776,7 +799,7 @@ def build_rooms():
 <section class="band" aria-labelledby="cmp-h">
   <div class="wrap">
     <h2 id="cmp-h" style="margin-bottom:24px">Compare rooms</h2>
-    <div class="scroll-x"><table><thead><tr><th scope="col">Room</th><th scope="col">View</th><th scope="col">Outdoor space</th><th scope="col">Wireless charging</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <div class="scroll-x"><table><thead><tr><th scope="col">Room</th><th scope="col">View</th><th scope="col">Beds</th><th scope="col">Guests</th><th scope="col">Outdoor space</th><th scope="col">Wireless charging</th></tr></thead><tbody>{rows}</tbody></table></div>
   </div>
 </section>
 <!-- Cancellation policy (POLICY in build.py) -->
@@ -795,13 +818,14 @@ def build_rooms():
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "item": {
                 "@type": "HotelRoom", "name": r["name"], "description": r["text"], "url": f"{SITE}/rooms/#{r['id']}",
-                "image": f"{SITE}/images/rooms/{r['id']}-1-1600.webp",
+                "image": f"{SITE}/images/rooms/{r.get('photos', r['id'])}-1-1600.webp",
+                "occupancy": {"@type": "QuantitativeValue", "maxValue": r["guests"]},
                 "containedInPlace": {"@id": SITE + "/#hotel"}}}
             for i, r in enumerate(ROOMS)
         ],
     }
     write("/rooms/", page("/rooms/", "Ocean & Garden View Rooms in Unawatuna | Agnus Unawatuna",
-                          "Five room types at Agnus Unawatuna, a 15-room boutique hotel on Rumassala: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
+                          "Seven room types at Agnus Unawatuna, a 15-room boutique hotel on Rumassala with 14 guest rooms to book: Galle Bay, ocean and garden views, private balconies or a private garden. Book direct.",
                           body, hero_img="rooms/panoramic-double-1",
                           ld=[rooms_ld, faq_ld(room_faqs), crumbs_ld("/rooms/", "Rooms")]))
 
@@ -1002,7 +1026,7 @@ def build_story():
 <section class="band"><div class="wrap split">
   <div class="stack"><p class="eyebrow">Established 2018</p><h2>Designed by an architect who grew up here</h2><hr class="rule">
     <p class="lead">Agnus Unawatuna is designed, owned and run by Sri Lankan architect D. H. Wijewardene, whose family has lived on Rumassala for three generations.</p>
-    <p class="muted">The hotel has 15 rooms, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
+    <p class="muted">The hotel has 15 rooms, 14 of them guest rooms to book, each with a private verandah, balcony or garden, set high on Rumassala 2 km from Galle. Views run from the turquoise water below to the historic Dutch Fort of Galle across the bay.</p></div>
   {img("gallery/06", "Agnus Unawatuna façade with hanging plants and timber", sizes="(max-width:900px) 100vw, 50vw")}
 </div></section>
 <!-- The hill -->
@@ -1119,7 +1143,7 @@ def build_events():
   <article class="card">{img("gallery/14", "Lounge with sea views for meetings and gatherings", sizes="(max-width:700px) 100vw, 33vw")}
     <p class="card__num">Up to 50 guests</p><h3>Private events &amp; meetings</h3><p>Workshops, meetings and private dinners. Book the whole hotel for your group and we take care of the rest.</p></article>
   <article class="card">{img("gallery/19", "Pool deck for group retreats", sizes="(max-width:700px) 100vw, 33vw")}
-    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 15 rooms, the rooftop and the restaurant to yourselves.</p></article>
+    <p class="card__num">Whole-hotel stays</p><h3>Group retreats</h3><p>Team getaways and retreats with all 14 guest rooms, the rooftop and the restaurant to yourselves.</p></article>
 </div>
 <div class="btns" style="margin-top:36px"><a class="btn" href="mailto:{EMAIL}?subject=Event%20enquiry">Enquire by email</a><a class="btn btn--ghost" href="{WA}">WhatsApp us</a></div>
 </section>
@@ -1802,12 +1826,12 @@ def build_markdown():
     pages = "\n".join(f"- [{_title(PAGES[p]).split(' | ')[0]}]({SITE}{p}index.md): {_meta_description(PAGES[p])}"
                       for p in PUBLIC_PAGES)
     langs = "\n".join(f"- [{name}]({SITE}/{k}/index.md)" for k, (code, name, _) in LANGS.items())
-    room_names = "; ".join(r["name"] for r in ROOMS)
+    room_names = "; ".join(n for r in ROOMS for n in r.get("booking", [r["name"]]))
     llms = f"""# Agnus Unawatuna
 
 > {_meta_description(home)}
 
-Agnus Unawatuna is a 15-room boutique hotel on Rumassala, between Unawatuna and Galle in southern Sri Lanka, run by Agnus Hotels (Private) Limited. Rooms: {room_names}. The Main Restaurant is on the second floor (entrance level); Bonavista Lounge and the infinity pool are on the rooftop. Jungle Beach is about a 10-minute walk, with a free tuk-tuk shuttle. Address: {", ".join(ADDRESS_LINES)}. Reservations: {EMAIL}, {PHONE_HOTEL[0]}, mobile and WhatsApp {PHONE_MOBILE[0]}.
+Agnus Unawatuna is a 15-room boutique hotel, with 14 guest rooms available for booking, on Rumassala, between Unawatuna and Galle in southern Sri Lanka, run by Agnus Hotels (Private) Limited. Rooms: {room_names}. The Main Restaurant is on the second floor (entrance level); Bonavista Lounge and the infinity pool are on the rooftop. Jungle Beach is about a 10-minute walk, with a free tuk-tuk shuttle. Address: {", ".join(ADDRESS_LINES)}. Reservations: {EMAIL}, {PHONE_HOTEL[0]}, mobile and WhatsApp {PHONE_MOBILE[0]}.
 
 Each page below is a Markdown copy of the page on {SITE.split("//")[1]}, with the same content.
 
