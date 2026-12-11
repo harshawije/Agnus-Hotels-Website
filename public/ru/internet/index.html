@@ -28,12 +28,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4d38c98753">
+<link rel="stylesheet" href="/assets/site.css?v=f358342314">
 
 
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
+<!-- Header: logo and main menu (menu links come from NAV in build.py) -->
 <header class="nav">
   <div class="nav__in">
     <a class="logo" href="/ru/" aria-label="Agnus Unawatuna — главная"><img src="/images/logo-white.png" alt="Логотип Agnus" width="42" height="52"><span translate="no">AGNUS UNAWATUNA</span></a>
@@ -42,12 +43,15 @@
   </div>
 </header>
 <main id="main">
+<!-- Page content -->
+<!-- Hero -->
 <section class="hero hero--page wifi-hero">
   <img src="/images/gallery/18-1600.webp" srcset="/images/gallery/18-800.webp 800w, /images/gallery/18-1600.webp 1600w" sizes="100vw" width="1600" height="1068" alt="Инфинити-бассейн на крыше Agnus Unawatuna" loading="eager" fetchpriority="high" decoding="async">
   <div class="hero__in"><p class="eyebrow">Гостевой Wi-Fi</p><h1>Добро пожаловать в Agnus Unawatuna</h1>
   <p class="lead">Вы подключены. Меню, погода на сегодня и транспорт — всё в одном месте.</p></div>
 </section>
 
+<!-- Menu buttons -->
 <section class="band band--tight menus-band" aria-labelledby="menus-h">
   <div class="wrap">
     <h2 id="menus-h" class="sr-only">Меню</h2>
@@ -59,6 +63,7 @@
   </div>
 </section>
 
+<!-- Weather, ride apps and contact -->
 <section class="band wifi" aria-labelledby="wx-h">
   <div class="wrap wifi__grid">
     <article class="panel weather" data-weather data-wx-words="{&quot;Clear sky&quot;: &quot;Ясно&quot;, &quot;Mainly clear&quot;: &quot;Преимущественно ясно&quot;, &quot;Partly cloudy&quot;: &quot;Переменная облачность&quot;, &quot;Overcast&quot;: &quot;Пасмурно&quot;, &quot;Fog&quot;: &quot;Туман&quot;, &quot;Light drizzle&quot;: &quot;Слабая морось&quot;, &quot;Drizzle&quot;: &quot;Морось&quot;, &quot;Heavy drizzle&quot;: &quot;Сильная морось&quot;, &quot;Light rain&quot;: &quot;Небольшой дождь&quot;, &quot;Rain&quot;: &quot;Дождь&quot;, &quot;Heavy rain&quot;: &quot;Сильный дождь&quot;, &quot;Light showers&quot;: &quot;Небольшие ливни&quot;, &quot;Showers&quot;: &quot;Ливни&quot;, &quot;Heavy showers&quot;: &quot;Сильные ливни&quot;, &quot;Thunderstorms&quot;: &quot;Грозы&quot;, &quot;Mixed weather&quot;: &quot;Переменная погода&quot;, &quot;today&quot;: &quot;сегодня&quot;, &quot;rain&quot;: &quot;вероятность дождя&quot;, &quot;The forecast isn’t available right now. Please ask reception.&quot;: &quot;Прогноз сейчас недоступен. Пожалуйста, обратитесь на ресепшен.&quot;}" aria-live="polite">
@@ -113,6 +118,7 @@
   </div>
 </section>
 
+<!-- Free tuk-tuk beach shuttle -->
 <section class="band band--alt" aria-labelledby="shuttle-h">
   <div class="wrap shuttle">
     <div class="shuttle__head">
@@ -132,6 +138,7 @@
     <p class="muted shuttle__note"><strong>Трансфер из аэропорта</strong> не входит в бесплатный шаттл, но мы можем за дополнительную плату организовать индивидуальный автомобиль из аэропорта и обратно. Пришлите данные рейса, и мы сообщим цену.</p>
   </div>
 </section>
+<!-- During your stay -->
 <section class="band" aria-labelledby="stay-h">
   <div class="wrap">
     <h2 id="stay-h" style="margin-bottom:24px">Во время проживания</h2>
@@ -144,6 +151,7 @@
   </div>
 </section>
 
+<!-- Emergency numbers and reviews -->
 <section class="band" aria-labelledby="sos-h">
   <div class="wrap wifi__grid">
     <article class="panel">
@@ -165,6 +173,7 @@
   </div>
 </section>
 </main>
+<!-- Footer: address, contact details, links and company details -->
 <footer class="foot">
   <div class="foot__in">
     <div class="foot__brand">
@@ -186,10 +195,11 @@
     <p class="foot__legal" translate="no">© 2026 Agnus Hotels (Private) Limited · Company Reg. No. PV 100979 · <a href="https://www.instagram.com/agnus.una/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/agnus.unawatuna/" rel="noopener">Facebook</a> · <a href="https://www.tripadvisor.com/Hotel_Review-g644047-d15138198-Reviews-Agnus_Unawatuna-Unawatuna_Galle_District_Southern_Province.html" rel="noopener">Tripadvisor</a> · <a href="https://www.youtube.com/@agnus.unawatuna" rel="noopener">YouTube</a></p>
   </div>
 </footer>
+<!-- Booking bar fixed to the bottom of the screen -->
 <div class="sticky" role="region" aria-label="Быстрое бронирование">
   <span>Бронируйте напрямую у команды Agnus</span>
   <div><a class="btn btn--ghost" href="https://wa.me/94775200029">WhatsApp</a><a class="btn" href="/ru/book-your-stay/">Забронировать</a></div>
 </div>
-<script src="/assets/site.js?v=2bf05313ca" defer></script>
+<script src="/assets/site.js?v=de2c2e67af" defer></script>
 </body>
 </html>

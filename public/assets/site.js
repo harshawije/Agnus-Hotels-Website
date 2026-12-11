@@ -1,8 +1,11 @@
 // Agnus Unawatuna — small progressive enhancements. Everything works without this file.
 {
+  // Cloudbeds booking page. Keep this the same as BOOK near the top of build.py.
+  // This file is hand-written: build.py does not create it. After changing it, run
+  // `python3 build.py` so the pages load the new version (the ?v= number changes).
   const BOOKING = 'https://hotels.cloudbeds.com/en/reservation/nVLZPO';
 
-  // Mobile menu
+  // Mobile menu: the "Menu" button opens and closes the links; Esc closes them
   const nav = document.querySelector('.nav');
   const menuBtn = document.querySelector('.menu-btn');
   if (nav && menuBtn) {
@@ -98,6 +101,7 @@
       const T = JSON.parse(box.dataset.wxWords || '{}');
       const say = (s) => T[s] || s;
       const locale = document.documentElement.lang || 'en-GB';
+      // Weather codes from Open-Meteo -> words and an emoji
       const WX = {0: ['Clear sky', '☀️'], 1: ['Mainly clear', '🌤️'], 2: ['Partly cloudy', '⛅'], 3: ['Overcast', '☁️'],
         45: ['Fog', '🌫️'], 48: ['Fog', '🌫️'], 51: ['Light drizzle', '🌦️'], 53: ['Drizzle', '🌦️'], 55: ['Heavy drizzle', '🌧️'],
         61: ['Light rain', '🌦️'], 63: ['Rain', '🌧️'], 65: ['Heavy rain', '🌧️'], 80: ['Light showers', '🌦️'], 81: ['Showers', '🌧️'],
@@ -105,11 +109,12 @@
       const wx = (c) => { const w = WX[c] || ['Mixed weather', '🌥️']; return [say(w[0]), w[1]]; };
       const hm = (t) => t ? t.slice(11, 16) : '–';
       const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString(locale, { weekday: 'short' });
-      const LAT = 6.0096, LON = 80.2497;
+      const LAT = 6.0096, LON = 80.2497; // the hotel's position on Rumassala
       const get = (url) => {
         const c = new AbortController(); const t = setTimeout(() => c.abort(), 10000);
         return fetch(url, { signal: c.signal }).then((r) => { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); });
       };
+      // Today's weather and the next three days
       get('https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
         '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
         '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunset' +
@@ -133,6 +138,7 @@
           }).join('');
         })
         .catch(() => { $('desc').textContent = say('The forecast isn’t available right now. Please ask reception.'); });
+      // Sea temperature and wave height; those two rows stay hidden if the sea forecast is unavailable
       get('https://marine-api.open-meteo.com/v1/marine?latitude=' + LAT + '&longitude=' + LON +
         '&current=wave_height,sea_surface_temperature&timezone=Asia%2FColombo')
         .then((d) => {
