@@ -2,7 +2,7 @@
 
 # Chambres vue océan & jardin à Unawatuna
 
-Quinze chambres de sept types sur la colline de Rumassala. Toutes ont la climatisation, une douche à effet pluie et leur propre véranda, balcon ou jardin.
+Quatorze chambres d’hôtes de sept types sur la colline de Rumassala. Toutes ont la climatisation, une douche à effet pluie et leur propre véranda, balcon ou jardin.
 
 ![Chambre double Deluxe panoramique d’Agnus Unawatuna avec baies vitrées sur la baie de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 

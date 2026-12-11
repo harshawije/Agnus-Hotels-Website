@@ -2,7 +2,7 @@
 
 # Habitaciones con vista al océano y al jardín en Unawatuna
 
-Quince habitaciones de siete tipos en la ladera de Rumassala. Todas tienen aire acondicionado, ducha de lluvia y su propia terraza, balcón o jardín.
+Catorce habitaciones para huéspedes, de siete tipos, en la ladera de Rumassala. Todas tienen aire acondicionado, ducha de lluvia y su propia terraza, balcón o jardín.
 
 ![Habitación Doble Deluxe Panorámica de Agnus Unawatuna con ventanales de suelo a techo sobre la bahía de Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 

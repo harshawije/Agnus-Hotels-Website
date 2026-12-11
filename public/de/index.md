@@ -4,7 +4,7 @@ Boutique-Hotel · Rumassala · Bucht von Galle
 
 # Boutique-Hotel mit Meerblick in Unawatuna
 
-Über der Küste. Nah an allem. Fünfzehn Zimmer auf dem Rumassala, 2 km von Galle, mit einem Infinity-Pool auf dem Dach, der dem Sonnenuntergang über der Bucht von Galle zugewandt ist.
+Über der Küste. Nah an allem. Vierzehn Gästezimmer auf dem Rumassala, 2 km von Galle, mit einem Infinity-Pool auf dem Dach, der dem Sonnenuntergang über der Bucht von Galle zugewandt ist.
 
 [Verfügbarkeit prüfen](https://hotels.cloudbeds.com/de/reservation/nVLZPO)
 
@@ -12,7 +12,7 @@ Booking.com 9,4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Kostenlo
 
 ![Luftaufnahme des Agnus Unawatuna am Hang des Rumassala bei Sonnenuntergang, mit Blick auf die Bucht von Galle](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15 Zimmer** Sieben Zimmertypen, jeder mit Veranda, Balkon oder privatem Garten
+**15 Zimmer** 14 buchbare Gästezimmer in sieben Typen, jedes mit Veranda, Balkon oder privatem Garten
 
 **Pool auf dem Dach** Infinity-Pool und Bonavista Lounge über der Bucht von Galle
 

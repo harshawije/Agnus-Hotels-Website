@@ -2,7 +2,7 @@
 
 # Ocean & garden view rooms in Unawatuna
 
-Fifteen rooms in seven types on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.
+Fourteen guest rooms in seven types on the Rumassala hillside. Every one has air conditioning, a rainfall shower and its own verandah, balcony or garden.
 
 ![Panoramic Deluxe Double Room at Agnus Unawatuna with floor-to-ceiling windows over Galle Bay](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 

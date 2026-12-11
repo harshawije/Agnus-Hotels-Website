@@ -8,7 +8,7 @@ Des réponses claires aux questions les plus fréquentes. Pour toute autre quest
 
 ### Quel type d’hôtel est Agnus Unawatuna ?
 
-Un hôtel de charme intimiste de 15 chambres avec vue sur la mer, à flanc de colline sur Rumassala, à 2 km de Galle. Il surplombe la baie de Galle et l’océan Indien, entouré de végétation tropicale, avec un accès facile à Unawatuna et à Galle.
+Un hôtel de charme intimiste de 15 chambres avec vue sur la mer, à flanc de colline sur Rumassala, à 2 km de Galle, dont 14 chambres d’hôtes à réserver. Il surplombe la baie de Galle et l’océan Indien, entouré de végétation tropicale, avec un accès facile à Unawatuna et à Galle.
 
 ### Agnus Unawatuna est-il un hôtel en bord de plage ?
 

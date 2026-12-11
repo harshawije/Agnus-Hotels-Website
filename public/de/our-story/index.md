@@ -12,7 +12,7 @@ Gegründet 2018
 
 Das Agnus Unawatuna wurde vom srilankischen Architekten D. H. Wijewardene entworfen, der es besitzt und führt; seine Familie lebt seit drei Generationen auf dem Rumassala.
 
-Das Hotel hat 15 Zimmer, jedes mit eigener Veranda, Balkon oder Garten, hoch oben auf dem Rumassala, 2 km von Galle. Der Blick reicht vom türkisfarbenen Wasser unten bis zum historischen niederländischen Fort von Galle auf der anderen Seite der Bucht.
+Das Hotel hat 15 Zimmer, davon 14 buchbare Gästezimmer, jedes mit eigener Veranda, Balkon oder Garten, hoch oben auf dem Rumassala, 2 km von Galle. Der Blick reicht vom türkisfarbenen Wasser unten bis zum historischen niederländischen Fort von Galle auf der anderen Seite der Bucht.
 
 ![Fassade des Agnus Unawatuna mit Hängepflanzen und Holz](https://agnushotels.com/images/gallery/06-1600.webp)
 

@@ -8,7 +8,7 @@ Clear answers to the questions guests ask most. Anything else, just ask.
 
 ### What kind of hotel is Agnus Unawatuna?
 
-An intimate 15-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle.
+An intimate 15-room, sea-view boutique hotel on the hillside at Rumassala, 2 km from Galle, with 14 guest rooms available to book. It overlooks Galle Bay and the Indian Ocean, with tropical greenery around it and easy access to Unawatuna and Galle.
 
 ### Is Agnus Unawatuna a beachfront hotel?
 

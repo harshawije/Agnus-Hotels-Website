@@ -4,7 +4,7 @@
 
 # 乌纳瓦图纳海景精品酒店
 
-高居海岸之上，出行四通八达。鲁马萨拉山上的十五间客房，距加勒2公里，屋顶无边泳池正对加勒湾日落。
+高居海岸之上，出行四通八达。鲁马萨拉山上的十四间客房，距加勒2公里，屋顶无边泳池正对加勒湾日落。
 
 [查询空房](https://hotels.cloudbeds.com/zh/reservation/nVLZPO)
 
@@ -12,7 +12,7 @@ Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · 免费�
 
 ![日落时分鸟瞰鲁马萨拉山坡上的 Agnus Unawatuna，俯瞰加勒湾](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15 间客房** 七种房型，每间都有露台、阳台或私人花园
+**15 间客房** 其中 14 间可供预订，共七种房型，每间都有露台、阳台或私人花园
 
 **屋顶泳池** 无边泳池和 Bonavista Lounge 俯瞰加勒湾
 

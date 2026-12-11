@@ -4,7 +4,7 @@ Hôtel de charme · Rumassala · Baie de Galle
 
 # Hôtel de charme avec vue sur la mer à Unawatuna
 
-Au-dessus de la côte, près de tout. Quinze chambres sur Rumassala, à 2 km de Galle, avec une piscine à débordement sur le toit face au coucher du soleil sur la baie de Galle.
+Au-dessus de la côte, près de tout. Quatorze chambres d’hôtes sur Rumassala, à 2 km de Galle, avec une piscine à débordement sur le toit face au coucher du soleil sur la baie de Galle.
 
 [Voir les disponibilités](https://hotels.cloudbeds.com/fr/reservation/nVLZPO)
 
@@ -12,7 +12,7 @@ Booking.com 9,4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Navette 
 
 ![Vue aérienne d’Agnus Unawatuna sur la colline de Rumassala au coucher du soleil, face à la baie de Galle](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15 chambres** Sept types de chambres, chacune avec véranda, balcon ou jardin privé
+**15 chambres** 14 chambres à réserver, de sept types, chacune avec véranda, balcon ou jardin privé
 
 **Piscine sur le toit** Piscine à débordement et Bonavista Lounge face à la baie de Galle
 

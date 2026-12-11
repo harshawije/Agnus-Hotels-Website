@@ -4,7 +4,7 @@ Boutique Hotel · Rumassala · Galle Bay
 
 # Sea-view boutique hotel in Unawatuna
 
-Above the coast. Close to everything. Fifteen rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.
+Above the coast. Close to everything. Fourteen guest rooms on Rumassala, 2 km from Galle, with a rooftop infinity pool facing the sunset over Galle Bay.
 
 [Check availability](https://hotels.cloudbeds.com/en/reservation/nVLZPO)
 
@@ -12,7 +12,7 @@ Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Free tuk
 
 ![Aerial view of Agnus Unawatuna on the Rumassala hillside at sunset, overlooking Galle Bay](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15 rooms** Seven room types, each with a verandah, balcony or private garden
+**15 rooms** 14 guest rooms to book, in seven types, each with a verandah, balcony or private garden
 
 **Rooftop pool** Infinity pool and Bonavista Lounge over Galle Bay
 

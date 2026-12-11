@@ -8,7 +8,7 @@ Klare Antworten auf die häufigsten Fragen unserer Gäste. Alles andere fragen S
 
 ### Was für ein Hotel ist das Agnus Unawatuna?
 
-Ein persönliches Boutique-Hotel mit 15 Zimmern und Meerblick am Hang des Rumassala, 2 km von Galle. Es überblickt die Bucht von Galle und den Indischen Ozean, ist von tropischem Grün umgeben und bietet einfachen Zugang nach Unawatuna und Galle.
+Ein persönliches Boutique-Hotel mit 15 Zimmern und Meerblick am Hang des Rumassala, 2 km von Galle, davon 14 buchbare Gästezimmer. Es überblickt die Bucht von Galle und den Indischen Ozean, ist von tropischem Grün umgeben und bietet einfachen Zugang nach Unawatuna und Galle.
 
 ### Liegt das Agnus Unawatuna direkt am Strand?
 

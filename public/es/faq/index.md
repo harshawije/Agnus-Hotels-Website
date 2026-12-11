@@ -8,7 +8,7 @@ Respuestas claras a las preguntas más habituales de nuestros huéspedes. Para c
 
 ### ¿Qué tipo de hotel es Agnus Unawatuna?
 
-Un íntimo hotel boutique de 15 habitaciones con vistas al mar, en la ladera de Rumassala, a 2 km de Galle. Domina la bahía de Galle y el océano Índico, rodeado de vegetación tropical y con fácil acceso a Unawatuna y Galle.
+Un íntimo hotel boutique de 15 habitaciones con vistas al mar, en la ladera de Rumassala, a 2 km de Galle, con 14 habitaciones para huéspedes disponibles para reservar. Domina la bahía de Galle y el océano Índico, rodeado de vegetación tropical y con fácil acceso a Unawatuna y Galle.
 
 ### ¿Agnus Unawatuna es un hotel frente a la playa?
 

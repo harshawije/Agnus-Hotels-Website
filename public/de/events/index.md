@@ -28,7 +28,7 @@ Das ganze Hotel für Sie
 
 ### Gruppenretreats
 
-Teamausflüge und Retreats mit allen 15 Zimmern, dem Dach und dem Restaurant ganz für sich.
+Teamausflüge und Retreats mit allen 14 Gästezimmern, dem Dach und dem Restaurant ganz für sich.
 
 [Per E-Mail anfragen](mailto:reservations@agnushotels.com?subject=Event%20enquiry)
 

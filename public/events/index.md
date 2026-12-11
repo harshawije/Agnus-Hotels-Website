@@ -28,7 +28,7 @@ Whole-hotel stays
 
 ### Group retreats
 
-Team getaways and retreats with all 15 rooms, the rooftop and the restaurant to yourselves.
+Team getaways and retreats with all 14 guest rooms, the rooftop and the restaurant to yourselves.
 
 [Enquire by email](mailto:reservations@agnushotels.com?subject=Event%20enquiry)
 

@@ -2,7 +2,7 @@
 
 # Zimmer mit Meer- & Gartenblick in Unawatuna
 
-Fünfzehn Zimmer in sieben Typen am Hang von Rumassala. Jedes hat Klimaanlage, Regendusche und eine eigene Veranda, einen Balkon oder Garten.
+Vierzehn Gästezimmer in sieben Typen am Hang von Rumassala. Jedes hat Klimaanlage, Regendusche und eine eigene Veranda, einen Balkon oder Garten.
 
 ![Panorama-Deluxe-Doppelzimmer im Agnus Unawatuna mit raumhohen Fenstern zur Bucht von Galle](https://agnushotels.com/images/rooms/panoramic-double-1-1600.webp)
 

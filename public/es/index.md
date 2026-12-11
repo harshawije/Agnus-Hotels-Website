@@ -4,7 +4,7 @@ Hotel boutique · Rumassala · Bahía de Galle
 
 # Hotel boutique con vistas al mar en Unawatuna
 
-Sobre la costa. Cerca de todo. Quince habitaciones en Rumassala, a 2 km de Galle, con una piscina infinita en la azotea frente a la puesta de sol sobre la bahía de Galle.
+Sobre la costa. Cerca de todo. Catorce habitaciones para huéspedes en Rumassala, a 2 km de Galle, con una piscina infinita en la azotea frente a la puesta de sol sobre la bahía de Galle.
 
 [Consultar disponibilidad](https://hotels.cloudbeds.com/es/reservation/nVLZPO)
 
@@ -12,7 +12,7 @@ Booking.com 9.4 / 10 · Tripadvisor Travellers’ Choice 2020–2026 · Traslado
 
 ![Vista aérea de Agnus Unawatuna en la ladera de Rumassala al atardecer, con vistas a la bahía de Galle](https://agnushotels.com/images/hero/aerial-sunset-1600.webp)
 
-**15 habitaciones** Siete tipos de habitación, cada una con terraza, balcón o jardín privado
+**15 habitaciones** 14 habitaciones para reservar, de siete tipos, cada una con terraza, balcón o jardín privado
 
 **Piscina en la azotea** Piscina infinita y Bonavista Lounge sobre la bahía de Galle
 
