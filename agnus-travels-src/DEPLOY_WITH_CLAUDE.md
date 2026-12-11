@@ -133,7 +133,7 @@ Not needed: transferring the domain registration itself to Cloudflare. Changing 
 ## Step 6. Afterwards
 
 - If the final address is not `https://agnustravels.com`, change `SITE` near the top of `agnus-travels-src/build.py`, run `python3 agnus-travels-src/build.py`, and commit and push to `claude/stoic-franklin-rztuho`. With Git integration, Cloudflare redeploys on its own.
-- Ask the owner which email address and phone number Agnus Travels should show. The site currently shows the hotel's: `reservations@agnushotels.com` and +94 77 520 0029. To change them, edit `EMAIL`/`PHONE`/`PHONE_DISPLAY`/`WA` in `build.py` and `EMAIL`/`WHATSAPP` at the top of `agnus-travels/js/site.js`, then rebuild, commit and push. Don't switch to an @agnustravels.com address until someone has confirmed that inbox receives mail.
+- Email: the site shows `inquiry@agnustravels.com`, which Cloudflare Email Routing forwards to `reservations@agnushotels.com`. Phone: +94 77 520 0029. To change them, edit `EMAIL`/`PHONE`/`PHONE_DISPLAY`/`WA` in `build.py` and `EMAIL`/`WHATSAPP` at the top of `agnus-travels/js/site.js`, then rebuild, commit and push.
 - Company registration and SLTDA numbers are commented out in `build.py`. Fill them in if the owner provides them.
 - Report back: the live URL, the pages.dev URL, the DNS records now set, and anything left undone.
 

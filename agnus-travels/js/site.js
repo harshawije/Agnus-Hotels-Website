@@ -1,7 +1,7 @@
 /* Agnus Travels — mobile menu, quick search hand-off and the enquiry form. No backend needed. */
 (function () {
   var WHATSAPP = '94775200029';
-  var EMAIL = 'reservations@agnushotels.com';
+  var EMAIL = 'inquiry@agnustravels.com';
 
   // Mobile menu
   var btn = document.querySelector('.menu');

@@ -8,7 +8,7 @@ SITE = 'https://agnustravels.com'  # live address: used in canonical links, site
 PHONE_DISPLAY = '+94 77 520 0029'
 PHONE = '+94775200029'
 WA = 'https://wa.me/94775200029'
-EMAIL = 'reservations@agnushotels.com'
+EMAIL = 'inquiry@agnustravels.com'
 ADDRESS = ['Bonavista Road, Rumassala', 'Unawatuna 80600', 'Galle, Sri Lanka']
 HOURS = 'Mon – Sat, 8.00 am – 5.00 pm (Sri Lanka time)'
 
